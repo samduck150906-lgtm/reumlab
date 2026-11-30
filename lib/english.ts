@@ -1,5 +1,6 @@
 import { PACKAGES, webFrom, appFrom } from './pricing';
 import { SITE } from './seo';
+import { deliveryEvidenceText } from './delivery-evidence';
 
 export const ENGLISH_UPDATED = '2026-11-24';
 export const englishUrl = (path: string) => `${SITE.domain}${path}`;
@@ -282,5 +283,5 @@ export function englishTextExport() {
     for(const s of page.sources)lines.push(`Source: ${new URL(s.href,SITE.domain).href} — ${s.label}${s.language==='ko'?' (Korean)':''}`);
     lines.push('');
   }
-  return lines.join('\n');
+  return lines.join('\n')+'\n'+deliveryEvidenceText('en')+'\n';
 }

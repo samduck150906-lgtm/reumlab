@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'node-html-parser';
 import PublicPageReview from '../components/PublicPageReview';
+import DeliveryEvidence from '../components/DeliveryEvidence';
 import reviews from '../content/public-page-review.json';
 
 // These routes are already rendered by static source files after Next export.
@@ -34,13 +35,19 @@ for (const pathname of staticPaths) {
       return opening.replace('>', ` id="policy-clause-${number}">`);
     });
   }
-  const markup = renderToStaticMarkup(React.createElement(PublicPageReview, { path: pathname }));
+  // MVP and ERP are static-source pages; React service routes render this component directly.
+  const evidence = renderToStaticMarkup(React.createElement(DeliveryEvidence, { path: pathname }));
+  html = html.replace(/<section\b(?=[^>]*\bclass="delivery-evidence")[^>]*>[\s\S]*?<\/section>/, '');
+  const markup = evidence + renderToStaticMarkup(React.createElement(PublicPageReview, { path: pathname }));
   const location = ['/privacy/', '/terms/', '/refund/'].includes(pathname)
     ? html.indexOf('<h2') : html.lastIndexOf('</main>');
   if (location < 0) throw new Error('Missing insertion point: ' + pathname);
   html = html.slice(0, location) + markup + html.slice(location);
   if (!html.includes('href="/assets/public-page-review.css"')) {
     html = html.replace('</head>', '<link rel="stylesheet" href="/assets/public-page-review.css"></head>');
+  }
+  if (evidence && !html.includes('href="/assets/delivery-evidence.css"')) {
+    html = html.replace('</head>', '<link rel="stylesheet" href="/assets/delivery-evidence.css"></head>');
   }
   writeFileSync(file, html);
   changed++;
