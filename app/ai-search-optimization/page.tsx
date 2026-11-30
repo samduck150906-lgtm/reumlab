@@ -1,4 +1,5 @@
 import PublicPageReview from '@/components/PublicPageReview';
+import DeliveryEvidence from '@/components/DeliveryEvidence';
 import type { Metadata } from 'next';
 import Link from '@/components/SiteLink';
 import BusinessFooter from '@/components/BusinessFooter';
@@ -743,6 +744,7 @@ export default function AiSearchOptimizationPage() {
             </div>
           </div>
         </section>
+        <DeliveryEvidence path="/ai-search-optimization/" />
         <PublicPageReview path={'/ai-search-optimization/'} />
       </main>
 

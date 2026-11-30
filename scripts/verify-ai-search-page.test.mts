@@ -44,7 +44,8 @@ function makeFixture(): string {
 
   const html = readFileSync(join(OUT, PAGE), 'utf8');
   const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
-  const hrefs = [...new Set([...main.matchAll(/href="(\/[^"#?]*)"/g)].map((m) => m[1]))];
+  // A fragment points to the same HTML file; retain its pathname in the fixture.
+  const hrefs = [...new Set([...main.matchAll(/href="(\/[^\"]*)"/g)].map((m) => m[1].split(/[?#]/)[0]))];
   for (const href of hrefs) {
     if (href === '/') continue;
     const d = join(dir, decodeURIComponent(href).replace(/^\//, ''));

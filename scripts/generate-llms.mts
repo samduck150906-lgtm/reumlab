@@ -17,6 +17,7 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SITE, PAGE_SEO_MAP, REDIRECTED_PILLAR_SLUGS, NOINDEX_PILLAR_SLUGS } from '../lib/seo';
 import { ENGLISH_INDEXABLE, englishUrl, englishTextExport } from '../lib/english';
+import { deliveryEvidenceText } from '../lib/delivery-evidence';
 import { GUIDES, guideCanonical, guideDecision } from '../lib/guides';
 import { COMPARES, compareCanonical, compareDecision } from '../lib/compare';
 import { gitLastModified } from '../lib/lastmod';
@@ -452,5 +453,5 @@ F.push(`- 최종 갱신: ${gitLastModified('lib/seo.ts').toISOString().slice(0, 
 F.push('');
 
 const full = F.join('\n');
-writeFileSync(join(OUT, 'llms-full.txt'), full+'\n'+englishTextExport());
+writeFileSync(join(OUT, 'llms-full.txt'), full+'\n'+deliveryEvidenceText('ko')+'\n'+englishTextExport());
 console.log(`✓ llms-full.txt generated: ${full.length} bytes → out/llms-full.txt`);

@@ -1,4 +1,6 @@
 import React from 'react';
+import DeliveryEvidence from './DeliveryEvidence';
+import { deliveryEvidenceFor } from '../lib/delivery-evidence';
 import { SITE } from '../lib/seo';
 import { websiteNode, organizationNode, businessNode } from '../lib/schema';
 import { ENGLISH_PAGES, ENGLISH_SERVICES, ENGLISH_UPDATED, englishPackages, englishUrl, languageAlternates, krw, type EnglishPage } from '../lib/english';
@@ -66,7 +68,7 @@ export function EnglishSite({page}:{page:EnglishPage}) {
     {Object.entries(alternates).map(([lang,href])=><link key={lang} rel="alternate" hrefLang={lang} href={href}/>)}
     <meta property="og:type" content={page.kind==='guide'?'article':'website'}/><meta property="og:locale" content="en_US"/><meta property="og:site_name" content={SITE.name}/><meta property="og:url" content={url}/><meta property="og:title" content={page.title}/><meta property="og:description" content={page.description}/><meta property="og:image" content={ogImage}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
     <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={page.title}/><meta name="twitter:description" content={page.description}/><meta name="twitter:image" content={ogImage}/><meta name="theme-color" content="#123b9b"/>
-    <link rel="icon" href="/favicon.ico"/><link rel="stylesheet" href="/assets/english.css"/><script defer src="/assets/english.js" data-gtm={gtm}></script>
+    <link rel="icon" href="/favicon.ico"/><link rel="stylesheet" href="/assets/english.css"/><link rel="stylesheet" href="/assets/delivery-evidence.css"/><script defer src="/assets/english.js" data-gtm={gtm}></script>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:json(englishGraph(page))}}/>
   </head><body><a className="en-skip" href="#main">Skip to content</a>
     <header className="en-header"><div className="en-wrap en-nav"><a className="en-logo" href="/en/" aria-label="REUMLAB English home"><img src="/logo.png" width="30" height="30" alt=""/>REUMLAB</a>
@@ -79,8 +81,9 @@ export function EnglishSite({page}:{page:EnglishPage}) {
       </section>
       {page.kind==='home'&&<section className="en-section" aria-labelledby="services"><div className="en-section-heading"><p className="en-eyebrow">What do you need to build?</p><h2 id="services">Start with the right scope.</h2></div><div className="en-card-grid">{ENGLISH_SERVICES.slice(0,6).map(p=><article className="en-card" key={p.path}><h3><a href={p.path}>{p.label}</a></h3><p>{p.answer.split('. ').slice(0,2).join('. ').replace(/[.!?]$/,'')}.</p><a href={p.path}>Explore {p.label}</a></article>)}</div></section>}
       {page.widget==='pricing'&&<Pricing/>}{page.widget==='portfolio'&&<Portfolio/>}{page.widget==='contact'&&<InquiryForm/>}
-      <div className="en-reading-layout"><aside className="en-on-page"><nav aria-label="On this page"><p className="en-eyebrow">On this page</p>{page.sections.map(s=><a href={`#${s.id}`} key={s.id}>{s.title}</a>)}{page.faqs.length>0&&<a href="#questions">Common questions</a>}<a href="#sources">Sources and scope</a></nav></aside><div className="en-reading">
+      <div className="en-reading-layout"><aside className="en-on-page"><nav aria-label="On this page"><p className="en-eyebrow">On this page</p>{page.sections.map(s=><a href={`#${s.id}`} key={s.id}>{s.title}</a>)}{deliveryEvidenceFor(page.path)&&<a href={`#${deliveryEvidenceFor(page.path)!.id}`}>Scope and acceptance checks</a>}{page.faqs.length>0&&<a href="#questions">Common questions</a>}<a href="#sources">Sources and scope</a></nav></aside><div className="en-reading">
         {page.sections.map(s=><section className="en-section" key={s.id} aria-labelledby={s.id}><h2 id={s.id}><a className="en-section-anchor" href={`#${s.id}`}>{s.title}</a></h2>{s.paragraphs.map(t=><p key={t}>{t}</p>)}{s.items&&<ul>{s.items.map(t=><li key={t}>{t}</li>)}</ul>}</section>)}
+        <DeliveryEvidence path={page.path}/>
         {page.faqs.length>0&&<section className="en-section" aria-labelledby="questions"><h2 id="questions">Common questions</h2>{page.faqs.map(f=><details className="en-faq" key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>}
         <section className="en-section en-sources" aria-labelledby="sources"><h2 id="sources">Sources and scope</h2><p>This page is published by REUMLAB, operated by <span lang="ko">{SITE.legalName}</span>. Service conditions and project examples are based on the linked public records. General planning checklists are examples, not claims about an undisclosed client.</p><ul>{page.sources.map(s=><li key={s.href}><SourceLink {...s}/></li>)}</ul><p className="en-small">English content published <time dateTime={ENGLISH_UPDATED}>November 24, 2026</time>. Prices are drawn from the shared published price source. To request a correction, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with the page URL.</p></section>
       </div></div>
