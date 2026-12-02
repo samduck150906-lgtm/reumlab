@@ -6,14 +6,21 @@ const root = process.argv[2] ?? 'out';
 const records = JSON.parse(fs.readFileSync('content/public-page-review.json', 'utf8'));
 const normalized = text => text.replace(/\s+/g, '').normalize('NFC');
 const cache = new Map();
+// Thousands of retained DOMs exceed the production builder's Node heap.
+// Keep recently used source pages without retaining the entire site.
+const MAX_CACHED_DOCUMENTS = 32;
 function documentFor(pathname) {
   const decoded = decodeURIComponent(pathname);
   if (!cache.has(decoded)) {
     const filename = path.join(root, decoded.slice(1), 'index.html');
     if (!fs.existsSync(filename)) throw new Error('Missing public page: ' + decoded);
     cache.set(decoded, parse(fs.readFileSync(filename, 'utf8')));
+    if (cache.size > MAX_CACHED_DOCUMENTS) cache.delete(cache.keys().next().value);
   }
-  return cache.get(decoded);
+  const doc = cache.get(decoded);
+  cache.delete(decoded);
+  cache.set(decoded, doc);
+  return doc;
 }
 const results = [];
 for (const [pathname, record] of Object.entries(records)) {
