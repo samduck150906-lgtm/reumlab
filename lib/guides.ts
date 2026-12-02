@@ -4,6 +4,7 @@
  * 각 가이드는 고유 본문(섹션) + FAQ를 가짐. JSON-LD: Article + FAQPage + BreadcrumbList.
  */
 import { SITE } from './seo';
+import { searchDescription } from './search-descriptions';
 import { GUIDE_DECISION_EXAMPLES } from './guide-decision-examples';
 import { decideFromContent, fingerprint, type IndexDecision } from './index-quality';
 
@@ -2397,6 +2398,9 @@ export const GUIDES: GuideDef[] = [
   },
 ];
 
+for (const guide of GUIDES) {
+  guide.description = searchDescription(`/guide/${guide.slug}/`, guide.description);
+}
 const GUIDE_BY_SLUG = Object.fromEntries(GUIDES.map((g) => [g.slug, g]));
 export function getGuide(slug: string): GuideDef | undefined {
   return GUIDE_BY_SLUG[slug];

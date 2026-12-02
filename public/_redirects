@@ -30,6 +30,9 @@
 /앱개발/         /flutter/         301
 /솔루션SaaS      /ai-development/  301
 /솔루션SaaS/     /ai-development/  301
+# Netlify normalizes this mixed-case legacy alias to lowercase.
+/솔루션saas      /ai-development/  301!
+/솔루션saas/     /ai-development/  301!
 # AI서비스개발: 기존 정적 별칭 파일의 shadowing과 Netlify 소문자 정규화 대응.
 # 2026-11-10 운영 확인: 대문자 주소 → 소문자 주소 301 → noindex 정적 문서 200.
 # 원래 지정한 최종 목적지를 유지하며, 이 네 별칭만 강제한다.
@@ -61,6 +64,18 @@
 /portfolio/unmanned-rental-studio-landing/  /portfolio/space-booking/   301
 /portfolio/marketer-matching-platform       /portfolio/life-match/      301
 /portfolio/marketer-matching-platform/      /portfolio/life-match/      301
+# Preserve the older privacy aliases without an intermediate redirect.
+# baa6244 renamed these to the anonymous slugs mapped immediately above.
+/portfolio/ute-studio-rental                /portfolio/space-booking/   301
+/portfolio/ute-studio-rental/               /portfolio/space-booking/   301
+/portfolio/marbee-marketer-matching         /portfolio/life-match/      301
+/portfolio/marbee-marketer-matching/        /portfolio/life-match/      301
+# This retired AI example has no surviving equivalent case page. Link to
+# the relevant service, without presenting another customer's case as the same project.
+/portfolio/role-prompt-engine-app          /ai-development/           301
+/portfolio/role-prompt-engine-app/         /ai-development/           301
+/portfolio/ai-handler                     /ai-development/           301
+/portfolio/ai-handler/                    /ai-development/           301
 /portfolio            /portfolio/   301
 /portfolio/*          /portfolio/   301
 
@@ -224,6 +239,12 @@
 /blog/flutter-app-mvp-ijeum/                /flutter/                   301
 /blog/flutter-11                            /flutter/                   301
 /blog/flutter-11/                           /flutter/                   301
+/blog/flutter-12                            /flutter/                   301
+/blog/flutter-12/                           /flutter/                   301
+/blog/landing-page-jejak-biyong              /guide/web-cost/            301
+/blog/landing-page-jejak-biyong/             /guide/web-cost/            301
+/blog/ai-chatbot-gaebal-sijak-beobeun         /guide/chatbot-cost/        301
+/blog/ai-chatbot-gaebal-sijak-beobeun/        /guide/chatbot-cost/        301
 /blog/mvp-gaebal-biyong-gigan               /guide/mvp-cost/            301
 /blog/mvp-gaebal-biyong-gigan/              /guide/mvp-cost/            301
 /blog/mvp-gaebal-bijeongongja-daehyo        /guide/non-developer-app/   301

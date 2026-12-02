@@ -1,4 +1,5 @@
 import { SITE } from '@/lib/seo';
+import { searchDescription } from './search-descriptions';
 import { fingerprint, jaccard, visibleLength } from './index-quality';
 
 export interface BlogPost {
@@ -15,6 +16,8 @@ export interface BlogPost {
    */
   h1?: string;
   description: string;
+  /** Existing compact card copy remains stable when the search summary is edited. */
+  listingDescription?: string;
   keywords: string[];
   publishedAt: string;
   updatedAt?: string;
@@ -349,6 +352,11 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
   },
 ];
+
+for (const post of BLOG_POSTS) {
+  post.listingDescription = post.description;
+  post.description = searchDescription(`/blog/${post.slug}/`, post.description);
+}
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((p) => p.slug === slug);

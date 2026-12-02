@@ -1,4 +1,5 @@
 import { SITE } from './seo';
+import { searchDescription } from './search-descriptions';
 
 export type SeoWebsitePageId = 'MAIN' | 'REGIONAL' | 'COST' | 'STAFFING';
 export type SeoWebsiteIndustryPageId =
@@ -70,7 +71,7 @@ export const SEO_WEBSITE_PAGES: SeoWebsitePage[] = [
     slug: '',
     title: '검색 잘되는 홈페이지 제작 | 네이버·구글 SEO 홈페이지 | 름랩',
     description:
-      '검색 유입을 고려한 홈페이지를 제작합니다. 업종과 서비스 지역에 맞춘 페이지 설계부터 모바일 화면, 문의 연결, 기술 SEO와 검색 등록 범위를 확인하세요.',
+      searchDescription('/seo-website/', '검색 유입을 고려한 홈페이지를 제작합니다. 업종과 서비스 지역에 맞춘 페이지 설계부터 모바일 화면, 문의 연결, 기술 SEO와 검색 등록 범위를 확인하세요.'),
     h1: '검색 잘되는 홈페이지 제작',
     eyebrow: '검색을 고려한 홈페이지 제작',
     lead:

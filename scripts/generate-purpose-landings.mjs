@@ -16,6 +16,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
 const OUT = process.argv[2] ? path.resolve(process.argv[2]) : path.join(ROOT, 'out');
 const DOMAIN = 'https://reumlab.com';
+const DESCRIPTION_REPAIRS = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/search-description-repairs.json'), 'utf8'));
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -415,6 +416,7 @@ const PURPOSE_ACCEPTANCE = {
   'service-renewal': ['운영 중단을 줄이는 인수 순서', '저장소·배포·도메인·DB·외부 서비스의 소유자와 접근 가능 범위를 확인하고 비밀값은 공개 문의에 첨부하지 않습니다. 현재 운영본과 복제 검수 환경을 구분해 백업 복구, 로그인·결제·관리자 핵심 흐름을 확인합니다. 데이터 이전과 주소 변경이 있다면 대조 항목·전환 시간·되돌릴 조건을 먼저 정하고 인수 문서에 남깁니다.'],
 };
 for (const landing of LANDINGS) {
+  landing.metaDesc = DESCRIPTION_REPAIRS[`/${landing.slug}/`] ?? landing.metaDesc;
   const [title, text] = PURPOSE_ACCEPTANCE[landing.slug];
   landing.bespoke.push({ title, type: 'note', text });
 }
