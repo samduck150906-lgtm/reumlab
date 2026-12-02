@@ -2358,3 +2358,74 @@ body *:not(code):not(pre):not(kbd):not(samp) {
 /* 질문별 답변(/answers/) — 답변이 다루는 검색어를 화면에 그대로 보인다(숨김 텍스트 금지) */
 .answer-keywords-label { margin: 10px 0 4px; font-size: 12.5px; font-weight: 700; color: var(--text-dim); }
 .answer-keywords { margin: 0; font-size: 13.5px; line-height: 1.8; color: var(--text-sub); word-break: keep-all; overflow-wrap: anywhere; }
+
+/* Shared presentation tokens; page content and SEO contracts are unchanged. */
+:root {
+  --bg: #f9fafb;
+  --bg-warm: #fff;
+  --bg-cream: #f2f4f6;
+  --bg-card: #fff;
+  --bg-card-alt: #f2f4f6;
+  --text: #191f28;
+  --text-sub: #4e5968;
+  --text-dim: #657184;
+  --green: #2563eb;
+  --green-deep: #1d4ed8;
+  --green-dim: #edf3ff;
+  --border: #e5e8ed;
+  --radius: 24px;
+  --radius-sm: 16px;
+  --shadow: 0 8px 28px rgba(25, 31, 40, .045);
+  --motion-soft: cubic-bezier(.22, 1, .36, 1);
+}
+body { letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.sec-title { line-height: 1.25; letter-spacing: -.035em; }
+.sec-desc, .guide-content p { line-height: 1.85; }
+.nav:not(.enternal-nav), .nav:not(.enternal-nav).scrolled {
+  background: rgba(255, 255, 255, .9);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border-bottom-color: rgba(25, 31, 40, .045);
+  box-shadow: 0 4px 20px rgba(25, 31, 40, .025);
+}
+.nav:not(.enternal-nav) .nav-inner { min-height: 64px; }
+.nav:not(.enternal-nav) .nav-links a { color: #4e5968; }
+.nav:not(.enternal-nav) .nav-cta { color: #fff; background: #2563eb; border-radius: 14px; }
+.next-service-menu__panel { border-color: transparent; border-radius: 22px; box-shadow: 0 18px 55px rgba(25, 31, 40, .1); }
+.btn-primary, .btn-outline, .nav-cta, .price-btn {
+  border-radius: 16px;
+  transition: transform .3s var(--motion-soft), background-color .2s ease, box-shadow .3s var(--motion-soft);
+}
+.btn-primary { background: #2563eb; box-shadow: 0 8px 22px rgba(37, 99, 235, .16); }
+.btn-primary:active, .btn-outline:active, .nav-cta:active, .price-btn:active { transform: scale(.96); }
+:is(.stat-card, .svc, .app-card, .web-card, .price-card, .blog-card, .vvip-tier) {
+  border-color: transparent;
+  border-radius: 24px;
+  box-shadow: 0 8px 28px rgba(25, 31, 40, .045);
+}
+.stat-card, .svc, .blog-card { padding: 28px; }
+.svc-icon, .app-card-emoji, .app-feature-icon { border-radius: 16px; }
+.public-page-review, .delivery-evidence, .geo-practical-evidence { border-radius: 24px; }
+.guide-toc { border-radius: 20px; border-color: transparent; background: #f2f4f6; }
+.guide-table-wrap { border-radius: 20px; }
+.guide-table th, .guide-table td { padding: 15px 18px; }
+.apply-form { border-radius: 24px; border-color: transparent; box-shadow: 0 12px 36px rgba(25, 31, 40, .06); }
+.apply-form input, .apply-form select, .apply-form textarea { border-radius: 14px; }
+/* Tailwind landing cards keep their existing dark/white text pairings. */
+main :is(article.rounded-2xl, a.rounded-2xl, div.rounded-2xl.border, section.rounded-2xl) {
+  border-radius: 24px;
+  box-shadow: 0 8px 28px rgba(25, 31, 40, .045);
+}
+main :is(.bg-white.border-slate-200, .bg-white.border-slate-200\/80) { border-color: transparent; }
+main a.rounded-xl, main button.rounded-xl { border-radius: 16px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .svc:hover, .web-card:hover, .blog-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(25, 31, 40, .075); }
+}
+@media (max-width: 640px) {
+  .stat-card, .svc, .blog-card { padding: 24px; }
+  .container { padding-inline: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary, .btn-outline, .nav-cta, .price-btn { transition: none; }
+  .btn-primary:active, .btn-outline:active, .nav-cta:active, .price-btn:active { transform: none; }
+}
