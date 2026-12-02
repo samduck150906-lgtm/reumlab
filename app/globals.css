@@ -2382,6 +2382,7 @@ body { letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .sec-title { line-height: 1.25; letter-spacing: -.035em; }
 .sec-desc, .guide-content p { line-height: 1.85; }
 .nav:not(.enternal-nav), .nav:not(.enternal-nav).scrolled {
+  padding-block: 0;
   background: rgba(255, 255, 255, .9);
   backdrop-filter: blur(16px) saturate(150%);
   -webkit-backdrop-filter: blur(16px) saturate(150%);
