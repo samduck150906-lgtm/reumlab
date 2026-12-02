@@ -5,14 +5,15 @@ import { indexableBlogPosts } from '@/lib/blog-posts';
 import { SITE } from '@/lib/seo';
 import { BreadcrumbJsonLdTrail } from '@/components/JsonLd';
 import BusinessFooter from '@/components/BusinessFooter';
+import { searchDescription } from '@/lib/search-descriptions';
 
 const canonical = `${SITE.domain}/blog/`;
+const description = searchDescription('/blog/', '앱·웹 개발과 외주 실무 칼럼입니다.');
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.domain),
   title: { absolute: '블로그 | 앱개발 비용·MVP·Flutter·홈페이지 제작 실무 칼럼 | 름랩' },
-  description:
-    '앱 개발 비용, MVP 개발 기간, Flutter 외주, 랜딩페이지 제작 비용 등 창업자가 궁금한 개발·외주 주제를 정리한 름랩 칼럼입니다.',
+  description,
   alternates: { canonical },
   openGraph: {
     type: 'website',
@@ -20,13 +21,13 @@ export const metadata: Metadata = {
     url: canonical,
     siteName: SITE.name,
     title: '창업자를 위한 앱·웹·외주 인사이트 | 름랩',
-    description: '비전공 대표를 위한 앱·웹 개발, 견적 비교, 운영·이관 기준을 정리한 칼럼입니다.',
+    description,
     images: [{ url: SITE.defaultOgImage, width: 1200, height: 630, alt: 'Reum Lab 블로그' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: '창업자를 위한 앱·웹·외주 인사이트 | 름랩',
-    description: 'MVP·외주·유지보수 실무 칼럼.',
+    description,
     images: [SITE.defaultOgImage],
   },
   robots: { index: true, follow: true },
@@ -78,7 +79,7 @@ export default function BlogIndexPage() {
                         {p.title}
                       </h2>
                       <p className="svc-desc" style={{ flex: 1 }}>
-                        {p.description}
+                        {p.listingDescription ?? p.description}
                       </p>
                       <span className="mono" style={{ fontSize: 11, color: 'var(--green)' }}>
                         /blog/{p.slug}/

@@ -1,5 +1,6 @@
 import { RELATED_KEYWORDS_BY_PILLAR, mergeRelatedKeywords } from './keyword-coverage';
 import { SERVICE_ACCEPTANCE } from './service-acceptance';
+import { searchDescription } from './search-descriptions';
 
 const SOCIAL_PROFILES = [
   { label: '네이버 플레이스', url: 'https://naver.me/FORRCoFc' },
@@ -1130,6 +1131,14 @@ export const PAGE_SEO_MAP: Record<string, PageSeo> = {
     canonical: 'https://reumlab.com/website-agency/',
   },
 };
+
+for (const page of Object.values(PAGE_SEO_MAP)) {
+  const description = searchDescription(new URL(page.canonical).pathname, page.description);
+  if (description !== page.description) {
+    page.description = description;
+    page.ogDescription = description;
+  }
+}
 
 // File2 연관키워드(관련 검색어) 반영 — 필러별 보조 키워드를 keywords 에 중복 없이 병합.
 // (버퍼 의도 학습·언어 키워드는 lib/keyword-coverage.ts 에서 이미 제외됨)
