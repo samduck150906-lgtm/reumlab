@@ -7,13 +7,13 @@ import { SITE } from '../lib/seo';
 import { BLOG_POSTS, blogCanonical, blogShouldIndex } from '../lib/blog-posts';
 import { GUIDES, guideCanonical, guideDecision } from '../lib/guides';
 import { COMPARES, compareCanonical, compareDecision } from '../lib/compare';
-import { articleForFeed, escapeXml, cdata, validContentDate } from './lib/feed-content.mjs';
+import { articleForFeed, escapeXml, cdata, validContentDate, compareFeedRecency } from './lib/feed-content.mjs';
 
 const items = [
   ...BLOG_POSTS.filter(b => blogShouldIndex(b.slug)).map(b => ({ ...b, link: blogCanonical(b.slug) })),
   ...GUIDES.filter(g => guideDecision(g.slug)?.inSitemap).map(g => ({ ...g, link: guideCanonical(g.slug) })),
   ...COMPARES.filter(c => compareDecision(c.slug)?.inSitemap).map(c => ({ ...c, link: compareCanonical(c.slug) })),
-].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.link.localeCompare(b.link));
+].sort(compareFeedRecency);
 const seen = new Set<string>();
 const reports: object[] = [];
 const dates: Date[] = [];

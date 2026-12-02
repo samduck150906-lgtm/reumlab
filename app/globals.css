@@ -2430,3 +2430,8 @@ main a.rounded-xl, main button.rounded-xl { border-radius: 16px; }
   .btn-primary, .btn-outline, .nav-cta, .price-btn { transition: none; }
   .btn-primary:active, .btn-outline:active, .nav-cta:active, .price-btn:active { transform: none; }
 }
+.geo-practical-evidence .geo-worked-example { margin-top: 32px; padding-top: 24px; border-top: 1px solid #dce3ed; }
+.geo-practical-evidence .geo-worked-example h3 { font-size: clamp(19px, 2.2vw, 24px); line-height: 1.5; scroll-margin-top: 90px; }
+.geo-practical-evidence .geo-worked-example p { line-height: 1.9; margin-block: 16px; }
+.geo-practical-evidence .geo-example-table caption { text-align: left; font-weight: 600; padding-block: 12px; }
+.geo-practical-evidence nav { margin-block: 24px; }

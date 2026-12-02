@@ -44,8 +44,18 @@ for (const [path, record] of Object.entries(GEO_PRACTICAL_EVIDENCE)) {
   const graph = nodes(section).find(n => n['@id'] === `${SITE.domain}${path}#${record.id}`);
   assert.ok(graph); assert.equal(graph.text, record.answer);
   assert.deepEqual(graph.citation, record.sources.map(s => s.url));
-  assert.equal(section.querySelectorAll('tbody tr').length, record.rows.length);
+  assert.equal(section.querySelectorAll('table.geo-practical-checks tbody tr').length, record.rows.length);
   for (const row of record.rows) for (const text of row) assert.ok(normalized(section.textContent).includes(normalized(text)));
+  if (record.example) {
+    const example = section.querySelector('.geo-worked-example');
+    assert.ok(example && example.querySelectorAll('[id]').some(node => node.id === record.example!.id));
+    assert.equal(example.querySelectorAll('tbody tr').length, record.example.rows.length);
+    for (const row of record.example.rows) for (const text of row) assert.ok(normalized(example.textContent).includes(normalized(text)));
+    const part = graph.hasPart.find((node: { '@id': string }) => node['@id'] === `${SITE.domain}${path}#${record.example!.id}`);
+    assert.equal(part?.text, [record.example.introduction, ...record.example.rows.map(row => row.join(' · ')), record.example.conclusion].join('\n'));
+  }
+  assert.equal(section.querySelector('time')?.getAttribute('datetime'), record.updatedAt ?? '2026-11-17');
+  for (const related of record.related ?? []) assert.ok(section.querySelectorAll('a[href]').some(node => node.getAttribute('href') === related.href));
   practical.push({ path, checks: record.rows.length, sources: record.sources.map(s => s.url) });
 }
 const hub = readPage('/answers/'); const llms = readFileSync(join(out, 'llms.txt'), 'utf8');
