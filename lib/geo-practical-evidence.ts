@@ -117,6 +117,38 @@ export const GEO_PRACTICAL_EVIDENCE: Record<string, PracticalEvidenceRecord> = {
       { href: '/guide/outsourcing-checklist/#mvp-deliverable-comparison', label: '같은 기능을 개발사별로 비교하는 요청서 예시' },
     ],
   },
+  '/guide/dev-process/': {
+    id: 'windows-project-acceptance', updatedAt: '2026-12-03',
+    title: '윈도우 프로그램 외주 의뢰 시 설치·업데이트 범위는 무엇을 확인하나요?',
+    answer: 'Windows 프로그램은 화면 개발과 함께 대상 운영체제, 설치·배포 방법, 업데이트, 로컬 파일·장치 접근, 관리자 권한과 장애 복구를 별도 범위로 확인합니다. 브라우저에서 쓰는 웹 서비스인지 PC에 설치할 프로그램인지 먼저 구분하고, 실제 대상 PC에서 검수할 조건을 요청서에 적습니다.',
+    rows: [
+      ['사용 환경', 'Windows 버전·설치 권한·사용자 역할과 연결 장치 등 실제 사용 조건을 정리합니다.', '대상 PC·운영체제·역할별 시험 목록'],
+      ['설치와 배포', '설치 파일, 배포 채널과 서명·업데이트 운영 주체를 확인합니다. 필요한 방식은 기술 검토 후 합의합니다.', '설치·최초 실행·삭제·업데이트의 인수 범위'],
+      ['로컬 연동', '파일·프린터·사내 시스템 연동 여부와 연결이 끊겼을 때의 처리 범위를 확인합니다.', '연동 대상·접근 권한·실패 처리 조건'],
+      ['운영과 이관', '문제 발생 시 남길 로그, 고객 소유 계정과 다른 담당자가 재빌드할 방법을 확인합니다.', '로그 수집 범위·저장소·빌드 및 배포 문서'],
+    ],
+    sources: [
+      { title: 'Microsoft Learn — Windows 앱 패키징·배포 개요', url: 'https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/' },
+      { title: '름랩 — 소스코드 이관과 실행 문서', url: 'https://reumlab.com/source-handover/' },
+    ],
+    example: {
+      id: 'windows-install-update-example', title: 'Windows 업무 프로그램의 가상 인수 시험 예시',
+      introduction: '특정 기술의 납품 실적이나 정액 패키지 포함 기능을 뜻하지 않는 범위 검토 예시입니다. 직원이 파일을 불러오고 결과를 확인하는 PC 업무 프로그램을 가정합니다. Windows 개발 가능 여부와 비용·일정은 요구 환경을 검토한 뒤 별도로 정합니다.',
+      head: ['가상 사용 조건', '의뢰 전에 합의할 동작', '검수할 결과'],
+      rows: [
+        ['개발 도구가 없는 대상 PC', '합의한 설치 방식으로 설치하고 필요한 실행 환경을 안내한다', '설치 파일·대상 PC·최초 실행 결과'],
+        ['일반 직원 계정으로 파일을 불러온다', '허용 경로를 읽고 접근할 수 없는 파일에는 이해할 수 있는 오류를 표시한다', '허용·거절 입력과 오류 안내'],
+        ['기존 버전 사용 중 업데이트한다', '기존 설정과 작업 자료의 처리·백업·복구 방법을 사전에 정한다', '업데이트 전후 설정·자료 대조와 복구 절차'],
+        ['네트워크나 연동 장치 연결이 끊긴다', '중단된 작업과 완료된 작업을 구분하고 합의한 재시도나 보류로 처리한다', '연결 중단·재연결·중복 처리 여부'],
+      ],
+      conclusion: '모바일 앱의 공개 패키지 가격을 Windows 프로그램의 확정 견적으로 해석하지 않습니다. 같은 기능 목록이어도 설치·배포·권한·로컬 연동 조건을 함께 비교해야 견적의 포함 범위가 드러납니다.',
+    },
+    related: [
+      { href: '/guide/outsourcing-checklist/#mvp-deliverable-comparison', label: '같은 사용자 흐름으로 개발 제안 비교하기' },
+      { href: '/source-handover/', label: '코드와 실행·배포 문서의 이관 범위' },
+      { href: '/erp/', label: '브라우저 기반 업무 시스템의 개발 범위' },
+    ],
+  },
   '/guide/outsourcing-checklist/': {
     id: 'mvp-deliverable-acceptance', updatedAt: '2026-12-03',
     title: 'MVP 기획·디자인·제작 업체는 어떤 산출물로 비교하나요?',

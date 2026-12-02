@@ -7,6 +7,16 @@ export function validContentDate(value) {
   if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== value || date.getTime() > Date.now() + 86400000) throw new Error(`Invalid/future content date: ${value}`);
   return date;
 }
+// Surface genuinely revised articles while keeping their original RSS pubDate.
+export function compareFeedRecency(a, b) {
+  const revised = item => {
+    const published = validContentDate(item.publishedAt);
+    const modified = validContentDate(item.updatedAt || item.publishedAt);
+    if (modified < published) throw new Error(`Modification predates publication: ${item.link}`);
+    return modified.getTime();
+  };
+  return revised(b) - revised(a) || b.publishedAt.localeCompare(a.publishedAt) || a.link.localeCompare(b.link);
+}
 export function articleForFeed(page, canonical) {
   const source = page.querySelector('main article');
   if (!source) throw new Error(`Missing rendered article: ${canonical}`);
