@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" fill="none">
+  <defs>
+    <linearGradient id="a" x1="220" y1="160" x2="720" y2="740" gradientUnits="userSpaceOnUse"><stop stop-color="#b7d5ff"/><stop offset=".24" stop-color="#417ced"/><stop offset=".52" stop-color="#183e9c"/><stop offset=".76" stop-color="#79a7ff"/><stop offset="1" stop-color="#102251"/></linearGradient>
+    <linearGradient id="b" x1="760" y1="230" x2="260" y2="750" gradientUnits="userSpaceOnUse"><stop stop-color="#132c66"/><stop offset=".27" stop-color="#4a82f5"/><stop offset=".5" stop-color="#c5ddff"/><stop offset=".72" stop-color="#3a6cd1"/><stop offset="1" stop-color="#132857"/></linearGradient>
+    <linearGradient id="edge" x1="250" y1="160" x2="750" y2="720" gradientUnits="userSpaceOnUse"><stop stop-color="#d3e5ff" stop-opacity=".9"/><stop offset=".5" stop-color="#6fa4ff" stop-opacity=".08"/><stop offset="1" stop-color="#92baff" stop-opacity=".6"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#3472e8" stop-opacity=".22"/><stop offset="1" stop-color="#3472e8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="480" cy="450" r="410" fill="url(#light)"/>
+  <g opacity=".2" stroke="#6088c8" stroke-width=".7"><path d="M80 680h780M80 740h780M80 800h780M80 860h780M450 590 80 900M450 590 240 900M450 590 420 900M450 590 600 900M450 590 780 900"/></g>
+  <ellipse cx="490" cy="443" rx="230" ry="302" transform="rotate(36 490 443)" stroke="#061127" stroke-width="86"/>
+  <ellipse cx="490" cy="430" rx="230" ry="302" transform="rotate(36 490 430)" stroke="url(#a)" stroke-width="62"/>
+  <ellipse cx="490" cy="430" rx="260" ry="332" transform="rotate(36 490 430)" stroke="url(#edge)" stroke-width="1.5"/>
+  <ellipse cx="490" cy="458" rx="257" ry="140" transform="rotate(-35 490 458)" stroke="#07152d" stroke-width="64"/>
+  <ellipse cx="490" cy="449" rx="257" ry="140" transform="rotate(-35 490 449)" stroke="url(#b)" stroke-width="48"/>
+  <ellipse cx="490" cy="449" rx="281" ry="164" transform="rotate(-35 490 449)" stroke="url(#edge)" stroke-width="1"/>
+  <path d="M518 154c95 3 177 52 209 127" stroke="#bcd8ff" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="765" cy="315" r="4" fill="#b5d4ff"/><circle cx="245" cy="643" r="3" fill="#71a4ff"/>
+</svg>
