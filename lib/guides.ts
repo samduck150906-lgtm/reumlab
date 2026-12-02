@@ -6,6 +6,7 @@
 import { SITE } from './seo';
 import { searchDescription } from './search-descriptions';
 import { GUIDE_DECISION_EXAMPLES } from './guide-decision-examples';
+import { GEO_PRACTICAL_EVIDENCE } from './geo-practical-evidence';
 import { decideFromContent, fingerprint, type IndexDecision } from './index-quality';
 
 export interface GuideSection {
@@ -2400,6 +2401,9 @@ export const GUIDES: GuideDef[] = [
 
 for (const guide of GUIDES) {
   guide.description = searchDescription(`/guide/${guide.slug}/`, guide.description);
+  // Only a page whose practical content was actually revised gets a new date.
+  const practicalUpdated = GEO_PRACTICAL_EVIDENCE[`/guide/${guide.slug}/`]?.updatedAt;
+  if (practicalUpdated) guide.updatedAt = practicalUpdated;
 }
 const GUIDE_BY_SLUG = Object.fromEntries(GUIDES.map((g) => [g.slug, g]));
 export function getGuide(slug: string): GuideDef | undefined {

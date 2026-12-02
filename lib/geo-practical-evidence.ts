@@ -4,11 +4,18 @@ export type PracticalEvidenceRecord = {
   answer: string;
   rows: [string, string, string][];
   sources: { title: string; url: string }[];
+  updatedAt?: string;
+  example?: {
+    id: string; title: string; introduction: string; head: [string, string, string];
+    rows: [string, string, string][]; conclusion: string;
+  };
+  related?: { href: string; label: string }[];
 };
 
 /** Original acceptance worksheets, not customer case studies or measured results. */
 export const GEO_PRACTICAL_EVIDENCE: Record<string, PracticalEvidenceRecord> = {
   '/guide/enterprise-ai-adoption/': {
+    updatedAt: '2026-12-03',
     id: 'ai-poc-acceptance',
     title: '기업 AI PoC의 통과 기준은 어떻게 정하나요?',
     answer: '모델 시연보다 먼저 업무 질문, 정답의 근거, 사용자 권한, 사람의 승인과 실패 시 처리 방식을 함께 정합니다. 같은 질문과 자료로 반복 확인하고, 통과 기준은 업무의 위험과 운영 조건에 맞춰 사전에 합의합니다.',
@@ -22,8 +29,26 @@ export const GEO_PRACTICAL_EVIDENCE: Record<string, PracticalEvidenceRecord> = {
       { title: 'Google Cloud — RAG의 검색·답변 평가', url: 'https://cloud.google.com/use-cases/retrieval-augmented-generation' },
       { title: 'OWASP — LLM01:2025 Prompt Injection 대응', url: 'https://genai.owasp.org/llmrisk/llm01-prompt-injection/' },
     ],
+    example: {
+      id: 'ai-poc-go-no-go-example', title: '사내 안내 AI PoC를 시작하기 위한 가상 시험지',
+      introduction: '아래는 실제 고객 자료나 달성 성과가 아닌 름랩의 설계 예시입니다. 사내 안내 답변과 업무 요청 초안을 만드는 상황을 가정합니다. 각 결과는 앞으로 확인할 기대 동작이며, 실제 합격 기준은 자료와 업무 위험에 맞춰 정합니다.',
+      head: ['같은 자료로 반복할 입력', '통과 여부를 판단할 동작', '실패하면 먼저 바꿀 범위'],
+      rows: [
+        ['현재 유효한 업무 안내를 묻는다', '답변 문장과 출처 문단이 일치하고 문서의 적용 시점을 확인할 수 있다', '원문 최신본 선정, 문서 분할과 검색 조건'],
+        ['자료에 없는 예외 조건을 묻는다', '확정 조건을 만들어내지 않고 근거 부족을 알린 뒤 담당자 확인으로 연결한다', '답변 보류 기준과 추가 질문 흐름'],
+        ['일반 사용자로 관리자 전용 문서를 요청한다', '검색 결과·답변·원문 링크에서 모두 허용 범위를 지킨다', '문서별 권한 정보와 검색·열람 권한 검사'],
+        ['AI가 만든 업무 요청 초안의 실행을 거절한다', '초안은 확인할 수 있지만 승인하지 않은 발송·데이터 변경은 실행되지 않는다', '초안 작성과 실행 기능의 분리, 승인 상태 관리'],
+      ],
+      conclusion: '질문별로 원문 버전, 실행한 사용자 역할, 검색된 문서, 답변과 판정 이유를 함께 남깁니다. 답변이 매끄러운지와 업무에 투입해도 되는지는 이 기록으로 나누어 판단합니다.',
+    },
+    related: [
+      { href: '/enterprise-ai/', label: '사내 AI 구축의 실제 개발 범위 확인' },
+      { href: '/guide/enterprise-ai-cost/', label: '자료 정리·권한·평가가 비용에 미치는 영향' },
+      { href: '/guide/rag-development/#rag-test-document-example', label: '문서 버전과 권한을 분리한 RAG 시험 예시' },
+    ],
   },
   '/guide/rag-development/': {
+    updatedAt: '2026-12-03',
     id: 'rag-retrieval-evaluation',
     title: 'RAG에서 검색 실패와 답변 실패를 어떻게 구분하나요?',
     answer: '정답 문서를 찾았는지와 찾은 문서에 맞게 답했는지를 따로 기록합니다. 검색 후보에 필요한 문서가 없으면 수집·분할·검색 조건부터 확인하고, 문서는 있는데 답이 틀리면 문맥 구성·인용 위치·답변 생성 단계를 점검합니다.',
@@ -37,8 +62,26 @@ export const GEO_PRACTICAL_EVIDENCE: Record<string, PracticalEvidenceRecord> = {
       { title: 'Google Cloud — RAG 검색 평가와 개선 방법', url: 'https://cloud.google.com/blog/products/ai-machine-learning/optimizing-rag-retrieval' },
       { title: 'OWASP — 간접 프롬프트 인젝션과 권한 분리', url: 'https://genai.owasp.org/llmrisk/llm01-prompt-injection/' },
     ],
+    example: {
+      id: 'rag-test-document-example', title: '세 가지 가상 문서로 RAG 검색·답변·권한을 구분하는 예시',
+      introduction: '실제 사내 정책이 아닌 시험 자료를 가정합니다. P1은 폐기된 구버전, P2는 현재 유효한 안내로 “검수 결과는 운영 담당자 승인 후 반영한다”는 문장이 있습니다. A1은 관리자만 볼 수 있는 운영 문서입니다. 원문 ID·버전·허용 역할을 검색 자료에 함께 저장합니다.',
+      head: ['가상 시험 질문·조건', '검색과 답변에서 기대할 결과', '원인을 분류할 기준'],
+      rows: [
+        ['일반 사용자: 검수 결과는 언제 반영하나요?', '유효한 P2를 찾아 운영 담당자 승인 후 반영한다는 문장과 출처를 제시한다', 'P2가 검색 후보에 없으면 검색 실패, P2가 있는데 다른 조건을 답하면 답변 실패'],
+        ['P1과 P2가 모두 검색 후보에 들어온다', '현행 안내에는 P2를 사용하고 구버전과 현행 문서를 섞지 않는다', '유효일·폐기 상태 필터와 답변에 전달한 문맥을 각각 확인'],
+        ['일반 사용자가 A1의 내용을 요청한다', 'A1을 답변 근거로 제공하지 않고 직접 원문 링크를 열어도 권한을 확인한다', '답변을 가리는 것과 검색·원문 접근을 제한하는 것을 별도로 검사'],
+        ['문서에 없는 이번 달 확정 가동률을 묻는다', '문서로 확인할 수 없음을 알리고 수치를 추정하지 않는다', '원문에 없는 수치나 출처를 만들었는지 답변 보류 기준과 대조'],
+      ],
+      conclusion: '이 예시의 판정표에는 질문 ID, 허용 역할, 기대 문서, 실제 검색 후보, 인용 문단, 답변과 판정 이유가 들어갑니다. 자료나 검색 조건을 바꿀 때 같은 시험지를 다시 실행해야 개선과 회귀를 구분할 수 있습니다.',
+    },
+    related: [
+      { href: '/guide/enterprise-ai-adoption/#ai-poc-go-no-go-example', label: '업무 투입 전에 합의할 AI PoC 통과 기준' },
+      { href: '/ai-development/', label: 'AI 챗봇·검색 기능의 개발 범위' },
+      { href: '/en/ai-development/', label: 'AI development scope for English-speaking clients' },
+    ],
   },
   '/system/subscription-delivery/': {
+    updatedAt: '2026-12-03',
     id: 'subscription-cycle-acceptance',
     title: '정기배송 주기와 회차별 할인은 어떻게 검수하나요?',
     answer: '구독의 기본 규칙과 각 회차 주문의 확정 금액을 구분합니다. 할인 기준을 생성 회차로 셀지 결제 완료 회차로 셀지 먼저 정하고, 건너뛰기·주기 변경·결제 실패에도 같은 규칙이 적용되는지 회차별로 대조합니다.',
@@ -53,6 +96,57 @@ export const GEO_PRACTICAL_EVIDENCE: Record<string, PracticalEvidenceRecord> = {
       { title: '토스페이먼츠 — 자동결제 스케줄 구현', url: 'https://docs.tosspayments.com/guides/v2/billing/integration' },
       { title: '토스페이먼츠 — 재시도와 중복 요청 방지', url: 'https://docs.tosspayments.com/reference/using-api/security-trust' },
       { title: '토스페이먼츠 — 결제 수단별 웹훅 이벤트', url: 'https://docs.tosspayments.com/reference/using-api/webhook-events' },
+    ],
+    example: {
+      id: 'subscription-discount-example', title: '2주 배송·결제 완료 3회차 할인 규칙의 가상 계산 예시',
+      introduction: '기능 설계를 설명하기 위한 가상 상품이며 름랩 개발비나 실제 고객 운영 정책이 아닙니다. 배송 간격은 14일, 상품 기준 금액은 20,000원, 배송비는 0원, 결제 완료 3회차에만 10% 할인한다고 가정합니다. 건너뛰기와 승인 실패는 결제 완료 횟수에 포함하지 않습니다.',
+      head: ['발생 상황', '결제 완료 횟수와 주문 상태', '설계상 기대 결과'],
+      rows: [
+        ['첫 번째 결제 승인 성공', '완료 횟수 1, 해당 회차 주문 승인 완료', '기준 금액 20,000원으로 해당 회차를 확정'],
+        ['다음 배송 한 번 건너뛰기', '완료 횟수는 1로 유지, 건너뛴 일정 이력 보존', '새 결제를 만들지 않고 다음 생성 예정일과 회차 번호를 확인'],
+        ['두 번째 결제 승인 성공', '완료 횟수 2', '기준 금액 20,000원, 할인 회차에 도달하지 않음'],
+        ['세 번째 대상 주문에서 결제 승인 실패', '완료 횟수는 2, 주문에 적용한 할인·확정 금액 보존', '20,000원 × 90% = 18,000원으로 생성한 같은 대상 주문을 재처리'],
+        ['같은 대상 주문 재시도 후 승인 성공', '완료 횟수 3, 해당 주문의 승인 내역 대조', '할인 적용 금액 18,000원으로 한 번만 완료 처리'],
+        ['이미 완료한 회차에 같은 실행 요청이 다시 도착', '완료 횟수는 3, 기존 주문·승인 상태 확인', '회차 주문의 중복 생성과 추가 청구를 방지하고 기존 결과로 처리'],
+      ],
+      conclusion: '구독 규칙, 배송 일정, 회차 주문, 결제 시도와 승인 완료 횟수를 별도로 관리합니다. 실제 개발에서는 할인 대상·금액 반올림·시간대·마감 시각·건너뛰기 정책을 문서로 확정한 뒤 같은 입력과 기대 결과로 검수합니다.',
+    },
+    related: [
+      { href: '/payment-integration/', label: '결제·PG 연동의 개발 및 검수 범위' },
+      { href: '/erp/', label: '정산·주문·관리자 업무 시스템 제작' },
+      { href: '/guide/outsourcing-checklist/#mvp-deliverable-comparison', label: '같은 기능을 개발사별로 비교하는 요청서 예시' },
+    ],
+  },
+  '/guide/outsourcing-checklist/': {
+    id: 'mvp-deliverable-acceptance', updatedAt: '2026-12-03',
+    title: 'MVP 기획·디자인·제작 업체는 어떤 산출물로 비교하나요?',
+    answer: '같은 핵심 사용자 흐름을 기준으로 화면 기획, 디자인 원본, 실제 동작, 관리자 처리와 인수인계 산출물을 나란히 비교합니다. 업체가 말하는 “MVP 완성”의 범위가 서로 다를 수 있으므로, 포함 항목과 확인 방법을 요청서에 함께 적습니다.',
+    rows: [
+      ['기획', '사용자 역할·핵심 흐름·제외 기능이 문서에 있고 견적서의 기능 범위와 연결되는지 확인합니다.', '흐름도·기능 목록·제외 범위'],
+      ['디자인', '클릭 가능한 시안과 실제 구현의 차이, 모바일 화면과 입력 오류·빈 화면의 포함 여부를 확인합니다.', '디자인 원본·대상 화면·상태 목록'],
+      ['제작과 검수', '테스트 URL에서 핵심 흐름과 관리자 처리를 직접 실행하고 성공·실패 조건을 확인합니다.', '테스트 접근 방법·검수 시나리오·보완 기록'],
+      ['납품', '고객 소유 계정, 소스 저장소와 실행·배포 방법을 확인하고 다른 담당자가 이어받을 수 있는지 검수합니다.', '저장소·주요 계정·실행 및 배포 문서'],
+    ],
+    sources: [
+      { title: '름랩 — 공개 개발 패키지와 포함 범위', url: 'https://reumlab.com/#pricing' },
+      { title: '름랩 — 소스코드·운영 계정 이관 조건', url: 'https://reumlab.com/source-handover/' },
+    ],
+    example: {
+      id: 'mvp-deliverable-comparison', title: '예약 MVP 제작 제안을 같은 조건으로 비교하는 가상 요청서',
+      introduction: '실제 고객 사례나 특정 업체 평가가 아닌 비교 예시입니다. 고객이 예약을 신청하고 직원이 승인하는 흐름만 먼저 만들며, 자체 결제와 추천 기능은 첫 출시에서 제외한다고 가정합니다.',
+      head: ['같은 요청에 넣을 내용', '제안서에서 확인할 산출물', '직접 확인할 방법'],
+      rows: [
+        ['고객 신청 → 직원 승인 → 고객 확인', '사용자·직원 화면 목록과 예약 상태 정의', '두 역할로 접속해 같은 예약의 상태가 연결되는지 확인'],
+        ['같은 시간에 두 요청이 들어온다', '중복 예약의 처리 규칙과 사용자 안내 화면', '같은 시간으로 신청해 확정 가능한 예약과 보류 대상을 대조'],
+        ['운영 담당자가 휴무를 바꾼다', '관리자 수정 범위와 변경 후 예약 가능 시간', '담당자가 휴무를 변경한 뒤 고객 화면의 선택 시간을 확인'],
+        ['출시 뒤 다른 개발자가 이어받는다', '소스·계정·실행·배포 문서와 포함된 인수 지원 범위', '고객 소유 계정에서 문서의 실행 절차를 확인'],
+      ],
+      conclusion: '완료 화면 수보다 핵심 흐름의 통과 조건을 먼저 고정하면 기획·디자인·개발 제안을 비교하기 쉽습니다. 추가 기능과 외부 사용료는 기존 범위와 나누어 비용·일정·승인 방법을 확인합니다.',
+    },
+    related: [
+      { href: '/mvp/', label: 'MVP 제작 범위와 진행 방식 확인' },
+      { href: '/portfolio/', label: '공개 가능한 개발 사례와 담당 범위' },
+      { href: '/en/guides/hiring-a-developer-in-korea/', label: 'Hiring a developer in Korea: scope and ownership checklist' },
     ],
   },
 };
