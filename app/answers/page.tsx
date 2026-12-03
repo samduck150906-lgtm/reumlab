@@ -77,6 +77,17 @@ export default function AnswersHubPage() {
               </p>
             </aside>
 
+            <section className="guide-summary" aria-labelledby="compare-deliverables" style={{ marginTop: 28 }}>
+              <h2 id="compare-deliverables">업체를 비교하기 전에 받을 결과물을 정하세요</h2>
+              <p>가격표의 기능 이름이 같아도 실제로 받는 관리자 화면, 테스트 범위, 배포 계정과 소스코드 이관 조건은 다를 수 있습니다. 업체마다 같은 사용 상황을 제시하고 포함·제외 항목과 검수 결과를 함께 받으면 비교 기준이 명확해집니다.</p>
+              <ul>
+                <li>앱·웹 MVP: 회원·예약·취소 같은 동작을 누가 처리하고 어떤 화면과 자료를 받는지 <Link href="/guide/outsourcing-checklist/#mvp-deliverable-comparison">예약 MVP 산출물 비교 예시</Link>로 정리하세요.</li>
+                <li>사내 AI: 시연 답변 하나 대신 근거 문서, 열람 권한, 모르는 질문의 보류 조건을 <Link href="/guide/enterprise-ai-adoption/#ai-poc-go-no-go-example">PoC 진행·보류 판단표</Link>로 합의하세요.</li>
+                <li>문서 검색 AI: 잘못된 답변을 발견하면 문서 검색과 답변 생성 중 어디서 문제가 났는지 <Link href="/guide/rag-development/#rag-test-document-example">RAG 시험 문서와 질문 예시</Link>로 구분하세요.</li>
+              </ul>
+              <p>연결된 표는 실제 납품 실적이나 성과 수치가 아닌 가상 검수 예시입니다. 요구 환경과 기능 범위에 따라 구현 가능 여부·비용·일정을 별도로 확인해야 합니다.</p>
+            </section>
+
             <div className="guide-table-wrap" style={{ marginTop: 28 }}>
               <table className="guide-table">
                 <caption>질문별 답변</caption>
