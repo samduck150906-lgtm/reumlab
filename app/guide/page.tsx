@@ -147,6 +147,38 @@ export default function GuideHubPage() {
             </p>
           </section>
 
+          <section className="section-inner" style={{ paddingTop: 8 }} aria-labelledby="practical-reading-paths">
+            <h2 id="practical-reading-paths" className="section-title" style={{ fontSize: '1.3rem' }}>지금 결정할 일부터 읽어보세요</h2>
+            <p className="hub-intro">비용만 비교하기 전에 무엇을 만들고, 어떤 결과를 확인할지 정하면 읽을 자료도 달라집니다. 아래 예시는 실제 고객사 성과가 아닌 범위 검토와 검수 연습용 자료입니다.</p>
+            <div className="link-grid" style={{ marginTop: 16 }}>
+              <div className="faq-item">
+                <h3 style={{ fontSize: '1rem', marginBottom: 8 }}>MVP 견적의 포함 범위를 비교할 때</h3>
+                <p className="hub-intro">같은 예약 기능이어도 관리자 권한, 취소 처리, 소스코드 이관 범위가 다르면 같은 견적이 아닙니다. 기능명 옆에 받을 산출물과 확인 방법을 적고 제외 항목도 대조하세요.</p>
+                <Link href="/guide/outsourcing-checklist/#mvp-deliverable-comparison">예약 MVP 산출물 비교 예시 보기</Link>
+              </div>
+              <div className="faq-item">
+                <h3 style={{ fontSize: '1rem', marginBottom: 8 }}>Windows 업무 프로그램을 검토할 때</h3>
+                <p className="hub-intro">개발 도구가 없는 PC의 설치, 일반 직원 권한, 업데이트 후 자료 유지, 연결 중단을 각각 시험 조건으로 정리하세요. Windows 개발 가능 여부와 비용·일정은 요구 환경을 검토한 뒤 별도로 정합니다.</p>
+                <Link href="/guide/dev-process/#windows-install-update-example">설치·업데이트 인수 시험 예시 보기</Link>
+              </div>
+              <div className="faq-item">
+                <h3 style={{ fontSize: '1rem', marginBottom: 8 }}>사내 AI의 첫 적용 업무를 고를 때</h3>
+                <p className="hub-intro">업무 하나와 제한된 자료로 시작해 근거 있는 답변, 권한 밖 요청 거절, 모르는 질문의 보류를 확인하세요. 합의한 검수 기준을 통과한 뒤 적용 범위를 넓히는 순서로 검토합니다.</p>
+                <Link href="/guide/enterprise-ai-adoption/#ai-poc-go-no-go-example">AI 도입 PoC 진행·보류 판단표 보기</Link>
+              </div>
+              <div className="faq-item">
+                <h3 style={{ fontSize: '1rem', marginBottom: 8 }}>문서 검색 AI의 오답 원인을 찾을 때</h3>
+                <p className="hub-intro">검색 단계에서 필요한 문서를 못 찾은 것과 찾은 문서로 잘못 답한 것을 나눠 기록하세요. 구버전·최신 문서와 열람 제한 문서를 구분한 작은 시험 세트로 권한과 출처 처리를 확인할 수 있습니다.</p>
+                <Link href="/guide/rag-development/#rag-test-document-example">RAG 문서·권한 시험 예시 보기</Link>
+              </div>
+              <div className="faq-item">
+                <h3 style={{ fontSize: '1rem', marginBottom: 8 }}>정기배송의 할인·건너뛰기 규칙을 정할 때</h3>
+                <p className="hub-intro">주문 회차와 성공한 결제 횟수를 구분하고, 건너뛰기·실패 후 재시도·중복 알림이 다음 배송과 할인 조건에 미치는 영향을 적으세요. 정상 결제뿐 아니라 예외 상황의 검수 결과도 필요합니다.</p>
+                <Link href="/system/subscription-delivery/#subscription-discount-example">회차별 할인과 실패·재시도 예시 보기</Link>
+              </div>
+            </div>
+          </section>
+
           <div className="section-inner" style={{ paddingTop: 8 }}>
             <h2 className="section-title" style={{ fontSize: '1.3rem' }}>가이드 ({GUIDE_LIST.length})</h2>
             <div className="link-grid">

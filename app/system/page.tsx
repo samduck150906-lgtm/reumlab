@@ -99,6 +99,18 @@ export default function SystemHubPage() {
             <p className="hub-intro">매장 주문 전달은 QR 주문, 순번 호출은 웨이팅, 시간 단위 공간 재고는 공간대여, 반복 회차 생성은 정기배송을 확인하세요. 현장 기록·집계는 업무관리, 서류·진행 상태의 거래처 공유는 무역 업무, 색상·부위 선택 후 견적은 차량 시뮬레이션으로 구분했습니다. 장비나 외부 시스템을 쓰고 있다면 제품명·연동 권한·자료 내보내기 가능 여부를 함께 알려 주세요.</p>
           </div>
 
+          <section className="section-inner" style={{ paddingTop: 8 }} aria-labelledby="subscription-decision-notes">
+            <h2 id="subscription-decision-notes" className="section-title" style={{ fontSize: '1.3rem' }}>정기배송은 회차 규칙부터 확인하세요</h2>
+            <p className="hub-intro">상품을 반복해서 결제하는 기능과 배송을 운영하는 기능은 함께 대조해야 합니다. 견적을 요청할 때는 다음 세 가지를 먼저 적어 주세요.</p>
+            <ol className="hub-intro" style={{ paddingLeft: 24 }}>
+              <li>첫 배송일과 반복 주기, 마감 시간, 고객이 다음 배송을 건너뛸 수 있는 조건</li>
+              <li>할인의 기준이 주문 생성 횟수인지 성공한 결제 횟수인지, 결제 실패 후 재시도할 때 적용할 규칙</li>
+              <li>배송 생성·취소·환불을 누가 처리하는지와 같은 결제 알림이 다시 와도 중복 주문을 만들지 않을 확인 방법</li>
+            </ol>
+            <p className="hub-intro">규칙이 정해지면 정상 회차, 건너뛰기, 실패 후 재시도, 중복 알림을 입력과 예상 결과로 나란히 적어 검수합니다. 실제 고객사 실적이나 확정 견적을 뜻하지 않는 <Link href="/system/subscription-delivery/#subscription-discount-example">정기배송 회차·할인 계산 예시</Link>에서 비교할 항목을 확인할 수 있습니다.</p>
+            <p className="hub-intro">시스템 전체를 한 번에 만들기 어렵다면 첫 출시의 고객 화면·관리자 기능·예외 처리부터 나누세요. <Link href="/guide/outsourcing-checklist/#mvp-deliverable-comparison">MVP 산출물 비교표</Link>를 활용해 포함 범위와 별도 개발 항목을 견적 전에 합의할 수 있습니다.</p>
+          </section>
+
           <div className="section-inner" style={{ paddingTop: 8 }}>
             <h2 className="section-title" style={{ fontSize: '1.3rem' }}>시스템 목록</h2>
             <div className="link-grid" style={{ gridTemplateColumns: '1fr', gap: 12 }}>
