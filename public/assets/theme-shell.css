@@ -11,6 +11,8 @@
   :root { color-scheme: light dark; --semantic-surface: light-dark(var(--primitive-white),var(--primitive-navy)); --semantic-text: light-dark(var(--primitive-ink),var(--primitive-paper)); --semantic-focus: light-dark(var(--primitive-blue),var(--primitive-sky)); }
   :root[data-theme="light"] { color-scheme: light; }
   :root[data-theme="dark"] { color-scheme: dark; }
+  /* Preserve readable brand colors on the bright Kakao contact surface. */
+  a[href^="https://pf.kakao.com/"], .btn--kakao, .mcta__btn--kakao { color-scheme: light; }
 }
 .theme-control {
   --component-panel: var(--semantic-surface); --component-label: var(--semantic-text);

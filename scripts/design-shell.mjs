@@ -53,6 +53,15 @@ function color(token) {
     if (![6, 8].includes(h.length)) return null;
     return { rgb: [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)), alpha: h.length === 8 ? String(parseInt(h.slice(6), 16) / 255) : '1' };
   }
+  if (/^hsla?\(/.test(s)) {
+    const hsl = token.slice(token.indexOf('(') + 1, -1).match(/^\s*(-?[\d.]+)(?:deg)?\s*(?:,\s*|\s+)([\d.]+)%\s*(?:,\s*|\s+)([\d.]+)%(?:\s*(?:,|\/)\s*([\s\S]+))?\s*$/);
+    if (!hsl) return null;
+    const h = ((Number(hsl[1]) % 360) + 360) % 360 / 360;
+    const sat = Number(hsl[2]) / 100, lum = Number(hsl[3]) / 100;
+    if (sat > 1 || lum > 1) return null;
+    const f = n => { const k = (n + h * 12) % 12; const a = sat * Math.min(lum, 1 - lum); return 255 * (lum - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))); };
+    return { rgb: [f(0), f(8), f(4)].map(c => Number(c.toFixed(5))), alpha: hsl[4]?.trim() || '1' };
+  }
   if (!/^rgba?\(/.test(s)) return null;
   const inner = token.slice(token.indexOf('(') + 1, -1);
   const match = inner.match(/^\s*(\d+(?:\.\d+)?)\s*(?:,\s*|\s+)(\d+(?:\.\d+)?)\s*(?:,\s*|\s+)(\d+(?:\.\d+)?)(?:\s*(?:,|\/)\s*([\s\S]+))?\s*$/);

@@ -33,6 +33,14 @@ test('theme companions retain light colors and opacity variables, preserve SVG a
   assert.ok(!result.css.includes('.logo') && !result.css.includes('@font-face'));
 });
 
+test('minified translucent HSL surfaces receive dark colors without losing opacity', () => {
+  const result = themeCompanion('.header{background:hsla(0,0%,100%,.97);color:hsl(210 50% 20%)}');
+  assert.equal(result.coverage.declarations, 2);
+  assert.ok(result.css.includes('15 25 43'));
+  assert.ok(result.css.includes('/ .97'));
+  assert.ok(result.css.includes('25.5 51 76.5'));
+});
+
 test('final shell preserves all body bytes, canonical, schema, forms and existing hashed stylesheets', () => {
   const dir = mkdtempSync(join(tmpdir(), 'reumlab-shell-')); mkdirSync(join(dir, '_next'));
   const css = '.page{background:#fff;color:#0b1b33}'; writeFileSync(join(dir, '_next', 'original-hash.css'), css);
