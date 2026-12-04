@@ -191,7 +191,7 @@ export function applyShell(dir) {
     const bodyBefore = html.match(/<body\b[\s\S]*/i)?.[0];
     // Next15 dropped Next14's manifest crossorigin attribute. Retain the
     // established same-origin manifest request behavior without a duplicate link.
-    html = html.replace(/<link\b(?=[^>]*\brel="manifest")(?=[^>]*\bhref="\/site\.webmanifest")[^>]*>/gi,
+    if (html.includes('self.__next_f')) html = html.replace(/<link\b(?=[^>]*\brel="manifest")(?=[^>]*\bhref="\/site\.webmanifest")[^>]*>/gi,
       tag => /\bcrossorigin\s*=/i.test(tag) ? tag : tag.replace(/(\/?>)$/, ' crossorigin="use-credentials"$1'));
     const doc = parse(html);
     const sheets = [];
