@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { EVENT, leadSourceOf, pageContext, pageTypeOf, serviceOf, pushEvent } from '@/lib/analytics';
 // import 가 하나도 없는 모듈이다 — lib/ai-search-architecture.ts 를 직접 부르면
 // lib/seo.ts(수백 KB)가 이 클라이언트 번들에 통째로 딸려 들어간다.
