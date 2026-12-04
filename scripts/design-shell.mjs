@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import postcss from 'postcss';
 import valueParser from 'postcss-value-parser';
 import { parse } from 'node-html-parser';
+import { analyticsLoaderBodies } from '../lib/flight-script-bodies.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const digest = (s) => createHash('sha256').update(s).digest('hex');
@@ -25,6 +26,9 @@ const mediaScript = `(function(){var q=matchMedia('(prefers-color-scheme: dark)'
 export function scriptPolicy(html) {
   const doc = parse(html, { comment: true });
   const hashes = new Set();
+  // next/script inserts this exact existing body after hydration. It lives in
+  // Flight, so hashing only the visible wrapper would block it under CSP.
+  for (const body of analyticsLoaderBodies(html)) hashes.add(cspHash(body));
   for (const s of doc.querySelectorAll('script')) {
     const src = s.getAttribute('src');
     if (!src) { if (s.innerHTML.trim()) hashes.add(cspHash(s.innerHTML)); continue; }

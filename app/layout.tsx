@@ -4,7 +4,6 @@ import './globals.css';
 import Nav from '../components/Nav';
 import { Analytics } from '../components/Analytics';
 import { AnalyticsDataLayer } from '../components/AnalyticsDataLayer';
-import FloatingContact from '../components/FloatingContact';
 import { getSite } from '../lib/data';
 import { PAGE_SEO_MAP, SITE } from '@/lib/seo';
 import { SiteEntityJsonLd } from '@/components/JsonLd';
@@ -108,7 +107,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <div id={TOSS_BANNER_ID} data-nosnippet="" dangerouslySetInnerHTML={{ __html: '' }} />
         <script dangerouslySetInnerHTML={{ __html: TOSS_BANNER_SCRIPT }} />
         {children}
-        <FloatingContact />
       </body>
     </html>
   );

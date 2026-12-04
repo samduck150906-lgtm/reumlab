@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { EVENT, leadSourceOf, pageContext, pageTypeOf, serviceOf, pushEvent } from '@/lib/analytics';
 // import 가 하나도 없는 모듈이다 — lib/ai-search-architecture.ts 를 직접 부르면
 // lib/seo.ts(수백 KB)가 이 클라이언트 번들에 통째로 딸려 들어간다.
@@ -129,12 +129,15 @@ export default function LandingInquiryForm({
   defaultServiceType,
   variant = 'default',
   defaultIndustry,
+  landingPath,
   submitLabel = '프로젝트 검토 요청하기',
 }: {
   landingSlug: string;
   defaultServiceType?: string;
   variant?: Variant;
   defaultIndustry?: SeoWebsiteIndustryChoice;
+  /** Actual path for shared non-/l/ SEO page inquiries; existing defaults stay intact. */
+  landingPath?: string;
   submitLabel?: string;
 }) {
   const isAiSearch = variant === 'ai-search-architecture';
@@ -481,7 +484,7 @@ export default function LandingInquiryForm({
       className="mx-auto max-w-2xl rounded-2xl bg-white p-6 text-left shadow-card-hover sm:p-8"
     >
       <input type="hidden" name="form-name" value={FORM_NAME} />
-      <input type="hidden" name="유입_랜딩" value={isSeoWebsite ? `/${landingSlug}/` : (LANDING_PATH[variant] ?? `l/${landingSlug}`)} />
+      <input type="hidden" name="유입_랜딩" value={landingPath ?? (isSeoWebsite ? `/${landingSlug}/` : (LANDING_PATH[variant] ?? `l/${landingSlug}`))} />
       <input type="hidden" name="문의서비스" value={INQUIRY_SERVICE[variant] ?? (defaultServiceType || '')} />
       <input type="hidden" name="유입_경로" value={ctx.path} />
       <input type="hidden" name="페이지_유형" value={ctx.pageType} />

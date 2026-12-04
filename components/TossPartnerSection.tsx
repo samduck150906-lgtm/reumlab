@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { TOSS_SECTION_ATTR, TOSS_SECTION_SCRIPT } from '@/lib/toss-banner.mjs';
+import SeoPageContact from '@/components/SeoPageContact';
 
 /**
  * 름랩 × 토스페이먼츠 협력사 소개 섹션 — 푸터 바로 위에 둔다(푸터 컴포넌트들이 렌더한다).
@@ -10,6 +11,7 @@ import { TOSS_SECTION_ATTR, TOSS_SECTION_SCRIPT } from '@/lib/toss-banner.mjs';
 export default function TossPartnerSection({ style }: { style?: CSSProperties }) {
   return (
     <>
+      <SeoPageContact />
       <div {...{ [TOSS_SECTION_ATTR]: '' }} data-nosnippet="" style={style} dangerouslySetInnerHTML={{ __html: '' }} />
       <script dangerouslySetInnerHTML={{ __html: TOSS_SECTION_SCRIPT }} />
     </>
