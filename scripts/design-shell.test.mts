@@ -36,11 +36,13 @@ test('theme companions retain light colors and opacity variables, preserve SVG a
 test('final shell preserves all body bytes, canonical, schema, forms and existing hashed stylesheets', () => {
   const dir = mkdtempSync(join(tmpdir(), 'reumlab-shell-')); mkdirSync(join(dir, '_next'));
   const css = '.page{background:#fff;color:#0b1b33}'; writeFileSync(join(dir, '_next', 'original-hash.css'), css);
+  writeFileSync(join(dir, 'styles.css'), 'body{background:#f9fafb;color:#14243b}');
   const body = '<body><main><h1>공개 본문</h1><form method="post"><input name="form-name" value="main-apply"></form></main><script type="application/ld+json">{"@type":"Service"}</script></body></html>';
-  const head = '<html lang="ko"><head><link rel="canonical" href="https://reumlab.com/example/"><link rel="stylesheet" href="/_next/original-hash.css"></head>';
+  const head = '<html lang="ko"><head><link rel="canonical" href="https://reumlab.com/example/"><link rel="stylesheet" href="/_next/original-hash.css"><link rel="stylesheet" href="styles.css"></head>';
   writeFileSync(join(dir, 'index.html'), head + body); writeFileSync(join(dir, 'verification.html'), 'verification-only');
   const report = applyShell(dir); const html = readFileSync(join(dir, 'index.html'), 'utf8');
   assert.equal(report.pages, 1); assert.equal(report.original_assets_rewritten, 0);
+  assert.equal(report.companions, 2);
   assert.equal(html.slice(html.indexOf('<body>')), body);
   assert.ok(html.includes('href="https://reumlab.com/example/"'));
   assert.equal(readFileSync(join(dir, '_next', 'original-hash.css'), 'utf8'), css);

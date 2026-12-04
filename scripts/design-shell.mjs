@@ -169,8 +169,11 @@ export function applyShell(dir) {
     const doc = parse(html);
     const sheets = [];
     for (const link of doc.querySelectorAll('link[rel="stylesheet"]')) {
-      const href = link.getAttribute('href'); if (!href?.startsWith('/') || href.startsWith('//')) continue;
-      const path = resolve(dir, '.' + href.split('?')[0]);
+      const href = link.getAttribute('href'); if (!href) continue;
+      const pageUrl = new URL(relative(dir, file).replace(/\\/g, '/'), 'https://reumlab.com/');
+      const sheetUrl = new URL(href, pageUrl);
+      if (sheetUrl.origin !== 'https://reumlab.com') continue;
+      const path = resolve(dir, '.' + decodeURIComponent(sheetUrl.pathname));
       if (!path.startsWith(resolve(dir) + '/') && !path.startsWith(resolve(dir) + '\\')) throw new Error('Stylesheet path outside output');
       if (existsSync(path)) sheets.push(readFileSync(path, 'utf8'));
     }
