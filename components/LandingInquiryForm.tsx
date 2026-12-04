@@ -121,7 +121,7 @@ const FEATURES_PLACEHOLDER: Partial<Record<Variant, string>> = {
 const SITE_URL_UNKNOWN = '아직 없음 / 주소 확인 필요';
 
 const inputCls =
-  'w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-[15px] text-slate-800 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20';
+  'w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-[16px] text-slate-800 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20';
 const labelCls = 'mb-1.5 block text-sm font-semibold text-slate-700';
 
 export default function LandingInquiryForm({
