@@ -21,7 +21,7 @@ import { robotsFor } from '@/lib/index-quality';
 import { GuideArticleJsonLd } from '@/components/JsonLd';
 import BusinessFooter from '@/components/BusinessFooter';
 
-type Props = { params: { topic: string } };
+type Props = { params: Promise<{ topic: string }> };
 
 /** 콘텐츠를 실제로 고친 날짜 — 빌드 시각을 쓰지 않는다 */
 const PUBLISHED = '2026-10-24';
@@ -32,7 +32,8 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params: pendingParams }: Props): Promise<Metadata> {
+  const params = await pendingParams;
   const t = getAnswerTopic(params.topic);
   if (!t) notFound();
   const canonical = answerCanonical(t.slug);
@@ -75,7 +76,8 @@ function KeywordList({ keywords }: { keywords: string[] }) {
   return <p className="answer-keywords">{keywords.join(' · ')}</p>;
 }
 
-export default function AnswerTopicPage({ params }: Props) {
+export default async function AnswerTopicPage({ params: pendingParams }: Props) {
+  const params = await pendingParams;
   const t = getAnswerTopic(params.topic);
   if (!t) notFound();
   const canonical = answerCanonical(t.slug);

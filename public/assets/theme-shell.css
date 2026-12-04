@@ -1,0 +1,32 @@
+/* Three tiers: primitive values → semantic roles → component values. */
+:root {
+  color-scheme: light;
+  --primitive-white: #fff; --primitive-navy: #0f192b;
+  --primitive-ink: #0b1b33; --primitive-paper: #e8effa;
+  --primitive-blue: #285edb; --primitive-sky: #aacaff;
+  --semantic-surface: var(--primitive-white); --semantic-text: var(--primitive-ink);
+  --semantic-focus: var(--primitive-blue);
+}
+@supports (color: light-dark(white, black)) {
+  :root { color-scheme: light dark; --semantic-surface: light-dark(var(--primitive-white),var(--primitive-navy)); --semantic-text: light-dark(var(--primitive-ink),var(--primitive-paper)); --semantic-focus: light-dark(var(--primitive-blue),var(--primitive-sky)); }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  /* Preserve readable brand colors on the bright Kakao contact surface. */
+  a[href^="https://pf.kakao.com/"], .btn--kakao, .mcta__btn--kakao, .partner-band__cta { color-scheme: light; }
+}
+.theme-control {
+  --component-panel: var(--semantic-surface); --component-label: var(--semantic-text);
+  position: fixed; z-index: 990; inset-inline-start: 12px;
+  bottom: calc(80px + env(safe-area-inset-bottom,0px));
+  color: var(--component-label); font: 600 14px/1.4 'Pretendard',system-ui,sans-serif;
+}
+.theme-control button { min-height: 44px; min-width: 44px; font: inherit; cursor: pointer; }
+.theme-control__toggle { display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid currentColor; border-radius: 24px; padding: 8px 12px; color: inherit; background: var(--component-panel); box-shadow: 0 3px 16px #0002; }
+.theme-control__panel { position: absolute; inset-inline-start: 0; bottom: 52px; min-width: 180px; padding: 8px; border: 1px solid currentColor; border-radius: 14px; color: inherit; background: var(--component-panel); box-shadow: 0 8px 30px #0003; }
+.theme-control__panel[hidden] { display: none; }
+.theme-control__panel button { display: block; width: 100%; border: 0; border-radius: 8px; padding: 8px 12px; text-align: start; background: transparent; color: inherit; }
+.theme-control__panel button[aria-pressed="true"] { background: var(--component-label); color: var(--component-panel); }
+.theme-control button:focus-visible { outline: 3px solid var(--semantic-focus); outline-offset: 3px; }
+.theme-control button:active { transform: scale(.97); }
+@media(prefers-reduced-motion:reduce) { .theme-control button:active { transform: none; } }
+@media print { .theme-control { display: none; } }

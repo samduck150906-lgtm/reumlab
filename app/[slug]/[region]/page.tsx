@@ -23,7 +23,7 @@ import { getGuide } from '@/lib/guides';
 import { getCompare } from '@/lib/compare';
 import { getBlogPostBySlug } from '@/lib/blog-posts';
 
-type Props = { params: { slug: string; region: string } };
+type Props = { params: Promise<{ slug: string; region: string }> };
 
 /**
  * 지역 페이지 title/description — 서비스마다 꼬리말이 다르다.
@@ -65,7 +65,8 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params: pendingParams }: Props): Promise<Metadata> {
+  const params = await pendingParams;
   const service = getService(params.slug);
   const region = getRegion(params.region);
   if (!service || !region) notFound();
@@ -104,7 +105,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function RegionServicePage({ params }: Props) {
+export default async function RegionServicePage({ params: pendingParams }: Props) {
+  const params = await pendingParams;
   const service = getService(params.slug);
   const region = getRegion(params.region);
   if (!service || !region) notFound();

@@ -1,0 +1,102 @@
+{
+  "checkedAt": "2026-12-04T09:43:18.971979+00:00",
+  "baseline": "2ad40c07d2f0dd36b0803d36346b54aa9c5a46dd",
+  "validation": "Compare each route source to HEAD after applying only Promise params typing, async signatures, and await binding. No body, metadata value, static params, form or URL changes. This is source validation, not runtime/build validation.",
+  "modules": [
+    {
+      "path": "app/[slug]/page.tsx",
+      "matchesOnlyCompatibilityTransform": true,
+      "convertedFunctions": 2
+    },
+    {
+      "path": "app/ai-automation/[slug]/page.tsx",
+      "matchesOnlyCompatibilityTransform": true,
+      "convertedFunctions": 2
+    },
+    {
+      "path": "app/ai-worker/[role]/page.tsx",
+      "matchesOnlyCompatibilityTransform": true,
+      "convertedFunctions": 2
+    },
+    {
+      "path": "app/answers/[topic]/page.tsx",
+      "matchesOnlyCompatibilityTransform": true,
+      "convertedFunctions": 2
+    },
+    {
+      "path": "app/app/[industry]/page.tsx",
+      "matchesOnlyCompatibilityTransform": true,
+      "convertedFunctions": 2
+    },
+    {
+      "path": "app/blog/[slug]/page.tsx",
+      "matchesOnlyCompatibilityTransform": true,
+      "convertedFunctions": 2
+    },
+    {
+      "path": "app/compare/[slug]/page.tsx",
+      "matchesOnlyCompatibilityTransform": true,
+      "convertedFunctions": 2
+    },
+    {
+      "path": "app/cost/[industry]/page.tsx",
+      "matchesOnlyCompatibilityTransform": true,
+      "convertedFunctions": 2
+    },
+    {
+      "path": "app/development-agency/[...segments]/page.tsx",
+      "matchesOnlyCompatibilityTransform": true,
+      "convertedFunctions": 2
+    },
+    {
+      "path": "app/guide/[topic]/page.tsx",
+      "matchesOnlyCompatibilityTransform": true,
+      "convertedFunctions": 2
+    },
+    {
+      "path": "app/h/[hubSlug]/page.js",
+      "matchesOnlyCompatibilityTransform": true,
+      "convertedFunctions": 2
+    },
+    {
+      "path": "app/l/[slug]/page.js",
+      "matchesOnlyCompatibilityTransform": true,
+      "convertedFunctions": 2
+    },
+    {
+      "path": "app/portfolio/[id]/page.tsx",
+      "matchesOnlyCompatibilityTransform": true,
+      "convertedFunctions": 2
+    },
+    {
+      "path": "app/seo-website/[slug]/page.tsx",
+      "matchesOnlyCompatibilityTransform": true,
+      "convertedFunctions": 2
+    },
+    {
+      "path": "app/seo-website/guides/[slug]/page.tsx",
+      "matchesOnlyCompatibilityTransform": true,
+      "convertedFunctions": 2
+    },
+    {
+      "path": "app/solution/[industry]/page.tsx",
+      "matchesOnlyCompatibilityTransform": true,
+      "convertedFunctions": 2
+    },
+    {
+      "path": "app/system/[slug]/page.tsx",
+      "matchesOnlyCompatibilityTransform": true,
+      "convertedFunctions": 2
+    },
+    {
+      "path": "app/website/[industry]/page.tsx",
+      "matchesOnlyCompatibilityTransform": true,
+      "convertedFunctions": 2
+    },
+    {
+      "path": "app/[slug]/[region]/page.tsx",
+      "matchesOnlyCompatibilityTransform": true,
+      "convertedFunctions": 2
+    }
+  ]
+}

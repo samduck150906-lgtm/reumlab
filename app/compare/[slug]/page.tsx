@@ -8,7 +8,7 @@ import { robotsFor } from '@/lib/index-quality';
 import { GuideArticleJsonLd } from '@/components/JsonLd';
 import BusinessFooter from '@/components/BusinessFooter';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return COMPARES.map((c) => ({ slug: c.slug }));
@@ -16,7 +16,8 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params: pendingParams }: Props): Promise<Metadata> {
+  const params = await pendingParams;
   const cmp = getCompare(params.slug);
   if (!cmp) notFound();
   const canonical = compareCanonical(cmp.slug);
@@ -44,7 +45,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function ComparePage({ params }: Props) {
+export default async function ComparePage({ params: pendingParams }: Props) {
+  const params = await pendingParams;
   const cmp = getCompare(params.slug);
   if (!cmp) notFound();
   const canonical = compareCanonical(cmp.slug);

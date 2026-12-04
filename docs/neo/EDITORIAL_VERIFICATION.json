@@ -1,0 +1,151 @@
+{
+  "checked_date": "2026-12-04",
+  "scope": "editorial source comparison only; no external posting, indexing or ranking validation",
+  "packages": [
+    {
+      "name": "웹 스타터",
+      "price": 980000,
+      "duration": "약 5일",
+      "facts_match": true,
+      "place_match": true
+    },
+    {
+      "name": "웹 + 강력 마케팅",
+      "price": 1960000,
+      "duration": "약 10일",
+      "facts_match": true,
+      "place_match": true
+    },
+    {
+      "name": "웹 비즈니스",
+      "price": 3800000,
+      "duration": "약 14일",
+      "facts_match": true,
+      "place_match": true
+    },
+    {
+      "name": "웹 프리미엄",
+      "price": 5800000,
+      "duration": "약 21일",
+      "facts_match": true,
+      "place_match": true
+    },
+    {
+      "name": "앱 라이트 MVP",
+      "price": 5800000,
+      "duration": "약 14일",
+      "facts_match": true,
+      "place_match": true
+    },
+    {
+      "name": "앱 스탠다드",
+      "price": 9800000,
+      "duration": "약 21일",
+      "facts_match": true,
+      "place_match": true
+    },
+    {
+      "name": "앱 AI",
+      "price": 13800000,
+      "duration": "약 30일",
+      "facts_match": true,
+      "place_match": true
+    },
+    {
+      "name": "앱 프리미엄",
+      "price": 19800000,
+      "duration": "약 45일",
+      "facts_match": true,
+      "place_match": true
+    }
+  ],
+  "calendar_rows": 12,
+  "articles": [
+    {
+      "file": "docs/neo/blog-drafts/01-source-handover.md",
+      "characters": 3351,
+      "question_sections": 6,
+      "faq_questions": 3,
+      "has_real_case_or_public_site_observation": true,
+      "draft_label": true
+    },
+    {
+      "file": "docs/neo/blog-drafts/02-booking-admin.md",
+      "characters": 3175,
+      "question_sections": 5,
+      "faq_questions": 3,
+      "has_real_case_or_public_site_observation": true,
+      "draft_label": true
+    },
+    {
+      "file": "docs/neo/blog-drafts/03-ai-acceptance.md",
+      "characters": 3275,
+      "question_sections": 5,
+      "faq_questions": 3,
+      "has_real_case_or_public_site_observation": true,
+      "draft_label": true
+    },
+    {
+      "file": "docs/neo/blog-drafts/04-renewal-urls.md",
+      "characters": 3622,
+      "question_sections": 6,
+      "faq_questions": 3,
+      "has_real_case_or_public_site_observation": true,
+      "draft_label": true
+    }
+  ],
+  "source_routes": [
+    {
+      "path": "/admin-page-development/",
+      "source_route_exists": true
+    },
+    {
+      "path": "/ai-worker/",
+      "source_route_exists": true
+    },
+    {
+      "path": "/portfolio/ai-work-hub/",
+      "source_route_exists": true
+    },
+    {
+      "path": "/portfolio/b2b-lead/",
+      "source_route_exists": true
+    },
+    {
+      "path": "/portfolio/space-booking/",
+      "source_route_exists": true
+    },
+    {
+      "path": "/renewal/",
+      "source_route_exists": true
+    },
+    {
+      "path": "/soho/",
+      "source_route_exists": true
+    },
+    {
+      "path": "/source-handover/",
+      "source_route_exists": true
+    }
+  ],
+  "broken_relative_links": [],
+  "pending": [
+    "real photos and usage consent",
+    "author reviewer credentials",
+    "visit parking holiday policy",
+    "official postcode lookup",
+    "external saved and published result for prepared text",
+    "325 material-wait items unchanged"
+  ],
+  "pass": true,
+  "historical_handoff_site_paths_not_document_links": [
+    {
+      "file": "docs/design/design-handoff.md",
+      "target": "/portfolio/"
+    },
+    {
+      "file": "docs/design/design-handoff.md",
+      "target": "/consultation/"
+    }
+  ]
+}

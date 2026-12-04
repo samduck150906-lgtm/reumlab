@@ -68,7 +68,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   const site = getSite();
   return (
-    <html lang="ko">
+    <html lang="ko" suppressHydrationWarning>
       <head>
         {/* Pretendard is self-hosted with font-display: swap; no remote font dependency. */}
         <meta name="theme-color" content="#0f1f3a" />

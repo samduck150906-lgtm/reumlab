@@ -23,6 +23,9 @@ import { ANSWER_TOPICS, ANSWERS_HUB, answerCanonical, answerDecision } from '@/l
 import { gitLastModified } from '../lib/lastmod';
 import { ENGLISH_INDEXABLE, englishUrl } from '../lib/english';
 
+// Next 15 GET handlers must opt in to build-time output for static export.
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const out: MetadataRoute.Sitemap = [];
   for (const page of ENGLISH_INDEXABLE) out.push({ url: englishUrl(page.path), lastModified: gitLastModified('lib/english.ts'), changeFrequency: 'monthly', priority: page.path === '/en/' ? 0.85 : 0.7 });

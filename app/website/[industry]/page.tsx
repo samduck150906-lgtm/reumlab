@@ -24,7 +24,7 @@ import { getIndustry } from '@/lib/industries';
 import { hasCost } from '@/lib/cost';
 import { hasSolution } from '@/lib/solution';
 
-type Props = { params: { industry: string } };
+type Props = { params: Promise<{ industry: string }> };
 
 export function generateStaticParams() {
   return WEBSITE_INDUSTRIES.map((d) => ({ industry: d.slug }));
@@ -32,7 +32,8 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params: pendingParams }: Props): Promise<Metadata> {
+  const params = await pendingParams;
   const d = getWebsiteIndustry(params.industry);
   if (!d) notFound();
 
@@ -70,7 +71,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function WebsiteIndustryPage({ params }: Props) {
+export default async function WebsiteIndustryPage({ params: pendingParams }: Props) {
+  const params = await pendingParams;
   const d = getWebsiteIndustry(params.industry);
   if (!d) notFound();
 

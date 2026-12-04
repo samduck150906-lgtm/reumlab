@@ -22,9 +22,10 @@ export function generateStaticParams() {
   return GENERATED_AUTOMATION_DOMAINS.map((domain) => ({ slug: domain.slug }));
 }
 
-type PageProps = { params: { slug: string } };
+type PageProps = { params: Promise<{ slug: string }> };
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params: pendingParams }: PageProps): Promise<Metadata> {
+  const params = await pendingParams;
   const domain = getAutomationDomain(params.slug);
   if (!domain || domain.publishMode !== 'generated') return {};
   const canonical = automationCanonical(domain);
@@ -64,7 +65,8 @@ const NOTE = {
   boxShadow: '0 10px 30px rgba(11,27,51,.06)',
 } as const;
 
-export default function AutomationDomainPage({ params }: PageProps) {
+export default async function AutomationDomainPage({ params: pendingParams }: PageProps) {
+  const params = await pendingParams;
   const domain = getAutomationDomain(params.slug);
   if (!domain || domain.publishMode !== 'generated' || !domain.copy) notFound();
   const copy = domain.copy;
