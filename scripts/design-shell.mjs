@@ -16,6 +16,11 @@ const scriptHosts = new Set([
   'https://www.googletagmanager.com', 'https://connect.facebook.net',
   'https://wcs.naver.net', 'https://wcs.pstatic.net',
 ]);
+// Existing Naver WCS loads this reviewed module dynamically. Limit the extra
+// permission to the exact URL, rather than opening the entire CDN origin.
+const scriptUrls = new Set(['https://ssl.pstatic.net/melona/libs/gfp-nac-module/synchronizer.js']);
+const preferenceScript = `(function(){try{var m=localStorage.getItem('reumlab-theme');if(m==='light'||m==='dark')document.documentElement.setAttribute('data-theme',m)}catch(e){}})();`;
+const mediaScript = `(function(){var q=matchMedia('(prefers-color-scheme: dark)');function sync(){var m=document.documentElement.getAttribute('data-theme');var dark=m==='dark'||(!m&&q.matches);document.querySelectorAll('link[data-reumlab-theme]').forEach(function(l){l.media=dark?'all':'not all'})}sync();window.addEventListener('reumlab-theme-change',sync);if(q.addEventListener)q.addEventListener('change',sync)})();`;
 
 export function scriptPolicy(html) {
   const doc = parse(html, { comment: true });
@@ -24,7 +29,7 @@ export function scriptPolicy(html) {
     const src = s.getAttribute('src');
     if (!src) { if (s.innerHTML.trim()) hashes.add(cspHash(s.innerHTML)); continue; }
     const u = new URL(src, 'https://reumlab.com');
-    if (u.origin !== 'https://reumlab.com' && !scriptHosts.has(u.origin)) {
+    if (u.origin !== 'https://reumlab.com' && !scriptHosts.has(u.origin) && !scriptUrls.has(u.href)) {
       throw new Error(`Unreviewed script origin: ${u.origin}`);
     }
   }
@@ -40,7 +45,7 @@ export function scriptPolicy(html) {
   // Hashes belong to this document only, including Next's route-specific payload.
   // Style policy remains permissive for existing React styles; no unsafe-eval or
   // unsafe-inline is allowed for scripts. Legacy demo handlers are individually hashed.
-  return `base-uri 'self'; object-src 'none'; script-src 'self' ${[...scriptHosts].join(' ')} ${[...hashes].join(' ')}; script-src-attr ${handlers.size ? `'unsafe-hashes' ${[...handlers].join(' ')}` : "'none'"}; form-action 'self'`;
+  return `base-uri 'self'; object-src 'none'; script-src 'self' ${[...scriptHosts, ...scriptUrls].join(' ')} ${[...hashes].join(' ')}; script-src-attr ${handlers.size ? `'unsafe-hashes' ${[...handlers].join(' ')}` : "'none'"}; form-action 'self'`;
 }
 
 function color(token) {
@@ -207,18 +212,18 @@ export function applyShell(dir) {
           declarations += result.coverage.declarations; companions++;
         } else cache.set(key, null);
       }
-      if (cache.get(key)) links.push(`<link rel="stylesheet" href="/assets/design/${cache.get(key)}" data-reumlab-theme>`);
+      if (cache.get(key)) links.push(`<link rel="stylesheet" href="/assets/design/${cache.get(key)}" media="(prefers-color-scheme: dark)" data-reumlab-theme>`);
     }
     // Append theme rules after original styles, but place the early preference
     // script at the head start, before the first paint. No body/React tree mutation.
-    html = html.replace(/<head([^>]*)>/i, `$&<script src="/assets/design/${scriptName}" data-reumlab-shell></script>`);
-    html = html.replace(/<\/head>/i, `<link rel="stylesheet" href="/assets/design/${baseName}">${links.join('')}</head>`);
+    html = html.replace(/<head([^>]*)>/i, `$&<script data-reumlab-preference>${preferenceScript}</script><script src="/assets/design/${scriptName}" defer data-reumlab-shell></script>`);
+    html = html.replace(/<\/head>/i, `<link rel="stylesheet" href="/assets/design/${baseName}">${links.join('')}<script data-reumlab-theme-media>${mediaScript}</script></head>`);
     const policy = scriptPolicy(html);
     html = html.replace(/<head([^>]*)>/i, `$&<meta http-equiv="Content-Security-Policy" content="${policy}" data-reumlab-policy>`);
     if (html.match(/<body\b[\s\S]*/i)?.[0] !== bodyBefore) throw new Error('Editorial/body preservation check failed');
     writeFileSync(file, html); pages++;
   }
-  return { pages, companions, color_declarations: declarations, original_assets_rewritten: 0, script_policy: 'per-document hashes; self and four reviewed analytics origins; no inline/eval blanket allowance', theme_limitations: ['SVG/media and React inline style attributes are preserved', 'CSS color functions outside supported hex/rgb/hsl/white/black are not migrated'] };
+  return { pages, companions, color_declarations: declarations, original_assets_rewritten: 0, script_policy: 'per-document hashes; self, four reviewed analytics origins and one exact existing Naver module URL; no inline/eval blanket allowance', theme_limitations: ['SVG/media and React inline style attributes are preserved', 'CSS color functions outside supported hex/rgb/hsl/white/black are not migrated'] };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

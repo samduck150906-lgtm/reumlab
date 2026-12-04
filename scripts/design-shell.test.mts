@@ -14,6 +14,8 @@ test('script policy hashes exact inline bytes and forbids blanket inline/eval an
   assert.ok(!policy.includes("'unsafe-inline'") && !policy.includes("'unsafe-eval'"));
   assert.ok(policy.includes("script-src-attr 'none'"));
   assert.throws(() => scriptPolicy('<script src="https://unreviewed.example/a.js"></script>'), /Unreviewed/);
+  assert.ok(scriptPolicy('<script src="https://ssl.pstatic.net/melona/libs/gfp-nac-module/synchronizer.js"></script>').includes('synchronizer.js'));
+  assert.throws(() => scriptPolicy('<script src="https://ssl.pstatic.net/unreviewed.js"></script>'), /Unreviewed/);
   assert.throws(() => scriptPolicy('<a href="javascript:alert(1)">x</a>'), /javascript/);
 });
 
@@ -61,6 +63,10 @@ test('final shell preserves all body bytes, canonical, schema, forms and existin
   const report = applyShell(dir); const html = readFileSync(join(dir, 'index.html'), 'utf8');
   assert.equal(report.pages, 1); assert.equal(report.original_assets_rewritten, 0);
   assert.equal(report.companions, 2);
+  assert.ok(html.includes('media="(prefers-color-scheme: dark)"'));
+  assert.ok(html.includes('defer data-reumlab-shell'));
+  assert.ok(html.indexOf('data-reumlab-preference') < html.indexOf('href="/_next/original-hash.css"'));
+  assert.ok(html.includes('data-reumlab-theme-media'));
   assert.equal(html.slice(html.indexOf('<body>')), body);
   assert.ok(html.includes('href="https://reumlab.com/example/"'));
   assert.equal(readFileSync(join(dir, '_next', 'original-hash.css'), 'utf8'), css);

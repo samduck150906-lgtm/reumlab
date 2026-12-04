@@ -6,6 +6,7 @@
   function apply(mode) {
     current = mode;
     if (mode === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
+    window.dispatchEvent(new Event('reumlab-theme-change'));
   }
   if (supported) apply(current);
   function ready() {
