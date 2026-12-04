@@ -11,6 +11,7 @@ import { scriptPolicy } from './design-shell.mjs';
 import { partnerMarkup, contactBarMarkup } from '../lib/seo-experience.mjs';
 import { EnglishSite } from '../components/EnglishSite';
 import { ENGLISH_PAGES } from '../lib/english';
+import LandingInquiryForm from '../components/LandingInquiryForm';
 
 test('all exported marketing families receive the shared assets without rewriting original body or search metadata',()=>{
   const dir=mkdtempSync(join(tmpdir(),'reumlab-seo-experience-'));
@@ -42,4 +43,13 @@ test('partnership and contact UI uses reviewed destinations, no invented accredi
     assert.ok(partner.querySelector('a[href="/payment-integration/"]'));assert.match(partner.toString(),/https:\/\/hyunlab.kr\//);assert.doesNotMatch(partner.text,/공식 인증|가입비 면제|최저 수수료|guaranteed/i);
     const bar=parse(contactBarMarkup(en));assert.equal(bar.querySelectorAll('a').length,3);assert.equal(bar.querySelector('a.sx-kakao')?.getAttribute('href'),'https://pf.kakao.com/_xkxjQxgn');assert.ok(bar.querySelector('[data-seo-open-form]'));
   }
+});
+
+test('new shared inquiries retain the actual source URL while existing landing defaults remain unchanged',()=>{
+  const current=parse(renderToStaticMarkup(React.createElement(LandingInquiryForm,{landingSlug:'app/academy',landingPath:'/app/academy/'})));
+  const previous=parse(renderToStaticMarkup(React.createElement(LandingInquiryForm,{landingSlug:'academy-homepage-dev'})));
+  assert.equal(current.querySelector('input[name="유입_랜딩"]')?.getAttribute('value'),'/app/academy/');
+  assert.equal(previous.querySelector('input[name="유입_랜딩"]')?.getAttribute('value'),'l/academy-homepage-dev');
+  assert.equal(current.querySelector('form')?.getAttribute('name'),'main-apply');
+  assert.deepEqual(current.querySelectorAll('input,select,textarea').map(n=>n.getAttribute('name')),previous.querySelectorAll('input,select,textarea').map(n=>n.getAttribute('name')));
 });
