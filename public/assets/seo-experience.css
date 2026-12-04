@@ -19,6 +19,19 @@ body{padding-bottom:100px}
 .sx-checks li{padding-left:24px;position:relative}.sx-checks li:before{content:"✓";position:absolute;left:0;color:var(--sx-blue);font-weight:800}
 .sx-note{font-size:14px;color:var(--sx-muted);margin:24px 0 0}
 .sx-form{min-width:0}.sx-form form{border:1px solid var(--sx-line);box-shadow:0 12px 40px #102d4c08;border-radius:20px;padding:28px}
+.sx-form form{background:var(--sx-surface);color:var(--sx-ink);font-size:16px;text-align:left}
+.sx-form form>.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sx-form form>div{margin-top:18px}.sx-form form>div:first-of-type{margin-top:0}
+.sx-form form label:not(:has(input[type="checkbox"])){display:block;margin-bottom:7px;font-size:14px;font-weight:650;color:var(--sx-ink);line-height:1.6}
+.sx-form form :is(input:not([type="hidden"]):not([type="checkbox"]),select,textarea){display:block;width:100%;min-width:0;min-height:48px;padding:12px 14px;border:1px solid var(--sx-line);border-radius:10px;background:var(--sx-surface);color:var(--sx-ink);font:inherit;line-height:1.5;box-shadow:none}
+.sx-form form textarea{resize:vertical;min-height:110px}.sx-form form input::placeholder,.sx-form form textarea::placeholder{color:var(--sx-muted);opacity:1}
+.sx-form form :is(input,select,textarea):focus-visible{outline:3px solid #79b5ff;outline-offset:2px;border-color:#245ac7}
+.sx-form form>label:has(input[type="checkbox"]){display:flex;align-items:flex-start;gap:10px;margin-top:20px;font-size:14px;line-height:1.7;color:var(--sx-muted)}
+.sx-form form input[type="checkbox"]{flex:none;width:18px;height:18px;margin:4px 0 0;accent-color:#245ac7}
+.sx-form form>button[type="submit"]{display:block;cursor:pointer;width:100%;min-height:50px;margin-top:24px;padding:13px 18px;border:0;border-radius:11px;background:#245ac7;color:#fff;font:700 16px/1.5 "Pretendard",system-ui,sans-serif}
+.sx-form form>button[type="submit"]:disabled{opacity:.65;cursor:wait}.sx-form form>p{font-size:13px;color:var(--sx-muted);line-height:1.7;margin:14px 0 0}.sx-form form>p:last-child{text-align:center}
+.sx-form form a{color:var(--sx-blue);text-decoration:underline;text-underline-offset:3px}.sx-form .netlify-honeypot{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important}
+.sx-form [role="alert"]{padding:16px;border:1px solid #db9898;border-radius:10px;color:var(--sx-ink)}
 .sx-contact-summary{padding:32px;background:var(--sx-surface);border:1px solid var(--sx-line);border-radius:20px}
 .sx-contact-summary strong{font-size:24px;line-height:1.4;display:block;color:var(--sx-ink)}.sx-contact-summary p:not(.sx-eyebrow){font-size:16px;color:var(--sx-muted);margin:18px 0 24px}
 .sx-partners{padding:88px 0 92px;background:#09182d;color:#fff;color-scheme:light;border-top:1px solid #243854}
@@ -52,3 +65,4 @@ main.seo-landing>.hero .container{position:relative;max-width:1180px}
 @media(min-width:1024px){main.seo-landing :is(.stat-card,.svc,.price-card,.blog-card){border:1px solid var(--sx-line)}}
 @media(max-width:760px){body{padding-bottom:88px}.sx-wrap{width:calc(100% - 40px)}.sx-contact,.sx-partners{padding:56px 0}.sx-contact-grid,.sx-partner-grid{grid-template-columns:1fr;gap:24px}.sx-partner{padding:26px 22px}.sx-title,.sx-contact h2{font-size:29px}.sx-contact-grid{gap:32px}.sx-form form,.sx-contact-summary{padding:24px 20px}.sx-actions{display:grid;grid-template-columns:1fr;width:100%}.sx-contactbar{bottom:calc(10px + env(safe-area-inset-bottom,0px));gap:6px;padding:6px;border-radius:15px;width:calc(100% - 24px);max-width:440px}.sx-contactbar-label{display:none}.sx-contactbar a{flex:1;padding:10px 7px;gap:5px;font-size:13px}.sx-contactbar svg{width:17px;height:17px}.sx-lockup{gap:12px}.sx-lockup img{height:21px}.sx-partner .sx-card-title{font-size:25px}main.seo-landing>.hero{padding:60px 0 54px!important}main.seo-landing>.hero .hero-btns a{min-height:48px}}
 @media print{.sx-contactbar{display:none!important}body{padding-bottom:0}.sx-partners{break-inside:avoid}}
+@media(max-width:540px){.sx-form form>.grid{grid-template-columns:minmax(0,1fr)}}
