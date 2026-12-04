@@ -58,7 +58,7 @@ test('final shell preserves all body bytes, canonical, schema, forms and existin
   const css = '.page{background:#fff;color:#0b1b33}'; writeFileSync(join(dir, '_next', 'original-hash.css'), css);
   writeFileSync(join(dir, 'styles.css'), 'body{background:#f9fafb;color:#14243b}');
   const body = '<body><main><h1>공개 본문</h1><form method="post"><input name="form-name" value="main-apply"></form></main><script type="application/ld+json">{"@type":"Service"}</script></body></html>';
-  const head = '<html lang="ko"><head><link rel="canonical" href="https://reumlab.com/example/"><link rel="stylesheet" href="/_next/original-hash.css"><link rel="stylesheet" href="styles.css"></head>';
+  const head = '<html lang="ko"><head><link rel="canonical" href="https://reumlab.com/example/"><link rel="manifest" href="/site.webmanifest"><link rel="stylesheet" href="/_next/original-hash.css"><link rel="stylesheet" href="styles.css"></head>';
   writeFileSync(join(dir, 'index.html'), head + body); writeFileSync(join(dir, 'verification.html'), 'verification-only');
   const report = applyShell(dir); const html = readFileSync(join(dir, 'index.html'), 'utf8');
   assert.equal(report.pages, 1); assert.equal(report.original_assets_rewritten, 0);
@@ -67,6 +67,7 @@ test('final shell preserves all body bytes, canonical, schema, forms and existin
   assert.ok(html.includes('defer data-reumlab-shell'));
   assert.ok(html.indexOf('data-reumlab-preference') < html.indexOf('href="/_next/original-hash.css"'));
   assert.ok(html.includes('data-reumlab-theme-media'));
+  assert.ok(html.includes('href="/site.webmanifest" crossorigin="use-credentials"'));
   assert.equal(html.slice(html.indexOf('<body>')), body);
   assert.ok(html.includes('href="https://reumlab.com/example/"'));
   assert.equal(readFileSync(join(dir, '_next', 'original-hash.css'), 'utf8'), css);

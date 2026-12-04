@@ -189,6 +189,10 @@ export function applyShell(dir) {
     if (!/<head\b/i.test(html) || !/<body\b/i.test(html)) continue; // verification files remain identical
     if (html.includes('data-reumlab-shell')) throw new Error('Shell must run once on pristine export');
     const bodyBefore = html.match(/<body\b[\s\S]*/i)?.[0];
+    // Next15 dropped Next14's manifest crossorigin attribute. Retain the
+    // established same-origin manifest request behavior without a duplicate link.
+    html = html.replace(/<link\b(?=[^>]*\brel="manifest")(?=[^>]*\bhref="\/site\.webmanifest")[^>]*>/gi,
+      tag => /\bcrossorigin\s*=/i.test(tag) ? tag : tag.replace(/(\/?>)$/, ' crossorigin="use-credentials"$1'));
     const doc = parse(html);
     const sheets = [];
     for (const link of doc.querySelectorAll('link[rel="stylesheet"]')) {
