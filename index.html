@@ -666,11 +666,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <figure class="handover__media">
         <div class="handover__frame">
           <video class="handover__video" controls muted loop playsinline preload="none"
-                 poster="/assets/images/cms-promo-poster.jpg" aria-label="름랩이 세팅해 드리는 콘텐츠 관리 화면 데모 영상">
+                 poster="/assets/images/cms-promo-poster.jpg" aria-label="름랩이 세팅해 드리는 콘텐츠 관리 화면 데모 영상" aria-describedby="cms-demo-caption">
             <source src="/assets/videos/cms-promo.mp4" type="video/mp4">
+            <track src="/assets/videos/cms-promo.ko.descriptions.vtt" kind="descriptions" srclang="ko" label="화면 설명 (한국어·무음)">
           </video>
         </div>
-        <figcaption>름랩 자체 CMS의 공개 가능한 실제 데모 화면입니다. 고객사 사례 화면이나 성과 수치를 대신하지 않습니다.</figcaption>
+        <details class="handover__description" data-nosnippet>
+          <summary>무음 영상 화면 설명</summary>
+          <p>관리자 화면에서 연락처·가격·메인 문구·SEO 설정과 블로그·후기·FAQ 메뉴를 보여준 뒤, 수정할 항목과 순서를 정리한 관리자 운영 가이드로 전환합니다. 마지막에는 ‘내 홈페이지, 내 손으로’라는 문구와 름랩 문의 안내가 표시됩니다.</p>
+        </details>
+        <figcaption id="cms-demo-caption">름랩 자체 CMS의 공개 가능한 실제 데모 화면입니다. 고객사 사례 화면이나 성과 수치를 대신하지 않습니다.</figcaption>
       </figure>
       <div class="handover-shots">
         <figure class="handover-shot">
