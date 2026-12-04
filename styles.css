@@ -678,7 +678,7 @@ br.br-pc { display: inline; }
 .footer .logo__ko { color: #8294b3; }
 .footer__tag { margin-top: 16px; font-size: 15px; color: #9fadc6; line-height: 1.6; max-width: 340px; }
 .footer__local { margin-top: 18px; font-size: 13.5px; color: #7b8cab; line-height: 1.6; max-width: 360px; }
-.footer h4 { color: #fff; font-size: 14px; letter-spacing: 0.04em; margin-bottom: 16px; font-weight: 700; }
+.footer h4, .footer .footer__heading { color: #fff; font-size: 14px; letter-spacing: 0.04em; margin-bottom: 16px; font-weight: 700; }
 .footer__info { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; font-size: 14.5px; }
 .footer__info li { display: flex; gap: 10px; line-height: 1.5; }
 .footer__info li span { color: #7b8cab; flex: none; min-width: 78px; font-weight: 600; }
@@ -997,7 +997,7 @@ br.br-pc { display: inline; }
     transition: transform .28s ease;
   }
   .mcta.is-visible { transform: translateY(0); pointer-events: auto; }
-  .mcta.is-hidden { transform: translateY(130%); pointer-events: none; }
+  .mcta.is-hidden { transform: translateY(130%); pointer-events: none; visibility: hidden; }
   body.menu-open { overflow: hidden; }
   body.menu-open .mcta { transform: translateY(130%); pointer-events: none; }
   .mcta__btn {

@@ -500,6 +500,7 @@
     mnav.setAttribute("aria-hidden", "true");
     mnav.setAttribute("inert", "");
     document.body.classList.remove("menu-open");
+    if (typeof updateMobileCta === "function") updateMobileCta();
   }
   if (burger && mnav) {
     burger.addEventListener("click", function () {
@@ -510,6 +511,7 @@
       mnav.setAttribute("aria-hidden", open ? "false" : "true");
       if (open) mnav.removeAttribute("inert"); else mnav.setAttribute("inert", "");
       document.body.classList.toggle("menu-open", open);
+      if (typeof updateMobileCta === "function") updateMobileCta();
     });
     mnav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", closeNav); });
     document.addEventListener("keydown", function (e) {
@@ -730,13 +732,15 @@
   var updateMobileCta = function () {
     if (!mcta) return;
     var pastHeroIntro = window.scrollY > Math.min(360, window.innerHeight * 0.42);
-    var shouldShow = pastHeroIntro && !contactVisible;
+    var shouldShow = window.innerWidth <= 860 && pastHeroIntro && !contactVisible && !document.body.classList.contains("menu-open");
     mcta.classList.toggle("is-visible", shouldShow);
     mcta.classList.toggle("is-hidden", !shouldShow);
     mcta.setAttribute("aria-hidden", shouldShow ? "false" : "true");
+    mcta.inert = !shouldShow;
   };
   if (mcta) {
     window.addEventListener("scroll", updateMobileCta, { passive: true });
+    window.addEventListener("resize", updateMobileCta, { passive: true });
     updateMobileCta();
   }
   if (mcta && contact && "IntersectionObserver" in window) {
