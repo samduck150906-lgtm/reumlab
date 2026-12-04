@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { SITE } from '@/lib/seo';
+import { isInquiryForm } from '@/lib/inquiry-target.mjs';
 
 // Reuse the proven transport and fields; load only on pages missing their own form.
 const Inquiry = dynamic(() => import('./LandingInquiryForm'), {
@@ -15,7 +16,7 @@ export default function SeoPageContact() {
   const [formPath, setFormPath] = useState<string | null>(null);
   const section = useRef<HTMLElement>(null);
   useEffect(() => {
-    const existing = document.querySelector('form:not([hidden]):not([data-seo-added-form] form)');
+    const existing = Array.from(document.querySelectorAll('form')).find(form => isInquiryForm(form) && !form.closest('[data-seo-added-form]'));
     setFormPath(null);
     if (existing) return;
     if (!section.current || typeof IntersectionObserver === 'undefined') { setFormPath(pathname); return; }

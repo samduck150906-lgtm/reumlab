@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { parse } from 'node-html-parser';
 import { partnerMarkup, contactBarMarkup, experienceRuntime } from '../lib/seo-experience.mjs';
+import { isInquiryForm } from '../lib/inquiry-target.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const sha = s => createHash('sha256').update(s).digest('hex').slice(0,12);
 export function isExperiencePage(path, html) {
@@ -14,7 +15,7 @@ export function isExperiencePage(path, html) {
 export function applySeoExperience(dir) {
   const css = readFileSync(join(ROOT,'public/assets/seo-experience.css'),'utf8');
   const config = { partnersKo:partnerMarkup(),partnersEn:partnerMarkup(true),barKo:contactBarMarkup(),barEn:contactBarMarkup(true) };
-  const js = `(${experienceRuntime.toString()})(${JSON.stringify(config).replace(/</g,'\\u003c')});`;
+  const js = `(${experienceRuntime.toString()})(${JSON.stringify(config).replace(/</g,'\\u003c')},${isInquiryForm.toString()});`;
   const cssName=`seo-experience-${sha(css)}.css`,jsName=`seo-experience-${sha(js)}.js`;
   mkdirSync(join(dir,'assets'),{recursive:true});writeFileSync(join(dir,'assets',cssName),css);writeFileSync(join(dir,'assets',jsName),js);
   const walk = p => readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(join(p,e.name)):[join(p,e.name)]);

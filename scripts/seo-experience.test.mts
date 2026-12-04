@@ -12,6 +12,7 @@ import { partnerMarkup, contactBarMarkup } from '../lib/seo-experience.mjs';
 import { EnglishSite } from '../components/EnglishSite';
 import { ENGLISH_PAGES } from '../lib/english';
 import LandingInquiryForm from '../components/LandingInquiryForm';
+import { isInquiryForm } from '../lib/inquiry-target.mjs';
 
 test('all exported marketing families receive the shared assets without rewriting original body or search metadata',()=>{
   const dir=mkdtempSync(join(tmpdir(),'reumlab-seo-experience-'));
@@ -52,4 +53,14 @@ test('new shared inquiries retain the actual source URL while existing landing d
   assert.equal(previous.querySelector('input[name="유입_랜딩"]')?.getAttribute('value'),'l/academy-homepage-dev');
   assert.equal(current.querySelector('form')?.getAttribute('name'),'main-apply');
   assert.deepEqual(current.querySelectorAll('input,select,textarea').map(n=>n.getAttribute('name')),previous.querySelectorAll('input,select,textarea').map(n=>n.getAttribute('name')));
+});
+
+test('hidden analytics forms never suppress or receive the site inquiry navigation',()=>{
+  const form=(name:string|null,rects=1,hidden=false)=>({getAttribute:()=>name,hidden,closest:()=>null,getClientRects:()=>Array.from({length:rects}),querySelector:()=>({})});
+  assert.equal(isInquiryForm(form(null,0)),false);
+  assert.equal(isInquiryForm(form(null,1)),false);
+  assert.equal(isInquiryForm(form('main-apply',0)),false);
+  assert.equal(isInquiryForm(form('main-apply',1,true)),false);
+  assert.equal(isInquiryForm(form('main-apply')),true);
+  assert.equal(isInquiryForm(form('en-project-inquiry')),true);
 });
