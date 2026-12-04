@@ -1,11 +1,12 @@
 /* Shared marketing presentation. Original headings, copy and source styles remain. */
 :root{--sx-surface:#fff;--sx-soft:#f2f5fa;--sx-ink:#13233c;--sx-muted:#52627a;--sx-line:#dbe4ef;--sx-blue:#245ac7}
-@supports(color:light-dark(white,black)){:root{--sx-surface:light-dark(#fff,#101d31);--sx-soft:light-dark(#f2f5fa,#14243a);--sx-ink:light-dark(#13233c,#edf3ff);--sx-muted:light-dark(#52627a,#bac9dd);--sx-line:light-dark(#dbe4ef,#33475f)}}
+@supports(color:light-dark(white,black)){:root{--sx-surface:light-dark(#fff,#101d31);--sx-soft:light-dark(#f2f5fa,#14243a);--sx-ink:light-dark(#13233c,#edf3ff);--sx-muted:light-dark(#52627a,#bac9dd);--sx-line:light-dark(#dbe4ef,#33475f);--sx-blue:light-dark(#245ac7,#a6caff)}}
 body{padding-bottom:100px}
 .sx-wrap{width:min(1180px,100% - 48px);margin-inline:auto}
 .sx-contact,.sx-partners,.sx-contactbar{font-family:"Pretendard",system-ui,sans-serif;letter-spacing:-.025em;box-sizing:border-box;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
 :is(.sx-contact,.sx-partners,.sx-contactbar) *{box-sizing:border-box}
 .sx-eyebrow{margin:0 0 16px;font-size:12px;font-weight:750;letter-spacing:.16em;line-height:1.5;color:#749ee7}
+.sx-contact .sx-eyebrow{color:var(--sx-blue)}
 .sx-title,.sx-contact h2{margin:0;font-size:clamp(28px,3.4vw,42px);font-weight:750;line-height:1.3;letter-spacing:-.045em}
 .sx-copy{font-size:16px;line-height:1.85;margin:20px 0 0;color:var(--sx-muted)}
 .sx-contact{padding:88px 0;background:var(--sx-soft);border-block:1px solid var(--sx-line);color:var(--sx-ink);scroll-margin-top:88px}
