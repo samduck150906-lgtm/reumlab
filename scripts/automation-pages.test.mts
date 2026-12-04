@@ -23,7 +23,7 @@ test('공개 자동화 상세 페이지는 고유 메타와 self-canonical을 �
   const titles = new Set<string>();
   const descriptions = new Set<string>();
   for (const domain of GENERATED_AUTOMATION_DOMAINS) {
-    const metadata = await generateMetadata({ params: { slug: domain.slug } });
+    const metadata = await generateMetadata({ params: Promise.resolve({ slug: domain.slug }) });
     assert.equal(metadata.alternates?.canonical, `https://reumlab.com/ai-automation/${domain.slug}/`);
     assert.equal((metadata.robots as { index?: boolean }).index, true, domain.slug);
     const title = String((metadata.title as { absolute?: string }).absolute);
@@ -35,9 +35,9 @@ test('공개 자동화 상세 페이지는 고유 메타와 self-canonical을 �
   }
 });
 
-test('상세 페이지 초기 HTML에 답변·워크플로·제약·FAQ·문의·schema가 모두 있다', () => {
+test('상세 페이지 초기 HTML에 답변·워크플로·제약·FAQ·문의·schema가 모두 있다', async () => {
   for (const domain of GENERATED_AUTOMATION_DOMAINS) {
-    const html = renderToStaticMarkup(AutomationDomainPage({ params: { slug: domain.slug } }));
+    const html = renderToStaticMarkup(await AutomationDomainPage({ params: Promise.resolve({ slug: domain.slug }) }));
     assert.match(html, new RegExp(`<h1[^>]*>${domain.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} 프로그램 개발`), domain.slug);
     assert.ok(html.includes(domain.directAnswer), `${domain.slug}: direct answer`);
     assert.ok(domain.workflows.every((flow) => html.includes(flow.title)), `${domain.slug}: workflows`);

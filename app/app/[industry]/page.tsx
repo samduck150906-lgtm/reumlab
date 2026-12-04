@@ -15,7 +15,7 @@ import { ctaPrimary, ctaSecondary, operatorNote } from '@/lib/voice';
 import { getDeepDive } from '@/lib/deep-dive';
 import { pickSiblings } from '@/lib/sibling-picker';
 
-type Props = { params: { industry: string } };
+type Props = { params: Promise<{ industry: string }> };
 
 export function generateStaticParams() {
   return INDUSTRIES.map((i) => ({ industry: i.slug }));
@@ -23,7 +23,8 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params: pendingParams }: Props): Promise<Metadata> {
+  const params = await pendingParams;
   const ind = getIndustry(params.industry);
   if (!ind) notFound();
 
@@ -53,7 +54,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function IndustryPage({ params }: Props) {
+export default async function IndustryPage({ params: pendingParams }: Props) {
+  const params = await pendingParams;
   const ind = getIndustry(params.industry);
   if (!ind) notFound();
 

@@ -4,7 +4,7 @@ import { ALL_SLUGS, PAGE_SEO_MAP, SITE, NOINDEX_PILLAR_SLUGS, pillarServiceType 
 import { ServiceJsonLd, HOME_CRUMB } from '@/components/JsonLd';
 import SeoServicePage from '@/components/SeoServicePage';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 function resolveSlug(raw: string): string {
   try {
@@ -14,7 +14,8 @@ function resolveSlug(raw: string): string {
   }
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params: pendingParams }: Props): Promise<Metadata> {
+  const params = await pendingParams;
   const slug = resolveSlug(params.slug);
   const seo = PAGE_SEO_MAP[slug];
   if (!seo) notFound();
@@ -72,7 +73,8 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export default function SeoSlugPage({ params }: Props) {
+export default async function SeoSlugPage({ params: pendingParams }: Props) {
+  const params = await pendingParams;
   const slug = resolveSlug(params.slug);
   const seo = PAGE_SEO_MAP[slug];
   if (!seo) notFound();

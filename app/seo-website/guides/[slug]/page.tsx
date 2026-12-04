@@ -8,17 +8,19 @@ import { SITE } from '@/lib/seo';
 import { getSeoWebsiteGuide, SEO_WEBSITE_GUIDES } from '@/lib/seo-website';
 import styles from '../../seo-website.module.css';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() { return SEO_WEBSITE_GUIDES.map((guide) => ({ slug: guide.slug })); }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params: pendingParams }: Props): Promise<Metadata> {
+  const params = await pendingParams;
   const guide = getSeoWebsiteGuide(params.slug);
   if (!guide) notFound();
   return { metadataBase: new URL(SITE.domain), title: { absolute: `${guide.title} | 름랩` }, description: guide.description, alternates: { canonical: guide.canonical }, openGraph: { type: 'article', locale: 'ko_KR', url: guide.canonical, siteName: SITE.name, title: guide.title, description: guide.description, images: [{ url: SITE.defaultOgImage, width: 1200, height: 630, alt: guide.h1 }] }, robots: { index: true, follow: true } };
 }
 
-export default function SeoWebsiteGuidePage({ params }: Props) {
+export default async function SeoWebsiteGuidePage({ params: pendingParams }: Props) {
+  const params = await pendingParams;
   const guide = getSeoWebsiteGuide(params.slug);
   if (!guide) notFound();
   const crumbs = [{ name: '홈', url: `${SITE.domain}/` }, { name: '검색 잘되는 홈페이지 제작', url: `${SITE.domain}/seo-website/` }, { name: guide.h1, url: guide.canonical }];

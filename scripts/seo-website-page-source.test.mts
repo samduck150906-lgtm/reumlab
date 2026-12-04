@@ -38,26 +38,26 @@ test('대표 페이지는 self-canonical과 핵심 답변·업종 링크·실제
 
 test('지역·비용·인력 라우트는 각자 고유 H1·canonical·FAQ와 상위 링크를 제공한다', async () => {
   for (const page of SEO_WEBSITE_PAGES.filter((item) => item.slug)) {
-    const html = renderToStaticMarkup(React.createElement(detailModule.default, { params: { slug: page.slug } }));
+    const html = renderToStaticMarkup(await detailModule.default({ params: Promise.resolve({ slug: page.slug }) }));
     assert.ok(html.includes(page.h1), page.pageId);
     assert.ok(html.includes(page.lead), page.pageId);
     assert.match(html, /href="\/seo-website\/?"/);
     assert.match(html, /<details/);
     assert.doesNotMatch(html, /"@type":"FAQPage"/);
-    const metadata = await detailModule.generateMetadata({ params: { slug: page.slug } });
+    const metadata = await detailModule.generateMetadata({ params: Promise.resolve({ slug: page.slug }) });
     assert.deepEqual(metadata.alternates, { canonical: page.canonical });
   }
 });
 
 test('가이드 2개는 반복 랜딩이 아닌 Article 본문·출처·서비스 연결을 제공한다', async () => {
   for (const guide of SEO_WEBSITE_GUIDES) {
-    const html = renderToStaticMarkup(React.createElement(guideModule.default, { params: { slug: guide.slug } }));
+    const html = renderToStaticMarkup(await guideModule.default({ params: Promise.resolve({ slug: guide.slug }) }));
     assert.ok(html.includes(guide.h1), guide.pageId);
     for (const section of guide.sections) assert.ok(html.includes(section.heading), section.heading);
     assert.match(html, /"@type":"Article"/);
     assert.doesNotMatch(html, /"@type":"FAQPage"/);
     assert.match(html, /href="\/seo-website\/?"/);
-    const metadata = await guideModule.generateMetadata({ params: { slug: guide.slug } });
+    const metadata = await guideModule.generateMetadata({ params: Promise.resolve({ slug: guide.slug }) });
     assert.deepEqual(metadata.alternates, { canonical: guide.canonical });
   }
 });

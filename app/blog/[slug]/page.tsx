@@ -14,7 +14,7 @@ import { serviceLinksFor, regionLinkFor } from '@/lib/blog-links';
 import { ArticleJsonLd, BreadcrumbJsonLdTrail, FAQPageJsonLd } from '@/components/JsonLd';
 import BusinessFooter from '@/components/BusinessFooter';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 /**
  * 정적 export에서 한글 slug는 params.slug가 percent-encoding(%EC…)으로 전달된다.
@@ -33,7 +33,8 @@ export function generateStaticParams() {
   return getAllBlogSlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params: pendingParams }: Props): Promise<Metadata> {
+  const params = await pendingParams;
   const post = getBlogPostBySlug(resolveSlug(params.slug));
   if (!post) notFound();
   const canonical = blogCanonical(post.slug);
@@ -68,7 +69,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function BlogPostPage({ params }: Props) {
+export default async function BlogPostPage({ params: pendingParams }: Props) {
+  const params = await pendingParams;
   const post = getBlogPostBySlug(resolveSlug(params.slug));
   if (!post) notFound();
   const url = blogCanonical(post.slug);

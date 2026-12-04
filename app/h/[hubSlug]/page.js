@@ -19,7 +19,8 @@ export async function generateStaticParams() {
 // 중복 허브 → 대표 허브로 canonical 통합 (예: mobile-app 은 app-dev 와 동일)
 const DUP_HUB_CANONICAL = { 'mobile-app': 'app-dev' };
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata({ params: pendingParams }) {
+  const params = await pendingParams;
   const hub = getHubBySlug(params.hubSlug);
   if (!hub) return { title: { absolute: '름랩 REUMLAB' } };
   // 허브는 키워드 모음(집합) 페이지 → 개별 랜딩(/l/*)과 제목이 겹치지 않도록
@@ -70,7 +71,8 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function HubRoute({ params }) {
+export default async function HubRoute({ params: pendingParams }) {
+  const params = await pendingParams;
   const hub = getHubBySlug(params.hubSlug);
   // 구조화 데이터 URL은 metadata의 canonical과 같아야 한다.
   // 중복 허브(mobile-app)는 canonical이 대표 허브를 가리키므로 스키마도 같은 URL을 쓴다.

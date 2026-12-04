@@ -9,12 +9,13 @@ import { SITE } from '@/lib/seo';
 import { getSeoWebsitePage, SEO_WEBSITE_PAGES } from '@/lib/seo-website';
 import styles from '../seo-website.module.css';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 export function generateStaticParams() { return SEO_WEBSITE_PAGES.filter((page) => page.slug).map((page) => ({ slug: page.slug })); }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params: pendingParams }: Props): Promise<Metadata> {
+  const params = await pendingParams;
   const page = getSeoWebsitePage(params.slug);
   if (!page || !page.slug) notFound();
   return { metadataBase: new URL(SITE.domain), title: { absolute: page.title }, description: page.description, alternates: { canonical: page.canonical }, openGraph: { type: 'website', locale: 'ko_KR', url: page.canonical, siteName: SITE.name, title: page.title, description: page.description, images: [{ url: SITE.defaultOgImage, width: 1200, height: 630, alt: page.h1 }] }, robots: { index: true, follow: true } };
@@ -44,7 +45,8 @@ function StaffingContent() {
   </>;
 }
 
-export default function SeoWebsiteDetailPage({ params }: Props) {
+export default async function SeoWebsiteDetailPage({ params: pendingParams }: Props) {
+  const params = await pendingParams;
   const page = getSeoWebsitePage(params.slug);
   if (!page || !page.slug) notFound();
   const crumbs = [{ name: '홈', url: `${SITE.domain}/` }, { name: '검색 잘되는 홈페이지 제작', url: `${SITE.domain}/seo-website/` }, { name: page.h1, url: page.canonical }];

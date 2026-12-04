@@ -37,7 +37,8 @@ function metaFor(landing) {
   });
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata({ params: pendingParams }) {
+  const params = await pendingParams;
   const landing = getLandingBySlug(params.slug);
   if (!landing) return { title: { absolute: '름랩 REUMLAB' } };
   const url = `${BASE}/l/${params.slug}/`;
@@ -65,7 +66,8 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function LandingRoute({ params }) {
+export default async function LandingRoute({ params: pendingParams }) {
+  const params = await pendingParams;
   const landing = getLandingBySlug(params.slug);
   if (!landing) return null;
 

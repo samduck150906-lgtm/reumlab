@@ -9,7 +9,7 @@ import { robotsFor } from '@/lib/index-quality';
 import { GuideArticleJsonLd } from '@/components/JsonLd';
 import BusinessFooter from '@/components/BusinessFooter';
 
-type Props = { params: { topic: string } };
+type Props = { params: Promise<{ topic: string }> };
 
 export function generateStaticParams() {
   return GUIDES.map((g) => ({ topic: g.slug }));
@@ -17,7 +17,8 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params: pendingParams }: Props): Promise<Metadata> {
+  const params = await pendingParams;
   const guide = getGuide(params.topic);
   if (!guide) notFound();
   const canonical = guideCanonical(guide.slug);
@@ -45,7 +46,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function GuidePage({ params }: Props) {
+export default async function GuidePage({ params: pendingParams }: Props) {
+  const params = await pendingParams;
   const guide = getGuide(params.topic);
   if (!guide) notFound();
   const canonical = guideCanonical(guide.slug);

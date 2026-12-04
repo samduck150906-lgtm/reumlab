@@ -36,7 +36,8 @@ export function generateStaticParams() {
   return PROJECTS.map((p) => ({ id: p.id }));
 }
 
-export function generateMetadata({ params }: { params: { id: string } }): Metadata {
+export async function generateMetadata({ params: pendingParams }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const params = await pendingParams;
   const p = getProject(params.id);
   if (!p) return { title: { absolute: `${SITE.name} ${SITE.nameEn}` } };
   const url = portfolioCanonical(p.id);
@@ -59,7 +60,8 @@ export function generateMetadata({ params }: { params: { id: string } }): Metada
   };
 }
 
-export default function PortfolioDetail({ params }: { params: { id: string } }) {
+export default async function PortfolioDetail({ params: pendingParams }: { params: Promise<{ id: string }> }) {
+  const params = await pendingParams;
   const p = getProject(params.id);
   if (!p) notFound();
 

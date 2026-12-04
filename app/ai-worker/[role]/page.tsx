@@ -21,7 +21,7 @@ import { getGuide } from '@/lib/guides';
 import { getCompare } from '@/lib/compare';
 import { getBlogPostBySlug } from '@/lib/blog-posts';
 
-type Props = { params: { role: string } };
+type Props = { params: Promise<{ role: string }> };
 
 export function generateStaticParams() {
   return WORKERS.map((w) => ({ role: w.slug }));
@@ -29,7 +29,8 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params: pendingParams }: Props): Promise<Metadata> {
+  const params = await pendingParams;
   const w = getWorker(params.role);
   if (!w) notFound();
 
@@ -64,7 +65,8 @@ const LIST = { marginTop: 8, paddingLeft: 18, lineHeight: 2 } as const;
 const TH = { textAlign: 'left', padding: '10px 12px', borderBottom: '2px solid var(--green)' } as const;
 const TD = { padding: '10px 12px', borderBottom: '1px solid rgba(128,128,128,0.2)' } as const;
 
-export default function AiWorkerRolePage({ params }: Props) {
+export default async function AiWorkerRolePage({ params: pendingParams }: Props) {
+  const params = await pendingParams;
   const w = getWorker(params.role);
   if (!w) notFound();
 

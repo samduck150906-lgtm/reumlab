@@ -14,7 +14,7 @@ import BusinessFooter from '@/components/BusinessFooter';
 import { ctaPrimary, operatorNote } from '@/lib/voice';
 import { pickSiblings } from '@/lib/sibling-picker';
 
-type Props = { params: { industry: string } };
+type Props = { params: Promise<{ industry: string }> };
 
 export function generateStaticParams() {
   return COSTS.map((c) => ({ industry: c.slug }));
@@ -22,7 +22,8 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params: pendingParams }: Props): Promise<Metadata> {
+  const params = await pendingParams;
   const c = getCost(params.industry);
   if (!c) notFound();
 
@@ -54,7 +55,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function CostPage({ params }: Props) {
+export default async function CostPage({ params: pendingParams }: Props) {
+  const params = await pendingParams;
   const c = getCost(params.industry);
   if (!c) notFound();
 

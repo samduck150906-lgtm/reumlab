@@ -8,7 +8,7 @@ import { agencyMetadata } from '@/lib/development-agency/metadata';
 import { AGENCY_DOMAIN, agencySlugFromSegments } from '@/lib/development-agency/types';
 import { SITE } from '@/lib/seo';
 
-type Props = { params: { segments: string[] } };
+type Props = { params: Promise<{ segments: string[] }> };
 export const dynamic = 'force-static';
 export const dynamicParams = false;
 
@@ -29,7 +29,8 @@ function findPage(segments: string[]) {
   return agencyPages.find((page) => page.slug === slug);
 }
 
-export function generateMetadata({ params }: Props): Metadata {
+export async function generateMetadata({ params: pendingParams }: Props): Promise<Metadata> {
+  const params = await pendingParams;
   const category = findCategory(params.segments);
   if (category) {
     const url = `${AGENCY_DOMAIN}${agencyCategoryHref(category)}`;
@@ -51,7 +52,8 @@ export function generateMetadata({ params }: Props): Metadata {
   return agencyMetadata(page);
 }
 
-export default function DevelopmentAgencyPage({ params }: Props) {
+export default async function DevelopmentAgencyPage({ params: pendingParams }: Props) {
+  const params = await pendingParams;
   const category = findCategory(params.segments);
   if (category) return <AgencyCategoryHub category={category} />;
   const page = findPage(params.segments);

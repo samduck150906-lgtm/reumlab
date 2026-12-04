@@ -14,7 +14,7 @@ import { ctaPrimary, operatorNote } from '@/lib/voice';
 import { pickSiblings } from '@/lib/sibling-picker';
 import IndustryOperationalContent from '@/components/IndustryOperationalContent';
 
-type Props = { params: { industry: string } };
+type Props = { params: Promise<{ industry: string }> };
 
 export function generateStaticParams() {
   return SOLUTIONS.map((s) => ({ industry: s.slug }));
@@ -22,7 +22,8 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params: pendingParams }: Props): Promise<Metadata> {
+  const params = await pendingParams;
   const s = getSolution(params.industry);
   if (!s) notFound();
 
@@ -53,7 +54,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function SolutionPage({ params }: Props) {
+export default async function SolutionPage({ params: pendingParams }: Props) {
+  const params = await pendingParams;
   const s = getSolution(params.industry);
   if (!s) notFound();
 

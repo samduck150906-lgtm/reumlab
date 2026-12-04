@@ -1,0 +1,258 @@
+{
+  "checkedAt": "2026-12-04T09:42:46.198919+00:00",
+  "source": "https://registry.npmjs.org/",
+  "packages": {
+    "next": {
+      "version": "15.5.29",
+      "registryUrl": "https://registry.npmjs.org/next/15.5.29",
+      "latestDistTag": "16.5.0",
+      "engines": {
+        "node": "^18.18.0 || ^19.8.0 || >= 20.0.0"
+      },
+      "peerDependencies": {
+        "sass": "^1.3.0",
+        "react": "^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0",
+        "react-dom": "^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0",
+        "@playwright/test": "^1.51.1",
+        "@opentelemetry/api": "^1.1.0",
+        "babel-plugin-react-compiler": "*"
+      },
+      "dependencies": {
+        "postcss": "8.4.31",
+        "@next/env": "15.5.29",
+        "styled-jsx": "5.1.6",
+        "@swc/helpers": "0.5.15",
+        "caniuse-lite": "^1.0.30001579"
+      },
+      "distIntegrity": "sha512-93AMszTCdi9Az7fD5VzcWy46SHCdQF45+i53K0LpDc4dDXCwB9P1SxP1wBYZKW6dF3HJnz41jyEni1vmgCluiw=="
+    },
+    "react": {
+      "version": "19.3.1",
+      "registryUrl": "https://registry.npmjs.org/react/19.3.1",
+      "latestDistTag": "19.3.1",
+      "engines": {
+        "node": ">=0.10.0"
+      },
+      "peerDependencies": null,
+      "dependencies": null,
+      "distIntegrity": "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw=="
+    },
+    "react-dom": {
+      "version": "19.3.1",
+      "registryUrl": "https://registry.npmjs.org/react-dom/19.3.1",
+      "latestDistTag": "19.3.1",
+      "engines": null,
+      "peerDependencies": {
+        "react": "^19.3.1"
+      },
+      "dependencies": {
+        "scheduler": "^0.28.0"
+      },
+      "distIntegrity": "sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ=="
+    },
+    "netlify-cli": {
+      "version": "27.23.0",
+      "registryUrl": "https://registry.npmjs.org/netlify-cli/27.23.0",
+      "latestDistTag": "27.23.0",
+      "engines": {
+        "node": ">=22.13.0"
+      },
+      "peerDependencies": null,
+      "dependencies": {
+        "pg": "^8.20.0",
+        "ws": "^8.19.0",
+        "etag": "^1.8.1",
+        "open": "^11.0.0",
+        "toml": "^5.0.0",
+        "ulid": "^3.0.1",
+        "boxen": "^9.0.0",
+        "chalk": "^6.0.0",
+        "debug": "^4.4.3",
+        "execa": "^5.1.1",
+        "fuzzy": "^0.1.3",
+        "isexe": "^4.0.0",
+        "p-map": "^7.0.3",
+        "yauzl": "^3.3.1",
+        "cookie": "^2.0.0",
+        "dotenv": "^17.3.1",
+        "is-wsl": "^3.1.0",
+        "semver": "^7.7.2",
+        "backoff": "^2.5.0",
+        "ci-info": "^4.4.0",
+        "decache": "^4.6.2",
+        "envinfo": "^7.21.0",
+        "express": "^5.2.1",
+        "fastify": "^5.8.5",
+        "find-up": "^8.0.0",
+        "chokidar": "^5.0.0",
+        "get-port": "^5.1.1",
+        "p-filter": "^4.1.0",
+        "raw-body": "^4.0.0",
+        "readdirp": "^5.0.0",
+        "commander": "^12.1.0",
+        "env-paths": "^4.0.0",
+        "is-docker": "^4.0.0",
+        "is-stream": "^4.0.1",
+        "maxstache": "^1.0.7",
+        "clean-deep": "^3.4.0",
+        "http-proxy": "^1.18.1",
+        "jwt-decode": "^4.0.0",
+        "log-update": "^8.0.0",
+        "modern-tar": "^0.8.0",
+        "multiparty": "^4.2.3",
+        "node-fetch": "^3.3.2",
+        "p-wait-for": "^6.0.0",
+        "prettyjson": "^1.2.5",
+        "@netlify/ai": "^1.0.2",
+        "ascii-table": "^0.0.9",
+        "cron-parser": "^5.0.0",
+        "locate-path": "^8.0.0",
+        "nanospinner": "^1.2.2",
+        "@netlify/api": "^15.1.6",
+        "@netlify/dev": "^5.1.16",
+        "@pnpm/tabtab": "^0.5.4",
+        "ansi-escapes": "^7.3.0",
+        "ansi-to-html": "^0.7.2",
+        "comment-json": "^5.0.0",
+        "content-type": "^3.1.1",
+        "jsonc-parser": "^3.3.1",
+        "jsonwebtoken": "^9.0.3",
+        "lambda-local": "^2.2.0",
+        "tomlify-j0.4": "^3.0.0",
+        "folder-walker": "^3.2.0",
+        "git-repo-info": "^2.1.1",
+        "terminal-link": "^5.0.0",
+        "@netlify/blobs": "^11.1.9",
+        "@netlify/build": "^37.9.0",
+        "gitconfiglocal": "^2.1.0",
+        "parse-duration": "^2.1.6",
+        "@fastify/static": "^10.0.0",
+        "@netlify/config": "^25.8.0",
+        "@netlify/images": "^2.0.5",
+        "express-logging": "^1.1.1",
+        "read-package-up": "^12.0.0",
+        "update-notifier": "^7.3.1",
+        "maxstache-stream": "^1.0.4",
+        "parse-github-url": "^1.0.3",
+        "@inquirer/prompts": "^8.7.2",
+        "https-proxy-agent": "^8.0.0",
+        "write-file-atomic": "^5.0.1",
+        "@netlify/dev-utils": "^6.1.1",
+        "@opentelemetry/api": "~1.9.0",
+        "parallel-transform": "^1.2.0",
+        "source-map-support": "^0.5.21",
+        "@netlify/build-info": "^11.3.1",
+        "@netlify/server-dev": "^0.1.10",
+        "fastest-levenshtein": "^1.0.16",
+        "@netlify/edge-bundler": "^16.2.0",
+        "http-proxy-middleware": "^3.0.5",
+        "normalize-package-data": "^7.0.1",
+        "@netlify/edge-functions": "^4.0.3",
+        "@netlify/headers-parser": "^10.1.1",
+        "@netlify/redirect-parser": "^16.1.1",
+        "@netlify/redirect-matcher": "^0.7.0",
+        "@netlify/zip-it-and-ship-it": "^16.7.0",
+        "@netlify/local-functions-proxy": "^2.0.3",
+        "@netlify/edge-functions-bootstrap": "^3.2.0"
+      },
+      "distIntegrity": "sha512-/3H7Got0a+zZ3qqGHsbUkexkJ2C6OyNcfy1LsOR8QBQ7d4gEvCol1m6r2LQ26aMfl6DyO2IPEZ3lAxF/apmu0g=="
+    },
+    "postcss": {
+      "version": "8.5.34",
+      "registryUrl": "https://registry.npmjs.org/postcss/8.5.34",
+      "latestDistTag": "8.5.34",
+      "engines": {
+        "node": "^10 || ^12 || >=14"
+      },
+      "peerDependencies": null,
+      "dependencies": {
+        "nanoid": "^3.3.20",
+        "picocolors": "^1.1.1",
+        "source-map-js": "^1.2.4"
+      },
+      "distIntegrity": "sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw=="
+    },
+    "react-router-dom": {
+      "version": "7.18.7",
+      "registryUrl": "https://registry.npmjs.org/react-router-dom/7.18.7",
+      "latestDistTag": "7.18.7",
+      "engines": {
+        "node": ">=20.0.0"
+      },
+      "peerDependencies": {
+        "react": ">=18",
+        "react-dom": ">=18"
+      },
+      "dependencies": {
+        "react-router": "7.18.7"
+      },
+      "distIntegrity": "sha512-EBWBKV1TjvScebAIvidowN0Bfh9Bg7p54IDBRVJkFXz0wBKTBblDNLxUvCewx/GdzTiC7VWV/MOjWqsLWEMygA=="
+    },
+    "autoprefixer": {
+      "version": "10.7.1",
+      "registryUrl": "https://registry.npmjs.org/autoprefixer/10.7.1",
+      "latestDistTag": "10.7.1",
+      "engines": {
+        "node": "^10 || ^12 || >=14"
+      },
+      "peerDependencies": {
+        "postcss": "^8.1.0"
+      },
+      "dependencies": {
+        "picocolors": "^1.1.1",
+        "fraction.js": "^5.3.4",
+        "browserslist": "^4.29.6",
+        "caniuse-lite": "^1.0.30001828",
+        "postcss-value-parser": "^4.2.0"
+      },
+      "distIntegrity": "sha512-31gytPEDUG/d6BMWYKP32EyyLmA0fxcR1sRuLsaOXrxq4qNVFcRLx9SUuWRqqoNzpynlxcyDHvCuOMjnWNJ9mQ=="
+    },
+    "tsx": {
+      "version": "4.23.15",
+      "registryUrl": "https://registry.npmjs.org/tsx/4.23.15",
+      "latestDistTag": "4.23.15",
+      "engines": {
+        "node": ">=18.0.0"
+      },
+      "peerDependencies": null,
+      "dependencies": {
+        "esbuild": "~0.28.0"
+      },
+      "distIntegrity": "sha512-Yiex1Ovn8z2xPpOWckIiysV1SSyRMY9BkLF++q0yKiDxCqRhosKfMg3janKkiLBwZ5c/YryloKwGZcrEmtwxKw=="
+    },
+    "node-html-parser": {
+      "version": "9.0.10",
+      "registryUrl": "https://registry.npmjs.org/node-html-parser/9.0.10",
+      "latestDistTag": "9.0.10",
+      "engines": null,
+      "peerDependencies": null,
+      "dependencies": {
+        "entities": "^8.0.0",
+        "css-select": "^5.1.0"
+      },
+      "distIntegrity": "sha512-P/vamr83CSnn/TpFppqFK2G8pvFvPYQS+eROmXNPtZdi4LV8Ey9la+DsnQCfM//nIXnP9aw9DXHkPqauWjqgUA=="
+    },
+    "@types/react": {
+      "version": "19.3.3",
+      "registryUrl": "https://registry.npmjs.org/@types%2freact/19.3.3",
+      "latestDistTag": "19.3.3",
+      "engines": null,
+      "peerDependencies": {},
+      "dependencies": {
+        "csstype": "^3.2.2"
+      },
+      "distIntegrity": "sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog=="
+    },
+    "@types/react-dom": {
+      "version": "19.3.0",
+      "registryUrl": "https://registry.npmjs.org/@types%2freact-dom/19.3.0",
+      "latestDistTag": "19.3.0",
+      "engines": null,
+      "peerDependencies": {
+        "@types/react": "^19.3.0"
+      },
+      "dependencies": {},
+      "distIntegrity": "sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q=="
+    }
+  }
+}
