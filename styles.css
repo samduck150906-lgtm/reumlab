@@ -2102,5 +2102,5 @@ body[data-page-type="home"] .hero__grid { position: relative; z-index: 1; }
 @keyframes tech-signal { to { stroke-dashoffset: -484; } }
 @media (max-width: 1180px) { .hero-tech { right: -100px; opacity: .56; width: 650px; } }
 @media (max-width: 1000px) { .hero-tech { right: -170px; opacity: .24; } }
-@media (max-width: 720px) { .hero-tech { right: -240px; width: 580px; opacity: .18; } .hero-motion-label { bottom: 4px; right: 16px; font-size: 12px; min-height: 36px; border-color: transparent; } }
+@media (max-width: 720px) { body[data-page-type="home"] .hero { padding-bottom: 60px; } .hero-tech { right: -240px; width: 580px; opacity: .18; } .hero-motion-label { bottom: 4px; right: 16px; font-size: 12px; min-height: 44px; border-color: transparent; } }
 @media (prefers-reduced-motion: reduce) { .hero-tech * { animation: none !important; } .hero-tech__scene { transform: none; } .hero-motion-label { display: none; } }
