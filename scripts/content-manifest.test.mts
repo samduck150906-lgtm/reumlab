@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { contentFingerprint, syncSitemapIndexLastmod } from './content-manifest.mjs';
 import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve, sep } from 'node:path';
 
 const page = (body: string, build = 'a') => `<html><head><title>설계 안내</title><meta name="description" content="검수 기준"><link rel="canonical" href="https://reumlab.com/guide/"><script src="/_next/${build}.js"></script></head><body><nav>메뉴 ${build}</nav><main>${body}<script>window.build="${build}"</script></main><footer>${build}</footer></body></html>`;
 test('build assets and shared chrome do not refresh editorial lastmod', () => {
@@ -13,6 +13,13 @@ test('content and destination changes refresh editorial lastmod', () => {
   const original=contentFingerprint(page('<p>권한을 확인합니다.</p><a href="/cost/">비용</a>'));
   assert.notEqual(original,contentFingerprint(page('<p>환불 권한을 확인합니다.</p><a href="/cost/">비용</a>')));
   assert.notEqual(original,contentFingerprint(page('<p>권한을 확인합니다.</p><a href="/app/">비용</a>')));
+});
+
+test('shared inquiry presentation is UI while original editorial wording remains fingerprinted',()=>{
+  const original=page('<h1>검수 기준</h1><p>권한을 확인합니다.</p>');
+  const enhanced=page('<h1>검수 기준</h1><p>권한을 확인합니다.</p><section data-seo-contact><h2>상담하기</h2><a href="/#contact">문의폼</a></section>');
+  assert.equal(contentFingerprint(original),contentFingerprint(enhanced));
+  assert.notEqual(contentFingerprint(original),contentFingerprint(enhanced.replace('권한을 확인합니다.','운영 권한과 복원을 확인합니다.')));
 });
 
 test('new reciprocal language mappings are meaningful changes; absence preserves old hashes', () => {
@@ -37,6 +44,8 @@ test('final child dates replace stale sitemap-index dates and remain stable on r
     syncSitemapIndexLastmod(dir);
     assert.equal(readFileSync(join(dir, 'sitemap.xml'), 'utf8'), first);
   } finally {
+    assert.ok(resolve(dir).startsWith(resolve(tmpdir())+sep));
+    assert.ok(dir.includes('reumlab-sitemap-dates-'));
     rmSync(dir, { recursive: true, force: true });
   }
 });

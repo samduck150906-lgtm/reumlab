@@ -14,7 +14,7 @@ export function contentFingerprint(html) {
   const body = document.querySelector('main') ?? document.querySelector('article') ?? document.querySelector('body');
   // UI assets, hydration and common navigation aren't editorial changes.
   const content = parse(body?.innerHTML ?? '');
-  content.querySelectorAll('script,style,noscript,nav,footer').forEach(n => n.remove());
+  content.querySelectorAll('script,style,noscript,nav,footer,[data-seo-contact]').forEach(n => n.remove());
   const clean = s => String(s ?? '').replace(/\s+/g, ' ').trim();
   const schema = document.querySelectorAll('script[type="application/ld+json"]').map(n => {
     try { return JSON.parse(n.textContent); } catch { return n.textContent; }
