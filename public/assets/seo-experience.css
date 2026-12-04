@@ -54,6 +54,7 @@ body{padding-bottom:100px}
 :is(.sx-contactbar,.sx-contact,.sx-partners) a:focus-visible{outline:3px solid #79b5ff;outline-offset:4px}
 /* The existing static mobile CTA is replaced by the shared three-way control. */
 body:has(.sx-contactbar) .mcta{display:none!important}
+body:has(.sx-contactbar[hidden]) .theme-control{display:none}
 /* Clear hierarchy for older service templates; keep every original heading word. */
 .dynamic-page{max-width:none;width:100%;margin-inline:auto;padding-bottom:32px;background:var(--sx-soft)}
 .dynamic-page>.breadcrumb{max-width:1180px;margin:0 auto;padding:22px 24px;font-size:14px;line-height:1.8}
