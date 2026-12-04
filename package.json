@@ -48,7 +48,7 @@
     "seo:verify:near-duplicate": "node scripts/verify-near-duplicate.mjs",
     "seo:report:similarity": "node scripts/report-similarity.mjs",
     "typecheck": "tsc --noEmit",
-    "postbuild": "node scripts/design-shell.mjs && npm run typecheck && npm test",
+    "postbuild": "node scripts/seo-experience.mjs && node scripts/design-shell.mjs && npm run typecheck && npm test",
     "geo:inventory": "node scripts/geo-inventory.mjs",
     "geo:check-entities": "tsx scripts/verify-entities.mts",
     "geo:validate-schema": "node scripts/qa-final.mjs",
