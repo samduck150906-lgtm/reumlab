@@ -4,7 +4,7 @@
 
 `scripts/design-shell.mjs`는 최종 static export의 head만 보완한다. `body` 시작부터 파일 끝까지 원래 바이트와 같음을 매 문서마다 검사하고 기존 Next hashed CSS/JS는 변경하지 않는다. 소유확인용 head/body 없는 파일도 유지한다. 본문·요금·문의 폼·schema·canonical·hreflang·사이트맵 날짜를 변경하는 과정이 아니다.
 
-테마 스타일은 기존 각 CSS와 인라인 style 블록에서 별도 companion CSS로 생성한다. 원시 RGB 값(primitive), 표면·문자·경계 역할(semantic), 선택자별 적용값(component) 세 층을 둔다. 라이트 값은 원래 색, 다크 값은 역할에 맞는 표면·문자 색이다. 원본 이미지·SVG fill/stroke·애니메이션 keyframes·React 인라인 style 속성은 보존한다. `light-dark()` 미지원 브라우저는 기존 라이트 CSS를 사용한다. 문서별 검증 없는 모든 상태의 대비 적합성은 주장하지 않는다. 레거시 HSL/특수 색 함수·런타임에 생성하는 인라인 CSS는 별도 검토 대상이다.
+테마 스타일은 기존 각 CSS와 인라인 style 블록에서 별도 companion CSS로 생성한다. 원시 RGB 값(primitive), 표면·문자·경계 역할(semantic), 선택자별 적용값(component) 세 층을 둔다. hex/RGB/HSL와 white/black을 다루며 라이트 값은 원래 색, 다크 값은 역할에 맞는 표면·문자 색이다. 영역별 변수 재정의는 같은 영역의 역할별 별칭으로 유지하고 뒤쪽의 none/currentColor/inherit 등 재정의도 원래 순서대로 보존한다. 원본 이미지·SVG fill/stroke·애니메이션 keyframes·React 인라인 style 속성은 보존한다. `light-dark()` 미지원 브라우저는 기존 라이트 CSS를 사용한다. 문서별 검증 없는 모든 상태의 대비 적합성은 주장하지 않는다. 그 외 특수 색 함수·런타임에 생성하는 인라인 CSS는 별도 검토 대상이다.
 
 기기 설정을 기본으로 따르며 화면 테마 버튼에서 라이트·다크·기기 설정을 선택할 수 있다. 선택값 세 가지 외 정보는 localStorage에 쓰지 않는다. 컨트롤은 JS로 main 밖에 생성하며 data-nosnippet, 44px 버튼, aria-pressed/expanded, 키보드·Escape·포커스 복귀·동작 줄이기를 지원한다. 메뉴는 모달이 아니므로 Tab을 가두지 않는다. 저장 불가 상태에서도 선택은 작동한다.
 

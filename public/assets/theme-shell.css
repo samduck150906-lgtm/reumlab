@@ -12,7 +12,7 @@
   :root[data-theme="light"] { color-scheme: light; }
   :root[data-theme="dark"] { color-scheme: dark; }
   /* Preserve readable brand colors on the bright Kakao contact surface. */
-  a[href^="https://pf.kakao.com/"], .btn--kakao, .mcta__btn--kakao { color-scheme: light; }
+  a[href^="https://pf.kakao.com/"], .btn--kakao, .mcta__btn--kakao, .partner-band__cta { color-scheme: light; }
 }
 .theme-control {
   --component-panel: var(--semantic-surface); --component-label: var(--semantic-text);

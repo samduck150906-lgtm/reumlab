@@ -72,6 +72,7 @@ function color(token) {
 }
 
 function role(prop) {
+  if (prop === 'all') return 'reset';
   if (prop.startsWith('--')) {
     if (/bg|surface|navy|grad/.test(prop)) return 'surface';
     if (/line|border/.test(prop)) return 'border';
@@ -100,12 +101,8 @@ function darkColor(rgb, type) {
 
 export function themeCompanion(css) {
   const ast = postcss.parse(css);
-  const rootColors = new Map();
-  ast.walkRules(rule => {
-    if (rule.selector.trim() === ':root') rule.walkDecls(d => {
-      if (d.prop.startsWith('--') && color(d.value)) rootColors.set(d.prop, d.value);
-    });
-  });
+  const colorVariables = new Set();
+  ast.walkDecls(d => { if (d.prop.startsWith('--') && color(d.value)) colorVariables.add(d.prop); });
   const primitives = new Map();
   const coverage = { declarations: 0 };
   function transform(value, type, decl) {
@@ -114,9 +111,13 @@ export function themeCompanion(css) {
       if (node.type === 'function' && node.value.toLowerCase() === 'url') return false;
       if (node.type === 'function' && node.value === 'var') {
         const name = node.nodes[0]?.value;
-        if (rootColors.has(name)) {
-          node.type = 'word'; node.value = rootColors.get(name); delete node.nodes;
-        } else return false;
+        if (colorVariables.has(name)) {
+          // Keep variable scopes and fallbacks. Never substitute a root literal
+          // for a variable that an individual section may redefine.
+          const originalReference = valueParser.stringify(node);
+          node.type = 'word'; node.value = `var(--reumlab-${type}-${name.slice(2)},${originalReference})`; delete node.nodes;
+        }
+        return false;
       }
       const literal = node.type === 'function' ? valueParser.stringify(node) : node.value;
       const c = color(literal);
@@ -144,11 +145,19 @@ export function themeCompanion(css) {
         const rule = node.clone({ nodes: [] });
         for (const d of node.nodes || []) {
           if (d.type !== 'decl') continue;
+          if (colorVariables.has(d.prop) && color(d.value)) {
+            for (const variableRole of ['surface', 'text', 'border']) {
+              const alias = d.clone({ prop: `--reumlab-${variableRole}-${d.prop.slice(2)}` }); rule.append(alias);
+              alias.value = transform(alias.value, variableRole, alias);
+            }
+          }
           const type = role(d.prop); if (!type) continue;
           const decl = d.clone(); rule.append(decl);
           const value = transform(decl.value, type, decl);
-          if (value === decl.value) { decl.remove(); continue; }
-          decl.value = value; coverage.declarations++;
+          // Colorless resets (none/currentColor/inherit/border:0) must remain in
+          // order, or an earlier themed declaration would win the cascade.
+          if (value !== decl.value) coverage.declarations++;
+          decl.value = value;
         }
         if (rule.nodes.length) result.append(rule);
       }
@@ -209,7 +218,7 @@ export function applyShell(dir) {
     if (html.match(/<body\b[\s\S]*/i)?.[0] !== bodyBefore) throw new Error('Editorial/body preservation check failed');
     writeFileSync(file, html); pages++;
   }
-  return { pages, companions, color_declarations: declarations, original_assets_rewritten: 0, script_policy: 'per-document hashes; self and four reviewed analytics origins; no inline/eval blanket allowance', theme_limitations: ['SVG/media and React inline style attributes are preserved', 'legacy CSS colors outside supported hex/rgb/white/black are not migrated'] };
+  return { pages, companions, color_declarations: declarations, original_assets_rewritten: 0, script_policy: 'per-document hashes; self and four reviewed analytics origins; no inline/eval blanket allowance', theme_limitations: ['SVG/media and React inline style attributes are preserved', 'CSS color functions outside supported hex/rgb/hsl/white/black are not migrated'] };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

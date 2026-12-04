@@ -41,6 +41,16 @@ test('minified translucent HSL surfaces receive dark colors without losing opaci
   assert.ok(result.css.includes('25.5 51 76.5'));
 });
 
+test('theme CSS preserves later resets and section-scoped variables rather than freezing root literals', () => {
+  const result = themeCompanion(':root{--ink:#0b1b33}.home{--ink:#14243b}.card{color:var(--ink);background:#fff}.card{background:none;color:inherit}.reset{all:unset}');
+  assert.ok(result.css.includes('var(--reumlab-text-ink,var(--ink))'));
+  assert.ok(result.css.includes('.home'));
+  assert.ok(result.css.includes('20 36 59'));
+  assert.ok(result.css.includes('background:none;color:inherit'));
+  assert.ok(result.css.includes('all:unset'));
+  assert.ok(result.css.lastIndexOf('background:none') > result.css.indexOf('background:var('));
+});
+
 test('final shell preserves all body bytes, canonical, schema, forms and existing hashed stylesheets', () => {
   const dir = mkdtempSync(join(tmpdir(), 'reumlab-shell-')); mkdirSync(join(dir, '_next'));
   const css = '.page{background:#fff;color:#0b1b33}'; writeFileSync(join(dir, '_next', 'original-hash.css'), css);
