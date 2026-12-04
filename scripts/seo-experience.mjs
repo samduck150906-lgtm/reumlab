@@ -25,6 +25,8 @@ export function applySeoExperience(dir) {
     if(html.includes('data-seo-experience'))throw new Error('Experience must run once on pristine output');
     const body=html.match(/<body\b[\s\S]*/)?.[0];
     const doc=parse(html);if(html.includes('self.__next_f')&&!doc.querySelector('[data-rl-tps]'))throw new Error('Next marketing page lacks safe partner mount: '+path);
+    const family=/^\/(app|website|cost|solution|system)(\/|$)/.test(path)?'industry':path.startsWith('/en/')?'english':'editorial';
+    html=html.replace(/<html\b/i,`<html data-seo-family="${family}"`);
     html=html.replace('</head>',`<link rel="stylesheet" href="/assets/${cssName}" data-seo-experience><script defer src="/assets/${jsName}" data-seo-experience></script></head>`);
     if(html.match(/<body\b[\s\S]*/)?.[0]!==body)throw new Error('Existing body altered: '+path);
     writeFileSync(file,html);pages.push(path);
