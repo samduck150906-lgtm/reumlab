@@ -39,7 +39,7 @@ export default function SeoPageContact() {
         <p className="sx-note">문의만으로 계약이 진행되지 않습니다.</p>
       </div>
       <div className="sx-form" data-seo-added-form>
-        {formPath === pathname ? <Inquiry key={pathname} landingSlug={pathname.replace(/^\/+|\/+$/g, '')} landingPath={pathname} /> : <div className="sx-contact-summary"><p className="sx-eyebrow">YOUR PROJECT BRIEF</p><strong>편한 방식으로 시작하세요.</strong><p>현재 페이지의 문의폼에 목적과 필수 기능을 남기거나, 카카오톡·전화로 문의할 수 있습니다.</p><a className="sx-button sx-primary" href="/#contact" data-seo-open-form>문의폼 작성하기</a></div>}
+        {formPath === pathname ? <Inquiry key={pathname} landingSlug={pathname.replace(/^\/+|\/+$/g, '')} landingPath={typeof window === 'undefined' ? pathname : window.location.pathname} /> : <div className="sx-contact-summary"><p className="sx-eyebrow">YOUR PROJECT BRIEF</p><strong>편한 방식으로 시작하세요.</strong><p>현재 페이지의 문의폼에 목적과 필수 기능을 남기거나, 카카오톡·전화로 문의할 수 있습니다.</p><a className="sx-button sx-primary" href="/#contact" data-seo-open-form>문의폼 작성하기</a></div>}
         <noscript><p>문의폼은 <a href="/#contact">메인 홈페이지의 프로젝트 상담</a>에서 작성할 수 있습니다.</p></noscript>
       </div>
     </div>

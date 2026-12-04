@@ -75,6 +75,7 @@ main.seo-landing>.hero :is(.hero-sub,.hero-desc,.seo-breadcrumb){color:#c1cfe4!i
 main.seo-landing>.hero .btn-secondary{color:#fff;background:#213d61;border-color:#526c8d}
 main.seo-landing>.hero .container{position:relative;max-width:1180px}
 .sx-contact :is(input,select,textarea){font-size:16px;scroll-margin-top:120px}
+main form,.sx-form form{scroll-margin-top:100px}
 @media(hover:hover){.sx-button:hover,.sx-contactbar a:hover{filter:brightness(.94)}.sx-partner-link:hover{background:#294a70;border-color:#aecaf0}}
 @media(min-width:1024px){main.seo-landing :is(.stat-card,.svc,.price-card,.blog-card){border:1px solid var(--sx-line)}}
 @media(max-width:760px){body{padding-bottom:88px}.sx-wrap{width:calc(100% - 40px)}.sx-contact,.sx-partners{padding:56px 0}.sx-contact-grid,.sx-partner-grid{grid-template-columns:1fr;gap:24px}.sx-partner{padding:26px 22px}.sx-title,.sx-contact h2{font-size:29px}.sx-contact-grid{gap:32px}.sx-form form,.sx-contact-summary{padding:24px 20px}.sx-actions{display:grid;grid-template-columns:1fr;width:100%}.sx-contactbar{bottom:calc(10px + env(safe-area-inset-bottom,0px));gap:6px;padding:6px;border-radius:15px;width:calc(100% - 24px);max-width:440px}.sx-contactbar-label{display:none}.sx-contactbar a{flex:1;padding:10px 7px;gap:5px;font-size:13px}.sx-contactbar svg{width:17px;height:17px}.sx-lockup{gap:12px}.sx-lockup img{height:21px}.sx-partner .sx-card-title{font-size:25px}main.seo-landing>.hero{padding:60px 0 54px!important}main.seo-landing>.hero .hero-btns a{min-height:48px}}
