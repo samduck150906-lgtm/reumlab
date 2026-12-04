@@ -50,6 +50,9 @@ const AI_CRAWLERS = [
   'Applebot-Extended', // Apple Intelligence 학습 정책 제어
 ];
 
+// Next 15 GET handlers must opt in to build-time output for static export.
+export const dynamic = 'force-static';
+
 export default function robots(): MetadataRoute.Robots {
   // 모든 그룹이 같은 허용/차단 정책을 공유한다 (위 그룹 매칭 규칙 주석 참고)
   const policy = { allow: '/', disallow: DISALLOW };
