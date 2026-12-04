@@ -292,6 +292,34 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- ============================ HERO ============================ -->
 <section class="hero">
+  <div class="hero-tech" aria-hidden="true">
+    <div class="hero-tech__field"></div>
+    <svg class="hero-tech__scene" viewBox="0 0 640 640" fill="none" focusable="false">
+      <defs>
+        <linearGradient id="tech-metal" x1="180" y1="120" x2="480" y2="520" gradientUnits="userSpaceOnUse"><stop stop-color="#c2f3ff"/><stop offset=".32" stop-color="#6087ff"/><stop offset=".65" stop-color="#694bff"/><stop offset="1" stop-color="#36d9ff"/></linearGradient>
+        <linearGradient id="tech-edge"><stop stop-color="#c6f8ff"/><stop offset=".5" stop-color="#647eff"/><stop offset="1" stop-color="#8beaff"/></linearGradient>
+      </defs>
+      <g class="hero-tech__orbits" stroke="#75a6e4" stroke-width=".7">
+        <circle cx="320" cy="320" r="268" stroke-opacity=".22"/>
+        <circle cx="320" cy="320" r="244" stroke-dasharray="1 12" stroke-opacity=".55"/>
+        <ellipse cx="320" cy="320" rx="290" ry="106" transform="rotate(-32 320 320)" stroke-opacity=".45"/>
+        <ellipse cx="320" cy="320" rx="278" ry="145" transform="rotate(42 320 320)" stroke-opacity=".3"/>
+      </g>
+      <g class="hero-tech__traces" stroke="url(#tech-edge)" stroke-width="1" stroke-linecap="round">
+        <path d="M30 220h95l55 55M435 170l42-42h115M450 395l60 60h100M34 450h99l47-47" stroke-opacity=".45"/>
+        <path class="hero-tech__signal" d="M30 220h95l55 55M435 170l42-42h115M450 395l60 60h100M34 450h99l47-47" stroke-dasharray="22 220"/>
+      </g>
+      <g class="hero-tech__logo" fill="url(#tech-metal)" stroke="url(#tech-edge)" stroke-width="1.2">
+        <path class="hero-tech__upper" d="M180 164h151c69 0 124 50 124 113 0 50-35 89-82 101L180 164Z"/>
+        <path class="hero-tech__lower" d="M180 324h153l163 181H335c-86 0-155-69-155-155v-26Z"/>
+      </g>
+      <g class="hero-tech__satellite" fill="#a2e8ff"><circle cx="320" cy="52" r="3"/><circle cx="320" cy="588" r="2"/></g>
+      <g stroke="#8ebbe9" stroke-width="1" stroke-opacity=".5"><path d="M68 92v18m-9-9h18M555 520v18m-9-9h18"/></g>
+    </svg>
+  </div>
+  <input class="hero-motion-toggle" id="hero-motion-toggle" type="checkbox" aria-label="메인 장식 모션 일시정지">
+  <label class="hero-motion-label" for="hero-motion-toggle"><span aria-hidden="true">Ⅱ</span> 모션 일시정지</label>
+
   <div class="wrap hero__grid">
     <div class="hero__text">
       <span class="hero__eyebrow reveal">
@@ -345,8 +373,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <div class="metrics">
       <div class="metric reveal">
-        <span class="metric__num">15<em>+</em></span>
-        <span class="metric__label">앱·웹·SaaS·AI 구축 경험<br><small>공개 가능한 익명 사례 기준</small></span>
+        <span class="metric__num">30<em>+</em></span>
+        <span class="metric__label">앱·웹·SaaS 등 개발 사례</span>
       </div>
       <div class="metric reveal d1">
         <span class="metric__word">기획 · 개발<br>배포 · 인수인계</span>
