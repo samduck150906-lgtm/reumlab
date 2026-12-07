@@ -1,3 +1,4 @@
+import { ScopeGuide } from '@/components/ProjectBrief';
 import PublicPageReview from '@/components/PublicPageReview';
 import type { Metadata } from 'next';
 import Link from '@/components/SiteLink';
@@ -167,6 +168,7 @@ export default async function RegionServicePage({ params: pendingParams }: Props
               {service.priceLine}
             </p>
             <p className="hub-intro">{region.intro}</p>
+            {service.slug === 'app-development' && region.slug === 'suwon' && <ScopeGuide service="suwon-app" />}
 
             <div className="cta-buttons" style={{ marginTop: 24 }}>
               <a href={SITE.phoneHref} className="btn-primary" data-analytics="cta_region_call">

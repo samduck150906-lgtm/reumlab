@@ -1,3 +1,4 @@
+import { ScopeGuide } from '@/components/ProjectBrief';
 import PublicPageReview from '@/components/PublicPageReview';
 import DeliveryEvidence from '@/components/DeliveryEvidence';
 import Link from '@/components/SiteLink';
@@ -84,6 +85,7 @@ export default function SeoServicePage({ seo, pageSlug }: { seo: PageSeo; pageSl
               ✉️ 이메일 문의
             </a>
           </div>
+          {pageSlug && <ScopeGuide service={pageSlug} />}
         </div>
       </section>
 

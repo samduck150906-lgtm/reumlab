@@ -6,6 +6,12 @@ export function renderQuoteEntry(html) {
   const form = quote.querySelector('form[name="main-apply"]');
   const hero = page.querySelector('.hero__cta');
 
+  const description = '름랩의 앱·웹 MVP, ERP, AI 업무 자동화 개발 사례와 비용을 확인하세요. 필요한 기능이나 기획서를 보내 프로젝트 견적을 받을 수 있습니다.';
+  const head = html.slice(0, hero.range[0]).replace(
+    /(<meta (?:name="(?:description|twitter:description)"|property="og:description") content=")[^"]*(")/g,
+    (_, prefix, suffix) => prefix + description + suffix
+  );
+
   const purpose = hero.querySelector('a[href="#purpose"]');
   const inquiry = hero.querySelector('a[href="#contact"]');
   purpose.setAttribute('class', 'btn btn--ghost btn--lg');
@@ -32,6 +38,7 @@ export function renderQuoteEntry(html) {
   form.querySelector('.af-check').insertAdjacentHTML('beforebegin',
     '<details class="af-options"><summary>이메일·예산·일정 등 추가 정보 (선택)</summary>' +
     '<div class="af-options__fields">' + optionalFields + '</div></details>');
-  return html.slice(0, hero.range[0]) + hero.toString() +
+  hero.insertAdjacentHTML('beforeend', '<a class="btn btn--ghost btn--lg" href="/guide/quote/#project-brief" data-cta="project-brief" data-cta-loc="hero">기획서로 견적 요청</a>');
+  return head + hero.toString() +
     html.slice(hero.range[1], quote.range[0]) + quote.toString() + html.slice(quote.range[1]);
 }
