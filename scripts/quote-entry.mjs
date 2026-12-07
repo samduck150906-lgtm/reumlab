@@ -1,4 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { parse } from 'node-html-parser';
+
+const descriptions = JSON.parse(readFileSync(new URL('../content/search-description-repairs.json', import.meta.url), 'utf8'));
 
 export function renderQuoteEntry(html) {
   const page = parse(html, { comment: true });
@@ -6,7 +9,7 @@ export function renderQuoteEntry(html) {
   const form = quote.querySelector('form[name="main-apply"]');
   const hero = page.querySelector('.hero__cta');
 
-  const description = '름랩의 앱·웹 MVP, ERP, AI 업무 자동화 개발 사례와 비용을 확인하세요. 필요한 기능이나 기획서를 보내 프로젝트 견적을 받을 수 있습니다.';
+  const description = descriptions['/'];
   const head = html.slice(0, hero.range[0]).replace(
     /(<meta (?:name="(?:description|twitter:description)"|property="og:description") content=")[^"]*(")/g,
     (_, prefix, suffix) => prefix + description + suffix
