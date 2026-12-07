@@ -1,3 +1,4 @@
+import { ProjectBrief } from '@/components/ProjectBrief';
 import PublicPageReview from '@/components/PublicPageReview';
 import GeoPracticalEvidence from '@/components/GeoPracticalEvidence';
 import type { Metadata } from 'next';
@@ -113,6 +114,7 @@ export default async function GuidePage({ params: pendingParams }: Props) {
               </aside>
             )}
             <p className="hub-intro">{guide.intro}</p>
+            {guide.slug === 'quote' && <ProjectBrief />}
 
             {guide.summary && guide.summary.length > 0 && (
               /* 핵심 요약 — 본문을 읽지 않아도 결론을 가져갈 수 있게. 본문과 내용이 일치해야 한다. */

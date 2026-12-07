@@ -1,3 +1,4 @@
+import { ScopeGuide } from '@/components/ProjectBrief';
 import PublicPageReview from '@/components/PublicPageReview';
 import DeliveryEvidence from '@/components/DeliveryEvidence';
 import type { Metadata } from 'next';
@@ -165,6 +166,7 @@ export default function AiSearchOptimizationPage() {
                 </div>
 
                 <p className={styles.priceNote}>{HERO.priceNote}</p>
+                <ScopeGuide service="ai-search-optimization" />
                 <ul className={styles.trustStrip}>
                   {HERO.trust.map((t) => (
                     <li key={t}>{t}</li>

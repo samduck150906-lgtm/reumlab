@@ -22,7 +22,9 @@ for (const [path, expected] of Object.entries(SEARCH_DESCRIPTION_REPAIRS)) {
   }
   assert.equal(doc.querySelectorAll('h1').length, 1);
   assert.equal(doc.querySelector('link[rel="canonical"]')?.getAttribute('href'), url);
-  assert.ok(expected.length >= 150 && expected.length < 230, `Review scope summary: ${path}`);
+  // The homepage also appears as the Naver brand result. Keep its summary within 80 characters.
+  const [min, max] = path === '/' ? [40, 80] : [150, 229];
+  assert.ok(expected.length >= min && expected.length <= max, `Review scope summary: ${path}`);
   rows.push({ path, description_chars: expected.length });
 }
 const redirects = readFileSync(join(out, '_redirects'), 'utf8');
