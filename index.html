@@ -168,6 +168,7 @@ window.dataLayer=window.dataLayer||[];
 }
 </script>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="/assets/home-editorial.css">
 <script>document.documentElement.className = "js";</script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1019901144020877&ev=PageView&noscript=1" alt=""/></noscript>
@@ -291,36 +292,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- ============================ HERO ============================ -->
 <section class="hero">
-  <div class="hero-tech" aria-hidden="true">
-    <div class="hero-tech__field"></div>
-    <svg class="hero-tech__scene" viewBox="0 0 640 640" fill="none" focusable="false">
-      <defs>
-        <linearGradient id="tech-metal" x1="10" y1="0" x2="95" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#8a2cfd"/><stop offset=".5" stop-color="#5148f3"/><stop offset="1" stop-color="#05bdfd"/></linearGradient>
-        <linearGradient id="tech-edge"><stop stop-color="#c6f8ff"/><stop offset=".5" stop-color="#647eff"/><stop offset="1" stop-color="#8beaff"/></linearGradient>
-      </defs>
-      <g class="hero-tech__orbits" stroke="#75a6e4" stroke-width=".7">
-        <circle cx="320" cy="320" r="268" stroke-opacity=".22"/>
-        <circle cx="320" cy="320" r="244" stroke-dasharray="1 12" stroke-opacity=".55"/>
-        <ellipse cx="320" cy="320" rx="290" ry="106" transform="rotate(-32 320 320)" stroke-opacity=".45"/>
-        <ellipse cx="320" cy="320" rx="278" ry="145" transform="rotate(42 320 320)" stroke-opacity=".3"/>
-      </g>
-      <g class="hero-tech__traces" stroke="url(#tech-edge)" stroke-width="1" stroke-linecap="round">
-        <path d="M30 220h95l55 55M435 170l42-42h115M450 395l60 60h100M34 450h99l47-47" stroke-opacity=".45"/>
-        <path class="hero-tech__signal" d="M30 220h95l55 55M435 170l42-42h115M450 395l60 60h100M34 450h99l47-47" stroke-dasharray="22 220"/>
-      </g>
-      <g class="hero-tech__logo">
-        <g transform="translate(162.56 160) scale(3.2)">
-          <path class="hero-tech__upper" d="M0 0 H52.4 A25.4 26.2 0 0 1 52.4 52.4 H51.5 L0 0.5 Z" fill="url(#tech-metal)"/>
-          <path class="hero-tech__lower" d="M0 44.7 H43.1 L98.4 100 H50 A50 55.3 0 0 1 0 44.7 Z" fill="url(#tech-metal)"/>
-        </g>
-      </g>
-      <g class="hero-tech__satellite" fill="#a2e8ff"><circle cx="320" cy="52" r="3"/><circle cx="320" cy="588" r="2"/></g>
-      <g stroke="#8ebbe9" stroke-width="1" stroke-opacity=".5"><path d="M68 92v18m-9-9h18M555 520v18m-9-9h18"/></g>
-    </svg>
-  </div>
-  <input class="hero-motion-toggle" id="hero-motion-toggle" type="checkbox" aria-label="메인 장식 모션 일시정지">
-  <label class="hero-motion-label" for="hero-motion-toggle"><span aria-hidden="true">||</span> 모션 일시정지</label>
-
   <div class="wrap hero__grid">
     <div class="hero__text">
       <span class="hero__eyebrow reveal">
@@ -332,13 +303,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         앱, SaaS, ERP, AI 자동화부터<br class="br-pc">
         배포와 <span style="white-space:nowrap">소스코드·운영</span> 권한 인수인계까지.
       </p>
-      <ul class="hero__trust reveal d2" aria-label="름랩이 일하는 방식">
-        <li>상담부터 배포까지 단일 창구</li>
-        <li>단계별 진행 공유</li>
-        <li>소스코드 및 운영 권한 이관</li>
-        <!-- 마케팅 제휴 칩 — 현랩으로 가는 링크. 현랩 코랄로 다른 칩과 구분한다. -->
-        <li class="hero__trust-partner"><a href="https://hyunlab.kr/?utm_source=reumlab&amp;utm_medium=referral&amp;utm_campaign=hero_chip" target="_blank" rel="noopener" data-cta="partner" data-cta-loc="hero-trust-chip"><img src="/assets/partners/hyunlab-mark.png" alt="" width="15" height="14" decoding="async" />마케팅 제휴 · 현랩<span aria-hidden="true">→</span><span class="sr-only">(새 창)</span></a></li>
-      </ul>
       <div class="hero__cta reveal d3">
         <a class="btn btn--primary btn--lg" href="#purpose" data-hero-cta="primary">내 목적에 맞는 제작 방식 찾기</a>
         <a class="btn btn--ghost btn--lg" href="#contact" data-cta="apply" data-cta-loc="hero-secondary">바로 상담하기</a>
@@ -346,6 +310,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="hero__note reveal d3">
         어떤 서비스를 만들지 정하지 않았어도 괜찮습니다. <b>목적을 고르면 제작 방식·사례·예상 범위</b>를 안내드립니다.
       </p>
+      <ul class="hero__trust reveal d2" aria-label="름랩이 일하는 방식">
+        <li>상담부터 배포까지 단일 창구</li>
+        <li>단계별 진행 공유</li>
+        <li>소스코드 및 운영 권한 이관</li>
+        <!-- 마케팅 제휴 칩 — 현랩으로 가는 링크. 현랩 코랄로 다른 칩과 구분한다. -->
+        <li class="hero__trust-partner"><a href="https://hyunlab.kr/?utm_source=reumlab&amp;utm_medium=referral&amp;utm_campaign=hero_chip" target="_blank" rel="noopener" data-cta="partner" data-cta-loc="hero-trust-chip"><img src="/assets/partners/hyunlab-mark.png" alt="" width="15" height="14" decoding="async" />마케팅 제휴 · 현랩<span aria-hidden="true">→</span><span class="sr-only">(새 창)</span></a></li>
+      </ul>
+    </div>
+    <div class="home-hero-image" aria-hidden="true">
+      <!-- Exterior photograph by Pierre Châtel-Innocenti on Unsplash (BK00-RIxFLc). -->
+      <img class="home-hero-image__photo" src="/assets/images/home-architecture-1200.webp"
+        srcset="/assets/images/home-architecture-640.webp 640w, /assets/images/home-architecture-1200.webp 1200w"
+        sizes="(max-width: 730px) calc(100vw - 40px), (max-width: 1360px) 44vw, 590px"
+        width="1200" height="1125" alt="" fetchpriority="high">
+      <img class="home-hero-image__mark" src="/assets/brand/symbol.svg" width="32" height="33" alt="">
     </div>
   </div>
 </section>
@@ -404,9 +383,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="purpose-top">
       <a class="purpose-card purpose-card--lg reveal" href="/mvp/" data-cta="purpose" data-cta-loc="hub" data-purpose="mvp">
-        <div class="purpose-card__shot shot" aria-hidden="true"><div class="s-mob"><span class="s-mob__bar"></span><div class="s-mob__row"><i></i><em></em></div><div class="s-mob__row"><i></i><em></em></div><div class="s-mob__tab"><b></b><b></b><b></b><b></b></div></div></div>
         <div class="purpose-card__body">
-          <span class="purpose-card__n">01</span>
           <h3>앱·SaaS MVP</h3>
           <p class="purpose-card__lead">새로운 서비스를 출시하고 싶어요</p>
           <p class="purpose-card__desc">앱 · 웹서비스 · 구독형 SaaS · 관리자 — 아이디어 검증부터 실제 배포까지</p>
@@ -414,9 +391,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </a>
       <a class="purpose-card purpose-card--lg reveal d1" href="/erp/" data-cta="purpose" data-cta-loc="hub" data-purpose="erp">
-        <div class="purpose-card__shot shot" aria-hidden="true"><div class="s-erp"><div class="s-erp__side"><i class="on"></i><i></i><i></i></div><div class="s-erp__main"><div class="s-erp__kpi"><span></span><span></span><span></span></div><div class="s-erp__chart"><b style="height:40%"></b><b style="height:70%"></b><b style="height:52%"></b><b style="height:88%"></b></div></div></div></div>
         <div class="purpose-card__body">
-          <span class="purpose-card__n">02</span>
           <h3>ERP·관리 시스템</h3>
           <p class="purpose-card__lead">흩어진 업무를 한곳에서 관리하고 싶어요</p>
           <p class="purpose-card__desc">회원 · 직원 · 수납 · 상담 · 정산 · 통계 — 우리 회사에 맞는 관리자 시스템</p>
@@ -424,9 +399,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </a>
       <a class="purpose-card purpose-card--lg reveal d2" href="/ai-automation/" data-cta="purpose" data-cta-loc="hub" data-purpose="ai-automation">
-        <div class="purpose-card__shot shot" aria-hidden="true"><div class="s-ai"><span class="s-ai__in"></span><span class="s-ai__arrow">↓</span><div class="s-ai__out"><i></i><i></i><i class="short"></i></div></div></div>
         <div class="purpose-card__body">
-          <span class="purpose-card__n">03</span>
           <h3>AI 업무 자동화</h3>
           <p class="purpose-card__lead">반복 업무를 AI로 줄이고 싶어요</p>
           <p class="purpose-card__desc">문서 생성 · 검색 · 분류 · 콘텐츠 · 영업 자동화</p>
@@ -439,26 +412,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="purpose-bottom">
       <a class="purpose-mini reveal" href="/platform/" data-cta="purpose" data-cta-loc="hub" data-purpose="platform">
-        <div class="purpose-mini__shot shot" aria-hidden="true"><div class="s-match"><div class="s-match__col"><i></i><i></i></div><div class="s-match__link">⇄</div><div class="s-match__col"><i></i><i></i></div></div></div>
-        <span class="purpose-mini__n">04</span>
         <h4>플랫폼·매칭</h4>
         <p>고객과 공급자를 연결하고 싶어요</p>
       </a>
       <a class="purpose-mini reveal d1" href="/reservation-commerce/" data-cta="purpose" data-cta-loc="hub" data-purpose="reservation-commerce">
-        <div class="purpose-mini__shot shot" aria-hidden="true"><div class="s-cal"><span class="s-cal__top"></span><div class="s-cal__grid"><s></s><s></s><s class="on"></s><s></s><s></s><s class="on"></s><s></s><s></s><s></s><s></s><s class="on"></s><s></s></div></div></div>
-        <span class="purpose-mini__n">05</span>
         <h4>예약·결제</h4>
         <p>예약과 결제를 온라인으로 받고 싶어요</p>
       </a>
       <a class="purpose-mini reveal d2" href="/website/" data-cta="purpose" data-cta-loc="hub" data-purpose="website">
-        <div class="purpose-mini__shot shot" aria-hidden="true"><div class="s-srch"><span class="s-srch__bar"></span><div class="s-srch__res"><i></i><i></i><i></i></div></div></div>
-        <span class="purpose-mini__n">06</span>
         <h4>홈페이지·랜딩</h4>
         <p>문의가 들어오는 사이트가 필요해요</p>
       </a>
       <a class="purpose-mini reveal d3" href="/data-seo/" data-cta="purpose" data-cta-loc="hub" data-purpose="data-seo">
-        <div class="purpose-mini__shot shot" aria-hidden="true"><div class="s-data"><span class="s-data__h"></span><i></i><i></i><i></i><i></i></div></div>
-        <span class="purpose-mini__n">07</span>
         <h4>데이터·SEO</h4>
         <p>많은 데이터를 자동으로 수집·노출하고 싶어요</p>
       </a>
