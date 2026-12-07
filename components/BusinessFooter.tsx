@@ -53,6 +53,7 @@ export default function BusinessFooter({ topExtra }: Props) {
             <a href={SITE.phoneHref} style={{ color: 'var(--text-dim)' }}>
               {SITE.phone}
             </a>{' '}
+            | 휴대전화: <a href={SITE.mobileHref} style={{ color: 'var(--text-dim)' }}>{SITE.mobile}</a>{' '}
             | 이메일:{' '}
             <a href={`mailto:${SITE.email}`} style={{ color: 'var(--text-dim)' }}>
               {SITE.email}

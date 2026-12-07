@@ -461,7 +461,7 @@ function header(activeSlug) {
   const macc = PURPOSES.map((p) => `      <a href="/${p.slug}/">${esc(p.label)}</a>`).join('\n');
   return `<header class="header" id="top">
   <div class="wrap header__inner">
-    <a class="logo" href="/" aria-label="REUMLAB 홈"><img class="logo__mark" src="/logo.png" alt="" width="30" height="30" />REUMLAB <span class="logo__ko">· 름랩</span></a>
+    <a class="logo" href="/" aria-label="REUMLAB 홈"><img class="rl-brand" src="/assets/brand/logo-stacked.svg" alt="REUMLAB · 름랩" width="128" height="34" /></a>
     <nav class="nav" aria-label="주요 메뉴">
       <div class="nav-dd">
         <button class="nav-dd__btn" type="button" aria-expanded="false" aria-haspopup="true">서비스 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -476,7 +476,7 @@ ${items}
       <a href="/en/" hreflang="en" lang="en">English</a>
     </nav>
     <div class="header__cta">
-      <a class="btn btn--ghost" href="tel:01081119370" data-cta="call" data-cta-loc="header">010-8111-9370</a>
+      <a class="btn btn--ghost" href="tel:0312160905" data-cta="call" data-cta-loc="header">031-216-0905</a>
       <a class="btn btn--primary" href="#contact" data-cta="apply" data-cta-loc="header">프로젝트 상담하기</a>
     </div>
     <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -638,7 +638,7 @@ function contactSection(land) {
           <li><span aria-hidden="true">✓</span>범위와 비용을 확인한 뒤 결정할 수 있습니다</li>
           <li><span aria-hidden="true">✓</span>전달한 내용은 견적 검토 목적으로만 사용합니다</li>
         </ul>
-        <p class="final__alt">전화·카카오가 편하시면 — <a href="tel:01081119370" data-cta="call" data-cta-loc="final-intro">010-8111-9370</a> · <a href="mailto:ceo@eternalsix.com" data-cta="email" data-cta-loc="final-intro">ceo@eternalsix.com</a> · <a href="https://pf.kakao.com/_xkxjQxgn" target="_blank" rel="noopener noreferrer" data-cta="kakao" data-cta-loc="final-intro">카카오톡 채널</a></p>
+        <p class="final__alt">전화·카카오가 편하시면 — <a href="tel:0312160905" data-cta="call" data-cta-loc="final-intro">031-216-0905</a> · <a href="mailto:ceo@eternalsix.com" data-cta="email" data-cta-loc="final-intro">ceo@eternalsix.com</a> · <a href="https://pf.kakao.com/_xkxjQxgn" target="_blank" rel="noopener noreferrer" data-cta="kakao" data-cta-loc="final-intro">카카오톡 채널</a></p>
       </div>
       <div class="final__form reveal d1">
         <div class="af-card">
@@ -678,12 +678,12 @@ function contactSection(land) {
               <div class="af-field"><label class="af-label" for="af-timeline">원하는 일정</label><select id="af-timeline" class="af-input af-select" name="희망일정"><option value="" selected>선택해 주세요</option><option>최대한 빠르게</option><option>1개월 내</option><option>1 ~ 3개월</option><option>3개월 이상</option><option>미정</option></select></div>
             </div>
             <label class="af-check"><input type="checkbox" name="개인정보동의" value="동의" required /><span>(필수) <a href="/privacy/" target="_blank" rel="noopener">개인정보 수집·이용</a>에 동의합니다. 전달한 내용은 견적 검토 목적으로만 사용합니다.</span></label>
-            <p class="af-error" role="alert" hidden>전송에 실패했어요. 잠시 후 다시 시도하거나 010-8111-9370으로 연락 주세요.</p>
+            <p class="af-error" role="alert" hidden>전송에 실패했어요. 잠시 후 다시 시도하거나 031-216-0905으로 연락 주세요.</p>
             <button type="submit" class="btn btn--primary btn--block af-submit">${esc(land.ctaLabel)}</button>
             <div class="af-or"><span>전화가 부담되면</span></div>
             <a class="btn btn--kakao btn--block af-kakao" href="https://pf.kakao.com/_xkxjQxgn" target="_blank" rel="noopener noreferrer" data-cta="kakao" data-cta-loc="final-form">${KAKAO_SVG}카카오톡으로 먼저 물어보기</a>
           </form>
-          <div class="af-done" role="status" aria-live="polite" hidden><div class="af-done-ico" aria-hidden="true">✓</div><h3>검토 요청이 접수됐어요!</h3><p>영업일 기준 1~2일 내에 남겨 주신 연락처로 안내드릴게요.<br />급하시면 <a href="tel:01081119370">010-8111-9370</a>으로 전화 주세요.</p></div>
+          <div class="af-done" role="status" aria-live="polite" hidden><div class="af-done-ico" aria-hidden="true">✓</div><h3>검토 요청이 접수됐어요!</h3><p>영업일 기준 1~2일 내에 남겨 주신 연락처로 안내드릴게요.<br />급하시면 <a href="tel:0312160905">031-216-0905</a>으로 전화 주세요.</p></div>
         </div>
       </div>
     </div>
@@ -695,7 +695,7 @@ const FOOTER = `<footer class="footer">
   <div class="wrap">
     <div class="footer__grid">
       <div>
-        <a class="logo" href="/"><img class="logo__mark" src="/logo.png" alt="" width="30" height="30" />REUMLAB <span class="logo__ko">· 름랩</span></a>
+        <a class="logo" href="/"><img class="rl-brand rl-brand-inverse" src="/assets/brand/logo-stacked-white.svg" alt="REUMLAB · 름랩" width="128" height="34" /></a>
         <p class="footer__tag">앱·웹·AI 개발 스튜디오 · 소스코드·운영 권한 이관 · 콘텐츠 수정 운영 교육</p>
         <p class="footer__local">화성 동탄(동탄첨단산업단지)에 위치한 앱·웹·AI 개발 스튜디오입니다. 경기 남부 전역과 전국 어디서든 의뢰하실 수 있습니다.</p>
         <nav class="footer__links" aria-label="제작 목적" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 16px;font-size:13px;">
@@ -707,11 +707,12 @@ ${PURPOSES.map((p) => `          <a href="/${p.slug}/">${esc(p.label)}</a>`).joi
       </div>
       <div>
         <h4>사업자 정보</h4>
-        <ul class="footer__info"><li><span>상호</span>이터널식스</li><li><span>대표자</span>성아름</li><li><span>사업자등록번호</span>303-28-65658</li><li><span>주소</span>경기도 화성시 동탄구 동탄첨단산업1로 58, 307호(영천동)</li><li><span>영업시간</span>평일 10:00–18:00</li></ul>
+        <ul class="footer__info"><li><span>상호</span>이터널식스</li><li><span>대표자</span>성아름</li><li><span>사업자등록번호</span>303-28-65658</li><li><span>주소</span>경기도 화성시 동탄첨단산업1로 58, 307호</li><li><span>영업시간</span>평일 10:00–18:00</li></ul>
       </div>
       <div>
         <h4>상담 · 문의</h4>
-        <ul class="footer__info"><li><span>전화</span><a href="tel:01081119370" data-cta="call" data-cta-loc="footer">010-8111-9370</a></li><li><span>이메일</span><a href="mailto:ceo@eternalsix.com" data-cta="email" data-cta-loc="footer">ceo@eternalsix.com</a></li></ul>
+        <ul class="footer__info"><li><span>전화</span><a href="tel:0312160905" data-cta="call" data-cta-loc="footer">031-216-0905</a></li>
+          <li><span>휴대전화</span><a href="tel:01021329894">010-2132-9894</a></li><li><span>이메일</span><a href="mailto:ceo@eternalsix.com" data-cta="email" data-cta-loc="footer">ceo@eternalsix.com</a></li></ul>
         <a class="btn btn--primary" href="#contact" data-cta="apply" data-cta-loc="footer" style="margin-top:18px;min-height:46px;">프로젝트 상담하기</a>
       </div>
     </div>
@@ -720,7 +721,7 @@ ${PURPOSES.map((p) => `          <a href="/${p.slug}/">${esc(p.label)}</a>`).joi
 </footer>
 <div class="mcta" id="mcta" role="navigation" aria-label="빠른 상담 바로가기">
   <a class="mcta__btn mcta__btn--kakao" href="https://pf.kakao.com/_xkxjQxgn" target="_blank" rel="noopener noreferrer" data-cta="kakao" data-cta-loc="sticky-bar">${KAKAO_SVG}<span>카톡 상담</span></a>
-  <a class="mcta__btn mcta__btn--call" href="tel:01081119370" data-cta="call" data-cta-loc="sticky-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>전화</span></a>
+  <a class="mcta__btn mcta__btn--call" href="tel:0312160905" data-cta="call" data-cta-loc="sticky-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>전화</span></a>
   <a class="mcta__btn mcta__btn--apply" href="#contact" data-cta="apply" data-cta-loc="sticky-bar"><span>프로젝트 상담하기</span></a>
 </div>
 <script src="/script.js"></script>`;
@@ -779,12 +780,12 @@ const SITE_ENTITY_NODES = [
     logo: `${DOMAIN}/icon-512.png`,
     description: BUSINESS_DESC,
     email: 'ceo@eternalsix.com',
-    telephone: '010-8111-9370',
+    telephone: '031-216-0905',
     address: POSTAL_ADDRESS,
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',
-      telephone: '010-8111-9370',
+      telephone: '031-216-0905',
       email: 'ceo@eternalsix.com',
       areaServed: 'KR',
       availableLanguage: ['Korean'],
@@ -823,7 +824,7 @@ const SITE_ENTITY_NODES = [
     url: DOMAIN + '/',
     image: `${DOMAIN}/og-image.jpg`,
     description: BUSINESS_DESC,
-    telephone: '010-8111-9370',
+    telephone: '031-216-0905',
     email: 'ceo@eternalsix.com',
     address: POSTAL_ADDRESS,
     areaServed: { '@type': 'Country', name: '대한민국' },

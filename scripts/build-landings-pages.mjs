@@ -222,7 +222,7 @@ function landingHtml(landing) {
 </head>
 <body>
   <nav>
-    <a href="${BASE}/" class="logo">REUMLAB</a>
+    <a href="${BASE}/" class="logo"><img class="rl-brand" src="/assets/brand/logo-stacked.svg" alt="REUMLAB · 름랩" width="128" height="34" /></a>
     <ul class="nav-links">
       <li><a href="${BASE}/">홈</a></li>
       <li><a href="${BASE}/h/${landing.hubId}/">더보기</a></li>

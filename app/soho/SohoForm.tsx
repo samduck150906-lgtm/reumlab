@@ -160,7 +160,7 @@ export default function SohoForm() {
         <p>
           영업일 기준 1~2일 내에 입력해 주신 연락처로 상담 안내와 함께 연락드릴게요.
           <br />
-          빠른 상담을 원하시면 전화(010-8111-9370)로도 편하게 문의 주세요.
+          빠른 상담을 원하시면 전화(031-216-0905)로도 편하게 문의 주세요.
         </p>
         <button type="button" className="sf-again" onClick={() => setStatus('idle')}>
           다른 업장도 신청하기
@@ -321,7 +321,7 @@ export default function SohoForm() {
 
         {status === 'error' && (
           <p className="sf-msg sf-msg-error" role="alert">
-            전송에 실패했어요. 잠시 후 다시 시도하시거나 010-8111-9370으로 연락 주세요.
+            전송에 실패했어요. 잠시 후 다시 시도하시거나 031-216-0905으로 연락 주세요.
           </p>
         )}
 

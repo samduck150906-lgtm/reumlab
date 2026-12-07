@@ -132,7 +132,7 @@ export class SEOOptimizer {
       ],
       address: {
         '@type': 'PostalAddress',
-        streetAddress: '동탄첨단산업1로 58, 307호(영천동)',
+        streetAddress: '동탄첨단산업1로 58, 307호',
         addressLocality: '화성시 동탄구',
         addressRegion: '경기도',
         postalCode: '18469',
@@ -141,7 +141,7 @@ export class SEOOptimizer {
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: '상담',
-        telephone: '+82-10-8111-9370',
+        telephone: '+82-31-216-0905',
         email: 'ceo@eternalsix.com',
       },
     };

@@ -158,7 +158,7 @@ const QUESTIONS = [
   ['가격이 공개되어 있는가', /VAT 포함|정액/],
   ['어느 지역인가', /동탄|화성|수원/],
   ['비대면이 가능한가', /비대면/],
-  ['문의 방법이 있는가', /010-8111-9370|ceo@eternalsix\.com|카카오톡/],
+  ['문의 방법이 있는가', /031-216-0905|ceo@eternalsix\.com|카카오톡/],
 ];
 const missing = QUESTIONS.filter(([, re]) => !re.test(CORPUS));
 console.log(`\nAI 질문 커버리지: ${QUESTIONS.length - missing.length}/${QUESTIONS.length}`);

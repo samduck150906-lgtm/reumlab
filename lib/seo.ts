@@ -37,13 +37,17 @@ export const SITE = {
    *
    * 이전에는 logo 에도 defaultOgImage(가로형 배너)를 넣었다. 구글 로고 리치결과는
    * 배너가 아니라 로고 이미지를 기대하므로 og:image 와 분리한다.
-   * 파일은 이미 있던 아이콘을 재사용한다(새 이미지를 만들지 않음).
+   * 브랜드 심볼을 정사각 아이콘으로 내보낸 파일을 사용한다.
    */
   logo: 'https://reumlab.com/icon-512.png',
-  phone: '010-8111-9370',
+  phone: '031-216-0905',
   /** tel: 링크용 (하이픈 제거) */
-  phoneHref: 'tel:01081119370',
-  address: '경기도 화성시 동탄구 동탄첨단산업1로 58, 307호(영천동)',
+  phoneHref: 'tel:0312160905',
+  mobile: '010-2132-9894',
+  mobileHref: 'tel:01021329894',
+  internationalPhoneHref: 'tel:+82312160905',
+  internationalMobileHref: 'tel:+821021329894',
+  address: '경기도 화성시 동탄첨단산업1로 58, 307호',
   email: 'ceo@eternalsix.com',
   /**
    * 구조화 데이터(PostalAddress)용 주소 분해 — 위 `address` 문자열과 같은 사업장 하나다.
@@ -60,8 +64,8 @@ export const SITE = {
   },
   postalCode: '18469',
   addressCountry: 'KR',
-  telephoneDisplay: '010-8111-9370',
-  telephoneMachine: '+82-10-8111-9370',
+  telephoneDisplay: '031-216-0905',
+  telephoneMachine: '+82-31-216-0905',
   areaServed: ['대한민국'],
   availableLanguage: ['ko'],
   serviceMode: '화성 동탄 사업장 및 전국 비대면 진행',
@@ -91,7 +95,7 @@ export const SITE = {
   bizNo: '303-28-65658',
   contactPoint: {
     contactType: 'customer service',
-    telephone: '010-8111-9370',
+    telephone: '031-216-0905',
     email: 'ceo@eternalsix.com',
     areaServed: 'KR',
     availableLanguage: ['Korean'],

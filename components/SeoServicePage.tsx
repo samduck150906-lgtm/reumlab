@@ -400,6 +400,7 @@ export default function SeoServicePage({ seo, pageSlug }: { seo: PageSeo; pageSl
             <br />
             전화:{' '}
             <a href={SITE.phoneHref} style={{ color: 'var(--text-dim)' }}>{SITE.phone}</a> <span>|</span>{' '}
+            휴대전화: <a href={SITE.mobileHref} style={{ color: 'var(--text-dim)' }}>{SITE.mobile}</a> <span>|</span>{' '}
             이메일:{' '}
             <a href={`mailto:${SITE.email}`} style={{ color: 'var(--text-dim)' }}>{SITE.email}</a>
             <br />© {new Date().getFullYear()} {SITE.legalName}. All rights reserved.

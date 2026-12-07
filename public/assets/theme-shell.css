@@ -30,3 +30,15 @@
 .theme-control button:active { transform: scale(.97); }
 @media(prefers-reduced-motion:reduce) { .theme-control button:active { transform: none; } }
 @media print { .theme-control { display: none; } }
+
+/* Supplied REUMLAB lockups follow the effective appearance preference. */
+.rl-brand { display: block; flex: none; max-width: 100%; object-fit: contain; }
+html[data-theme="dark"] .rl-brand:not(.rl-brand-inverse) { content: url("/assets/brand/logo-stacked-white.svg"); }
+html[data-theme="dark"] .rl-brand-en:not(.rl-brand-inverse) { content: url("/assets/brand/logo-en-white.svg"); }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .rl-brand:not(.rl-brand-inverse) { content: url("/assets/brand/logo-stacked-white.svg"); }
+  html:not([data-theme]) .rl-brand-en:not(.rl-brand-inverse) { content: url("/assets/brand/logo-en-white.svg"); }
+}
+@media (max-width: 480px) {
+  .nav.enternal-nav .rl-brand { width: 92px; height: auto; }
+}
