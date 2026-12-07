@@ -70,6 +70,16 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
   const relatedSystems = systemsForIndustry(ind.slug);
   const deep = getDeepDive(ind.slug);
   const solution = getSolution(ind.slug);
+  const quoteLabels: Readonly<Record<string, string>> = {
+    'party-room': '파티룸 예약·결제 앱 견적 문의',
+    'cooking-class': '쿠킹클래스 예약 앱 견적 문의',
+  };
+  const quoteLabel = quoteLabels[ind.slug];
+  const quoteLink = quoteLabel && (
+    <a className="btn-primary" href={`/?quote=${ind.slug}#quote-form`} data-analytics="cta_industry_quote">
+      {quoteLabel}
+    </a>
+  );
 
   return (
     <>
@@ -96,6 +106,7 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
             <h1 className="section-title" style={{ fontSize: 'clamp(1.5rem, 3.5vw, 2.1rem)' }}>
               {ind.keyword}
             </h1>
+            {quoteLink && <div className="cta-buttons">{quoteLink}</div>}
             <p className="hub-intro" style={{ fontWeight: 600, color: 'var(--green)' }}>
               핵심 기능: {ind.coreFeatures}
             </p>
@@ -221,7 +232,8 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
             <h2 className="section-title" style={{ fontSize: '1.15rem' }}>{ind.ko} 앱, 핵심부터 시작하세요</h2>
             <p className="hub-intro">기획서가 없어도 핵심 기능 한두 가지만 있으면 상담을 시작할 수 있습니다.</p>
             <div className="cta-buttons">
-              <a href={SITE.phoneHref} className="btn-primary" data-analytics="cta_industry_call_bottom">
+              {quoteLink}
+              <a href={SITE.phoneHref} className={quoteLink ? 'btn-outline' : 'btn-primary'} data-analytics="cta_industry_call_bottom">
                 {ctaPrimary(ind.slug)}
               </a>
               <Link href="/#pricing" className="btn-outline" data-analytics="cta_industry_pricing">
