@@ -71,8 +71,7 @@ export default function Nav({ site }) {
           <div className="nav-inner">
             <div className="nav-brand-group">
               <Link href="/" className="nav-logo en" aria-label="REUMLAB 홈">
-                <img src="/logo.png" alt="" width="28" height="28" className="nav-logo-mark" />
-                <span>REUMLAB</span>
+                <img className="rl-brand" src="/assets/brand/logo-stacked.svg" alt="REUMLAB · 름랩" width="128" height="34" />
               </Link>
               {isEnternal && (
                 <>
@@ -115,7 +114,7 @@ export default function Nav({ site }) {
               ))}
               <li><a href={englishHref} hrefLang="en" lang="en">English</a></li>
               <li>
-                <a href="tel:01081119370" className="nav-cta" data-analytics="nav_cta_call">
+                <a href={`tel:${site.tel.replace(/-/g, '')}`} className="nav-cta" data-analytics="nav_cta_call">
                   📞 전화 상담
                 </a>
               </li>
@@ -167,7 +166,7 @@ export default function Nav({ site }) {
         <Link href="/blog/" onClick={closeMobile} data-analytics="nav_m_blog">블로그</Link>
         <a href={englishHref} hrefLang="en" lang="en" onClick={closeMobile}>English</a>
         <Link href="/#faq" onClick={closeMobile} data-analytics="nav_m_faq">FAQ</Link>
-        <a href="tel:01081119370" className="btn-primary" style={{ fontSize: '15px', padding: '13px 28px' }} onClick={closeMobile} data-analytics="nav_m_cta_call">
+        <a href={`tel:${site.tel.replace(/-/g, '')}`} className="btn-primary" style={{ fontSize: '15px', padding: '13px 28px' }} onClick={closeMobile} data-analytics="nav_m_cta_call">
           📞 전화 상담
         </a>
       </div>

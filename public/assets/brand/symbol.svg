@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 98.40 100" width="98.40" height="100">
+<title>REUMLAB 름랩</title><defs><linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="95" y2="100"><stop offset="0" stop-color="#8a2cfd"/><stop offset="0.5" stop-color="#5148f3"/><stop offset="1" stop-color="#05bdfd"/></linearGradient></defs>
+<path d="M0 0 H52.4 A25.4 26.2 0 0 1 52.4 52.4 H51.5 L0 0.5 Z" fill="url(#rg)"/><path d="M0 44.7 H43.1 L98.4 100 H50 A50 55.3 0 0 1 0 44.7 Z" fill="url(#rg)"/>
+</svg>

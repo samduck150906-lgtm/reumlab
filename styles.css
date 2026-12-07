@@ -2101,8 +2101,8 @@ body[data-page-type="home"] .hero__grid { position: relative; z-index: 1; }
 .hero-motion-toggle:checked + .hero-motion-label { background: #ffffff14; color: #fff; }
 .hero:has(.hero-motion-toggle:checked) .hero-tech * { animation-play-state: paused; }
 @keyframes tech-float { 0%,100% { transform: perspective(1200px) rotateY(-16deg) rotateX(8deg) translateY(0); } 50% { transform: perspective(1200px) rotateY(-5deg) rotateX(-3deg) translateY(-12px); } }
-@keyframes tech-upper { 0%,22%,78%,100% { transform: translate(0,0); } 45%,55% { transform: translate(7px,-12px); } }
-@keyframes tech-lower { 0%,22%,78%,100% { transform: translate(0,0); } 45%,55% { transform: translate(-7px,12px); } }
+@keyframes tech-upper { 0%,22%,78%,100% { transform: translate(0,0); } 45%,55% { transform: translate(2.2px,-3.75px); } }
+@keyframes tech-lower { 0%,22%,78%,100% { transform: translate(0,0); } 45%,55% { transform: translate(-2.2px,3.75px); } }
 @keyframes tech-orbit { to { transform: rotate(360deg); } }
 @keyframes tech-signal { 0%,100% { opacity: .3; } 50% { opacity: 1; } }
 @media (max-width: 1180px) { .hero-tech { right: -100px; opacity: .56; width: 650px; } }

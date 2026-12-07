@@ -458,13 +458,13 @@ export default function LandingInquiryForm({
             <>
               담당자가 내용을 확인한 뒤 남겨주신 연락처로 안내드리겠습니다.
               <br />
-              급하시면 010-8111-9370으로 전화 주세요.
+              급하시면 031-216-0905으로 전화 주세요.
             </>
           ) : (
             <>
               영업일 기준 1~2일 내에 남겨 주신 연락처로 가능한 범위와 예상 비용을 안내드릴게요.
               <br />
-              급하시면 010-8111-9370으로 전화 주세요.
+              급하시면 031-216-0905으로 전화 주세요.
             </>
           )}
         </p>
@@ -810,7 +810,7 @@ export default function LandingInquiryForm({
 
       {status === 'error' && (
         <p className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-600" role="alert">
-          전송에 실패했어요. 입력하신 내용은 그대로 두었으니 잠시 후 다시 시도하거나 010-8111-9370으로 연락 주세요.
+          전송에 실패했어요. 입력하신 내용은 그대로 두었으니 잠시 후 다시 시도하거나 031-216-0905으로 연락 주세요.
         </p>
       )}
 
@@ -821,7 +821,7 @@ export default function LandingInquiryForm({
       {status === 'timeout' && (
         <p className="mt-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-900" role="alert">
           <b className="font-semibold">응답이 오지 않아 접수 여부를 확인하지 못했습니다.</b> 이미 접수되었을 수 있으니
-          다시 보내시면 같은 문의가 두 건으로 남을 수 있습니다. 확인이 필요하시면 010-8111-9370으로 연락 주세요.
+          다시 보내시면 같은 문의가 두 건으로 남을 수 있습니다. 확인이 필요하시면 031-216-0905으로 연락 주세요.
         </p>
       )}
 

@@ -85,7 +85,7 @@ function generateStrategy(post, platform, region) {
     title: `[${region}] ${post.title}`,
     excerpt: `${region}에서 ${post.description.substring(0, 100)}...`,
     hashtags: generateHashtags(post.keywords, region.name),
-    callToAction: `📞 ${region} ${post.title} 무료 상담 (010-8111-9370)`,
+    callToAction: `📞 ${region} ${post.title} 무료 상담 (031-216-0905)`,
     images: [
       `hero-${post.slug}`,
       `guide-${post.slug}`,

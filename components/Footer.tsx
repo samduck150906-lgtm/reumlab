@@ -30,6 +30,7 @@ function Footer() {
               <span>주소: {SITE.address}</span>
               <span>
                 전화: <a href={SITE.phoneHref} style={{ color: '#4f46e5', textDecoration: 'none' }}>{SITE.phone}</a>
+                {' | '}휴대전화: <a href={SITE.mobileHref} style={{ color: '#4f46e5', textDecoration: 'none' }}>{SITE.mobile}</a>
                 {' | '}이메일: <a href={`mailto:${SITE.email}`} style={{ color: '#4f46e5', textDecoration: 'none' }}>{SITE.email}</a>
               </span>
             </div>
