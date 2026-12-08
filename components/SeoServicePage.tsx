@@ -74,6 +74,9 @@ export default function SeoServicePage({ seo, pageSlug }: { seo: PageSeo; pageSl
             {seo.serviceDesc ?? seo.description}
           </p>
           <div className="hero-btns" style={{ flexWrap: 'wrap' }}>
+            {pageSlug === 'app-development' && (
+              <a href="/#quote-form" data-seo-open-form className="btn-primary" data-analytics="cta_service_quote">앱 개발 견적 문의</a>
+            )}
             {/* CTA 문구는 무엇을 문의하는지 드러낸다. 기존 문의 동선(전화·카톡·메일)은 그대로. */}
             <a href={SITE.phoneHref} className="btn-primary" data-analytics="cta_service_call">
               📞 {regionService ? regionService.ctaLabel : '전화 상담'} · {SITE.phone}
