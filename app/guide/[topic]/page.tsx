@@ -9,6 +9,7 @@ import { GUIDES, getGuide, guideCanonical, guideDecision, sectionAnchor } from '
 import { robotsFor } from '@/lib/index-quality';
 import { GuideArticleJsonLd } from '@/components/JsonLd';
 import BusinessFooter from '@/components/BusinessFooter';
+import { GEO_PRACTICAL_EVIDENCE } from '@/lib/geo-practical-evidence';
 
 type Props = { params: Promise<{ topic: string }> };
 
@@ -58,6 +59,8 @@ export default async function GuidePage({ params: pendingParams }: Props) {
     { name: guide.h1.slice(0, 48), url: canonical },
   ];
 
+  const evidence = GEO_PRACTICAL_EVIDENCE[`/guide/${guide.slug}/`];
+
   return (
     <>
       <GuideArticleJsonLd
@@ -70,7 +73,12 @@ export default async function GuidePage({ params: pendingParams }: Props) {
         faqs={guide.faqs}
         crumbs={crumbs}
         citations={guide.sources}
-        sections={guide.sections.map((section, i) => ({ id: sectionAnchor(section, i), name: section.h, text: [section.body, ...(section.items ?? [])].join('\n') }))}
+        sections={[
+          ...(guide.answer ? [{ id: 'answer', name: '한눈에 보는 답', text: guide.answer }] : []),
+          ...guide.sections.map((section, i) => ({
+            id: sectionAnchor(section, i), name: section.h, text: [section.body, ...(section.items ?? [])].join('\n'),
+          })),
+        ]}
       />
       <main>
         <article className="dynamic-page">
@@ -113,6 +121,13 @@ export default async function GuidePage({ params: pendingParams }: Props) {
                 <p>{guide.answer}</p>
               </aside>
             )}
+            <nav className="sx-guide-links" aria-label="가이드에서 바로 보기">
+              <a href={`#${sectionAnchor(guide.sections[0], 0)}`}>설계·비용 기준</a>
+              {guide.sources?.length ? <a href="#sources">근거와 참고 자료</a> : null}
+              {evidence && <a href={`#${evidence.id}`}>검수 기준과 공개 근거</a>}
+              <a href="#guide-faq">자주 묻는 질문</a>
+              <a href="/#quote-form" data-seo-open-form data-cta-type="form" data-analytics="guide_top_inquiry">프로젝트 문의</a>
+            </nav>
             <p className="hub-intro">{guide.intro}</p>
             {guide.slug === 'quote' && <ProjectBrief />}
 
@@ -230,7 +245,7 @@ export default async function GuidePage({ params: pendingParams }: Props) {
           </div>
 
           <div className="section-inner" style={{ paddingTop: 8 }}>
-            <h2 className="section-title" style={{ fontSize: '1.3rem' }}>자주 묻는 질문</h2>
+            <h2 id="guide-faq" className="section-title" style={{ fontSize: '1.3rem' }}>자주 묻는 질문</h2>
             <div className="faq-grid">
               {guide.faqs.map((f) => (
                 <div className="faq-item" key={f.q}>
@@ -255,7 +270,7 @@ export default async function GuidePage({ params: pendingParams }: Props) {
             <p className="hub-intro">가격을 선공개합니다. 30분 무료 상담으로 범위와 견적을 안내해 드립니다.</p>
             <div className="cta-buttons">
               {params.topic === 'enterprise-ai-adoption' && (
-                <a href="/#quote-form" data-seo-open-form className="btn-primary" data-analytics="cta_guide_ai_scope">사내 AI 도입 범위 문의</a>
+                <a href="/#quote-form" data-seo-open-form data-cta-type="form" className="btn-primary" data-analytics="cta_guide_ai_scope">사내 AI 도입 범위 문의</a>
               )}
               <a href={SITE.phoneHref} className="btn-primary" data-analytics="cta_guide_call">📞 무료 상담</a>
               {/* 카카오는 전화보다 문턱이 낮은 기존 채널이다. 새 채널을 만든 것이 아니라 이미 쓰는 링크를 노출한다. */}

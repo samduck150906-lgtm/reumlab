@@ -32,6 +32,8 @@ test('every indexable English page has exactly one existing-contract form with i
     const doc=parse(renderToStaticMarkup(React.createElement(EnglishSite,{page})));
     const forms=doc.querySelectorAll('form[name="en-project-inquiry"]');assert.equal(forms.length,page.noindex?0:1,page.path);
     if(page.noindex)continue;
+    assert.equal(doc.querySelector('.en-nav-cta')?.getAttribute('href'),'#project-inquiry',page.path);
+    assert.ok(doc.querySelector('main #project-inquiry'),page.path);
     const form=forms[0];assert.equal(form.getAttribute('action'),'/en/inquiry-received/');assert.equal(form.querySelector('[name="source-page"]')?.getAttribute('value'),page.path);
     for(const name of ['name','email','project-brief','privacy-consent'])assert.ok(form.querySelector(`[name="${name}"]`)?.hasAttribute('required'));
     const ids=doc.querySelectorAll('[id]').map(e=>e.id);assert.equal(ids.length,new Set(ids).size,page.path);

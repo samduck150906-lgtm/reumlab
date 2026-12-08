@@ -477,6 +477,33 @@ a {
   align-items: center;
   justify-content: center;
 }
+.nav .nav-mobile-inquiry { display: none; }
+
+@media (max-width: 960px) {
+  .nav.enternal-nav .nav-links { display: none; }
+  .nav.enternal-nav .hamburger { display: flex; }
+  .nav.enternal-nav .nav-mobile-inquiry { display: inline-flex; }
+}
+
+@media (max-width: 768px) {
+  .nav .nav-mobile-inquiry { display: inline-flex; }
+}
+
+.nav .nav-mobile-inquiry {
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 44px;
+  white-space: nowrap;
+  margin-inline: auto 8px;
+}
+
+@media (max-width: 480px) {
+  .nav.enternal-nav .nav-mobile-inquiry { padding-inline: 11px !important; font-size: 12px !important; }
+  .nav.enternal-nav .nav-brand-divider { margin-inline: 8px; }
+  .nav.enternal-nav .nav-enternal-wordmark img { width: min(18vw, 84px); }
+}
+
 .nav-cta:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(40, 94, 219, 0.25);

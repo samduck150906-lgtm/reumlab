@@ -68,9 +68,9 @@ export default function AgencyArticle({ page, directory }: { page: AgencyPage; d
           </nav>
           <p className={styles.eyebrow}>개발사 름랩 · {page.serviceAxis} 개발 범위</p>
           <h1>{page.h1}</h1>
-          <p className={styles.summary}>{page.summary}</p>
+          <p id="scope-summary" className={styles.summary}>{page.summary}</p>
           <div className={styles.actions}>
-            <a href="/#contact" className={styles.primary}>필요한 개발 범위 상담하기</a>
+            <a href="/#contact" data-seo-open-form data-cta-type="form" data-analytics="agency_hero_inquiry" className={styles.primary}>필요한 개발 범위 상담하기</a>
             <a href="#agency-outline" className={styles.secondary}>확인할 항목 보기</a>
           </div>
           <p className={styles.caption}>기능과 연동 범위는 현재 운영 자료를 확인한 뒤 정합니다.</p>
@@ -84,6 +84,8 @@ export default function AgencyArticle({ page, directory }: { page: AgencyPage; d
                 {!isHub && <li><a href="#agency-scope">름랩이 맡는 개발 범위</a></li>}
                 {page.sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.heading}</a></li>)}
                 {page.acceptanceExamples && <li><a href="#agency-acceptance">검수 시나리오 예시</a></li>}
+                <li><a href="#public-page-review">공개 근거와 적용 조건</a></li>
+                {page.evidenceSources.length > 0 && <li><a href="#agency-sources">설계 전 확인할 공식 자료</a></li>}
                 <li><a href="#agency-faq">자주 묻는 질문</a></li>
                 <li><a href="#agency-related">함께 검토할 개발 범위</a></li>
               </ol>
@@ -168,14 +170,14 @@ export default function AgencyArticle({ page, directory }: { page: AgencyPage; d
                 {siblings.sameAxis.map(item => <li key={item.slug}><a href={agencyHref(item)}>{item.primaryKeyword}</a><p>{item.industry}</p></li>)}
               </ul>
             </section>}
-            {page.evidenceSources.length > 0 && <section className={styles.sources} aria-label="설계 전 확인할 공식 자료">
-              <h2>설계 전 확인할 공식 자료</h2>
+            {page.evidenceSources.length > 0 && <section id="agency-sources" className={styles.sources} aria-labelledby="agency-sources-title">
+              <h2 id="agency-sources-title">설계 전 확인할 공식 자료</h2>
               <ul>{page.evidenceSources.map(source => <li key={source.url}><a href={source.url} rel="noopener noreferrer" target="_blank">{source.title}</a><p>{source.use}</p></li>)}</ul>
             </section>}
             <section className={styles.contact} aria-labelledby="agency-contact-title">
               <h2 id="agency-contact-title">현재 업무 자료로 개발 범위를 정리해 보세요</h2>
               <p>{page.ctaContext}</p>
-              <a href="/#contact" className={styles.primary}>프로젝트 상담하기</a>
+              <a href="/#contact" data-seo-open-form data-cta-type="form" data-analytics="agency_end_inquiry" className={styles.primary}>프로젝트 상담하기</a>
               <p className={styles.phone}><a href={SITE.phoneHref}>{SITE.phone}</a></p>
             </section>
           </article>

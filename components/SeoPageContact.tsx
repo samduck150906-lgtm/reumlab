@@ -29,9 +29,8 @@ export default function SeoPageContact() {
   return <section ref={section} className="sx-contact" id="seo-page-contact" data-seo-contact data-nosnippet aria-labelledby="seo-contact-heading">
     <div className="sx-wrap sx-contact-grid">
       <div>
-        <p className="sx-eyebrow">LET’S BUILD YOUR NEXT</p>
-        <h2 id="seo-contact-heading">만들고 싶은 서비스,<br/>지금 이야기해 주세요.</h2>
-        <p className="sx-copy">필요한 기능과 예산, 일정을 알려주시면 가능한 제작 범위부터 함께 정리합니다.</p>
+        <h2 id="seo-contact-heading">프로젝트 범위와 견적을<br/>함께 확인하세요</h2>
+        <p className="sx-copy">어떤 사람이 어떤 일을 하게 될지, 가장 필요한 기능이 무엇인지 간단히 적어 주세요. 목표 일정과 예상 예산이 있다면 함께 남겨 주세요.</p>
         <div className="sx-actions">
           <a className="sx-button sx-kakao" href={SITE.kakaoChannel} target="_blank" rel="noopener noreferrer" data-analytics="seo_contact_kakao">카카오톡 상담</a>
           <a className="sx-button sx-phone" href={SITE.phoneHref} data-analytics="seo_contact_call">전화 {SITE.phone}</a>
@@ -40,7 +39,7 @@ export default function SeoPageContact() {
         <p className="sx-note">문의만으로 계약이 진행되지 않습니다.</p>
       </div>
       <div className="sx-form" data-seo-added-form>
-        {formPath === pathname ? <Inquiry key={pathname} landingSlug={pathname.replace(/^\/+|\/+$/g, '')} landingPath={typeof window === 'undefined' ? pathname : window.location.pathname} /> : <div className="sx-contact-summary"><p className="sx-eyebrow">YOUR PROJECT BRIEF</p><strong>편한 방식으로 시작하세요.</strong><p>현재 페이지의 문의폼에 목적과 필수 기능을 남기거나, 카카오톡·전화로 문의할 수 있습니다.</p><a className="sx-button sx-primary" href="/#quote-form">홈에서 견적 문의하기</a></div>}
+        {formPath === pathname ? <Inquiry key={pathname} landingSlug={pathname.replace(/^\/+|\/+$/g, '')} landingPath={typeof window === 'undefined' ? pathname : window.location.pathname} /> : <div className="sx-contact-summary"><strong>프로젝트 문의폼</strong><p>문의 내용은 이 페이지의 주소와 함께 전달됩니다.</p><a className="sx-button sx-primary" href="/#quote-form">홈에서 견적 문의하기</a></div>}
         <noscript><p>문의폼은 <a href="/#quote-form">메인 홈페이지의 프로젝트 상담</a>에서 작성할 수 있습니다.</p></noscript>
       </div>
     </div>
