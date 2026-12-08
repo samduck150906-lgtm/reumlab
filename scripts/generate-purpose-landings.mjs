@@ -245,6 +245,12 @@ const LANDINGS = [
       // 순서가 달라지는 경우는 Agent 구조 검토 대상이라, 그 설명이 있는 곳으로 보낸다.
       { title: '요청마다 흐름이 달라진다면', type: 'linknote', text: '자동화는 정해진 업무 흐름을 그대로 실행하는 구조입니다. 요청마다 필요한 도구와 순서가 달라져 고정 흐름으로 담기 어렵다면 AI Agent 구조를 검토할 수 있습니다. 경계와 실제 제공 범위를 정리해 두었습니다.', href: '/enterprise-ai/#ai-agent', linkLabel: 'AI Agent 구조 확인하기' },
     ],
+    publicCase: {
+      title: '우트스튜디오 예약·이용 AI 상담',
+      detail: '수원 영통 우트스튜디오의 공개 AI 상담에서 대관 요금, 주차, 입실 방법을 물어볼 수 있습니다. 예약과 결제는 이용 중인 예약 플랫폼에서 확인합니다.',
+      siteUrl: 'https://ute.kr/',
+      consultationUrl: 'https://ute.kr/chat',
+    },
     caseIds: ['ai-work-hub', 'ai-sales', 'sns-content', 'gov-search', 'research-writer'],
     caseAngles: {
       'ai-work-hub': '반복 문서 작성을 템플릿 + AI로 자동화한 사례',
@@ -504,7 +510,7 @@ function crossNav(activeSlug) {
   return `<div class="lx-cross"><span>다른 제작 유형 보기</span><nav aria-label="다른 제작 유형">${links}</nav></div>`;
 }
 
-function casesSection(caseIds, angles = {}) {
+function casesSection(caseIds, angles = {}, publicCase) {
   if (!caseIds || !caseIds.length) return '';
   const cards = caseIds.map((id) => {
     const p = PROJECTS[id];
@@ -524,11 +530,25 @@ function casesSection(caseIds, angles = {}) {
         </div>
       </article>`;
   }).join('\n');
+  const publicCard = publicCase ? `      <article class="lx-case">
+        <div class="lx-case__body">
+          <span class="pf-chip">공개 운영 사례</span>
+          <h3>${esc(publicCase.title)}</h3>
+          <p class="lx-case__t">${esc(publicCase.detail)}</p>
+          <p class="lx-case__more"><a href="${esc(publicCase.siteUrl)}">우트스튜디오 공식 사이트 →</a></p>
+          <p class="lx-case__more"><a href="${esc(publicCase.consultationUrl)}">예약·이용 AI 상담 화면 →</a></p>
+        </div>
+      </article>
+` : '';
+  const title = publicCase ? 'AI 업무 자동화 적용 사례' : '이 목적과 관련된 익명 사례';
+  const intro = publicCase
+    ? '공개 서비스의 상담 화면과 익명 고객 프로젝트의 구현 범위를 확인할 수 있습니다.'
+    : '고객사 요청에 따라 프로젝트명·URL·화면 속 개인정보는 비공개 처리했습니다.';
   return `<section class="section section--soft" id="cases">
   <div class="wrap">
-    <div class="sec-head center reveal"><span class="eyebrow">CASES</span><h2 class="sec-title">이 목적과 관련된 익명 사례</h2><p class="sec-sub">고객사 요청에 따라 프로젝트명·URL·화면 속 개인정보는 비공개 처리했습니다.</p></div>
+    <div class="sec-head center reveal"><span class="eyebrow">CASES</span><h2 class="sec-title">${title}</h2><p class="sec-sub">${intro}</p></div>
     <div class="lx-cases">
-${cards}
+${publicCard}${cards}
     </div>
     <p class="lx-cases__all"><a href="/portfolio/">개발 사례 15건 전체 보기 →</a></p>
   </div>
@@ -1090,7 +1110,7 @@ function renderLanding(land) {
   const audience = land.audience.map((x) => `        <li><span class="lx-fit__ck" aria-hidden="true">✓</span>${esc(x)}</li>`).join('\n');
   const feats = land.features.map((x) => `        <li>${esc(x)}</li>`).join('\n');
   const bespoke = (land.bespoke || []).map(bespokeSection).join('\n');
-  const cases = casesSection(land.caseIds, land.caseAngles || {});
+  const cases = casesSection(land.caseIds, land.caseAngles, land.publicCase);
   const pricing = pricingSection(land.pricingIds, land.pricingNote);
 
   return `<!DOCTYPE html>
