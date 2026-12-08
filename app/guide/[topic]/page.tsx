@@ -254,6 +254,9 @@ export default async function GuidePage({ params: pendingParams }: Props) {
             <h2 className="section-title" style={{ fontSize: '1.15rem' }}>견적·일정이 궁금하시면</h2>
             <p className="hub-intro">가격을 선공개합니다. 30분 무료 상담으로 범위와 견적을 안내해 드립니다.</p>
             <div className="cta-buttons">
+              {params.topic === 'enterprise-ai-adoption' && (
+                <a href="/#quote-form" data-seo-open-form className="btn-primary" data-analytics="cta_guide_ai_scope">사내 AI 도입 범위 문의</a>
+              )}
               <a href={SITE.phoneHref} className="btn-primary" data-analytics="cta_guide_call">📞 무료 상담</a>
               {/* 카카오는 전화보다 문턱이 낮은 기존 채널이다. 새 채널을 만든 것이 아니라 이미 쓰는 링크를 노출한다. */}
               <a

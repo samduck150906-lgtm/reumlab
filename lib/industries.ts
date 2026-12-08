@@ -1792,7 +1792,7 @@ export function industryTitle(slug: string): string {
 export function industryDescription(slug: string): string {
   const ind = getIndustry(slug);
   if (!ind) return '';
-  return buildAppDescription({ ko: ind.ko, coreFeatures: ind.coreFeatures, scenario: ind.scenario });
+  return buildAppDescription({ slug: ind.slug, ko: ind.ko, coreFeatures: ind.coreFeatures, scenario: ind.scenario });
 }
 
 /** 자기잠식 판정용 */

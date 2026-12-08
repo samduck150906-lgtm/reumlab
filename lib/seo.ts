@@ -301,11 +301,10 @@ export const PAGE_SEO_MAP: Record<string, PageSeo> = {
 
   // ─── 영문 서비스 URL (구글 광고 랜딩 + 영문 검색) ───
   'app-development': {
-    // 한국어 검색(네이버)이 1차 — lang=ko 한국어 본문인데 title·description 만 영문이면 한국어 검색 결과에서 불리하다.
-    // 영문 광고·해외 검색 의도는 뒤 절의 영문으로 받는다.
-    title: '앱개발 외주 · App Development Korea | Flutter MVP — 름랩 REUMLAB',
+    // 영문 검색 페이지는 /en/app-development/에서 제공한다.
+    title: '앱개발 외주 견적 | iOS·안드로이드 MVP 580만 원부터 — 름랩',
     description:
-      '앱개발 외주 — Flutter로 iOS·Android를 한 코드베이스로 개발, 앱 라이트 MVP 580만 원(VAT 포함)·앱 스탠다드 약 21일, 소스코드 전체 이관. Flutter app development studio in Korea, full source handover.',
+      'iOS·안드로이드 앱개발 외주 견적을 받으세요. 앱 라이트 MVP는 VAT 포함 580만 원부터입니다. 관리자·결제·스토어 등록 범위를 상담하고, 완료 후 소스코드와 운영 권한을 인수할 수 있습니다.',
     keywords: [
       '앱개발 외주',
       'Flutter 앱개발',
@@ -314,15 +313,14 @@ export const PAGE_SEO_MAP: Record<string, PageSeo> = {
       '앱개발 견적',
       'mobile app outsourcing',
     ],
-    ogTitle: '앱개발 외주 · Flutter App Development | 름랩 REUMLAB',
-    ogDescription: 'iOS·Android 한 코드베이스, MVP 약 21일, 소스코드 전체 이관. One codebase, full source handover — Hwaseong (Dongtan) studio serving all of Korea.',
-    h1: '앱개발 외주 · App Development',
-    // 영문 광고·해외 검색 랜딩(title 영어). 한글 "앱개발 업체" 쿼리는 /app-agency 가 담당.
-    primary: 'app development Korea',
-    secondary: ['app development outsourcing', 'Flutter MVP Korea', '앱개발 외주'],
-    intent: '영문 검색/광고',
+    ogTitle: '앱개발 외주 견적 | iOS·안드로이드 MVP — 름랩',
+    ogDescription: 'iOS·안드로이드 MVP 개발, 관리자와 결제 연동, 스토어 등록과 소스코드 이관 범위를 확인하세요.',
+    h1: '앱개발 외주',
+    primary: '앱개발 외주 견적',
+    secondary: ['Flutter 앱개발', '앱 MVP 제작', '앱개발 외주'],
+    intent: '앱 외주 견적·개발 범위 확인',
     funnel: '전환',
-    serviceDesc: '름랩은 Flutter로 iOS·Android 앱을 한 번에 만듭니다. 앱 라이트 MVP는 580만 원부터, 회원·결제·관리자까지 갖춘 앱 스탠다드는 980만 원·약 21일, 소스코드 전체 이관. 구글 광고·영문 검색으로 유입된 고객도 동일한 조건으로 상담합니다.',
+    serviceDesc: '름랩은 Flutter로 iOS·Android 앱을 한 번에 만듭니다. 앱 라이트 MVP는 VAT 포함 580만 원부터, 회원·결제·관리자까지 갖춘 앱 스탠다드는 VAT 포함 980만 원·약 21일이 기준입니다. 사용자가 앱에서 해야 할 일 한두 가지를 남기면, 첫 출시 범위와 견적부터 확인할 수 있습니다.',
     whyPoints: [
       'Flutter 하나로 iOS·Android 동시 제작 — 네이티브 2벌 대비 비용·기간 절감',
       '앱만이 아니라 관리자 웹·서버·연동까지 한 프로젝트로 묶어 구축',

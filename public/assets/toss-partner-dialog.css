@@ -58,7 +58,7 @@ body #rl-tb .rl-tb-msg { align-items: center; }
 .rl-toss-notice[hidden] { display: none; }
 body.menu-open .rl-toss-notice,
 body.pm-open .rl-toss-notice,
-body:has(main form:focus-within) .rl-toss-notice { visibility: hidden; }
+body:has(main form:focus-within, :is(#quote-form, #contact, #seo-page-contact, #project-inquiry):target) .rl-toss-notice { visibility: hidden; }
 .rl-toss-notice .rl-toss-head { min-height: 52px; padding: 4px 12px 4px 18px; }
 .rl-toss-notice .rl-toss-logos { gap: 12px; }
 .rl-toss-notice .rl-toss-logos img { height: 16px; }

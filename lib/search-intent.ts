@@ -191,6 +191,7 @@ const APP_TITLES: ((ko: string, feat: string) => string)[] = [
 export function buildAppTitle(ko: string, coreFeatures: string, seed: string): string {
   const ctrTitleOverrides: Partial<Record<string, string>> = {
     'cooking-class': '요리·원데이 클래스 앱 제작 | 예약·결제·580만 원부터 — 름랩',
+    'party-room': '파티룸 예약 앱 제작 | 공간대여·예약금·결제 — 름랩',
   };
   if (ctrTitleOverrides[seed]) return ctrTitleOverrides[seed]!;
   const feat = headList(coreFeatures.split(/[·,]/), 2, 10) || '핵심 기능';
@@ -200,9 +201,17 @@ export function buildAppTitle(ko: string, coreFeatures: string, seed: string): s
 export function buildAppDescription(input: {
   ko: string;
   coreFeatures: string;
+  slug?: string;
   scenario?: string;
   userTypes?: string[];
 }): string {
+  const estimate = `앱 라이트 MVP는 VAT 포함 ${manwonTight(appFrom)}부터이며 견적은 기능 범위에 따라 달라집니다.`;
+  if (input.slug === 'party-room') {
+    return `파티룸·대여공간 운영자를 위한 예약 앱 제작. 공간별 시간대 예약, 중복 방지와 예약금·보증금 결제를 검토합니다. ${estimate}`;
+  }
+  if (input.slug === 'cooking-class') {
+    return `공방·쿠킹클래스 운영자를 위한 원데이 클래스 예약 앱 제작. 회차별 정원, 잔여석, 예약금·수강료 결제를 한곳에서 관리합니다. ${estimate}`;
+  }
   return composeDescription([
     `${input.ko} 앱에 실제로 들어가는 기능 — ${tidy(input.coreFeatures)}.`,
     input.scenario ? tidy(input.scenario).split(/(?<=[.])\s/)[0] : '',
