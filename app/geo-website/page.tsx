@@ -1,3 +1,4 @@
+import PublicWebCases from '@/components/PublicWebCases';
 import PublicPageReview from '@/components/PublicPageReview';
 import type { Metadata } from 'next';
 import Link from '@/components/SiteLink';
@@ -280,6 +281,8 @@ export default function GeoWebsitePage() {
             </div>
           </div>
         </section>
+
+        <PublicWebCases view="geo" />
 
         <section className={`${styles.section} ${styles.soft}`} aria-labelledby="geo-cases-title">
           <div className={styles.wrap}>

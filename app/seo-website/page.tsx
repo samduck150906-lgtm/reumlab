@@ -1,3 +1,4 @@
+import PublicWebCases from '@/components/PublicWebCases';
 import PublicPageReview from '@/components/PublicPageReview';
 import type { Metadata } from 'next';
 import Link from '@/components/SiteLink';
@@ -114,6 +115,8 @@ export default function SeoWebsitePage() {
             <div className={styles.actions}><Link href="/seo-website/regional/" className={styles.secondary}>지역별 홈페이지 구조 자세히 보기</Link></div>
           </div>
         </section>
+
+        <PublicWebCases view="seo" />
 
         <section className={styles.section}>
           <div className={styles.wrap}>

@@ -11,6 +11,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { TOSS_BANNER_HTML, TOSS_SECTION_HTML } from '../lib/toss-banner.mjs';
+import { publicWebCasesMarkup } from '../lib/public-web-cases.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -1111,6 +1112,7 @@ function renderLanding(land) {
   const feats = land.features.map((x) => `        <li>${esc(x)}</li>`).join('\n');
   const bespoke = (land.bespoke || []).map(bespokeSection).join('\n');
   const cases = casesSection(land.caseIds, land.caseAngles, land.publicCase);
+  const publicCasesView = { website: 'web', 'data-seo': 'programmatic' }[land.slug];
   const pricing = pricingSection(land.pricingIds, land.pricingNote);
 
   return `<!DOCTYPE html>
@@ -1148,7 +1150,7 @@ ${TOSS_BANNER_HTML}
       <ul class="hero__trust reveal d2">${(land.subline || '').split(' · ').map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
       <div class="hero__cta reveal d3">
         <a class="btn btn--primary btn--lg" href="#contact" data-cta="apply" data-cta-loc="hero" data-hero-cta="primary">${esc(land.ctaLabel)}</a>
-        <a class="btn btn--ghost btn--lg" href="#cases" data-hero-cta="portfolio">관련 사례 보기</a>
+        <a class="btn btn--ghost btn--lg" href="${publicCasesView ? '#public-web-cases' : '#cases'}" data-hero-cta="portfolio">관련 사례 보기</a>
       </div>
       ${crossNav(land.slug)}
     </div>
@@ -1181,7 +1183,7 @@ ${feats}
 ${bespoke ? `<section class="section"><div class="wrap"><div class="lx-bespokes">${bespoke}</div></div></section>` : ''}
 ${automationDirectory(land)}
 
-${cases}
+${publicCasesView ? publicWebCasesMarkup(publicCasesView) + '\n' : ''}${cases}
 ${guideLinks(land)}
 ${PROCESS}
 ${pricing}

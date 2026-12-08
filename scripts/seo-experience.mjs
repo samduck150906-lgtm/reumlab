@@ -14,10 +14,13 @@ export function isExperiencePage(path, html) {
 }
 export function applySeoExperience(dir) {
   const css = readFileSync(join(ROOT,'public/assets/seo-experience.css'),'utf8');
+  const casesCss = readFileSync(join(ROOT, 'public/assets/public-web-cases.css'), 'utf8');
+  const casesCssName = `public-web-cases-${sha(casesCss)}.css`;
   const config = { partnersKo:partnerMarkup(),partnersEn:partnerMarkup(true),barKo:contactBarMarkup(),barEn:contactBarMarkup(true) };
   const js = `(${experienceRuntime.toString()})(${JSON.stringify(config).replace(/</g,'\\u003c')},${isInquiryForm.toString()});`;
   const cssName=`seo-experience-${sha(css)}.css`,jsName=`seo-experience-${sha(js)}.js`;
   mkdirSync(join(dir,'assets'),{recursive:true});writeFileSync(join(dir,'assets',cssName),css);writeFileSync(join(dir,'assets',jsName),js);
+  writeFileSync(join(dir, 'assets', casesCssName), casesCss);
   const walk = p => readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(join(p,e.name)):[join(p,e.name)]);
   const pages=[];
   for(const file of walk(dir).filter(p=>p.endsWith('.html'))){
@@ -28,7 +31,9 @@ export function applySeoExperience(dir) {
     const doc=parse(html);if(html.includes('self.__next_f')&&!doc.querySelector('[data-rl-tps]'))throw new Error('Next marketing page lacks safe partner mount: '+path);
     const family=/^\/(app|website|cost|solution|system)(\/|$)/.test(path)?'industry':path.startsWith('/en/')?'english':'editorial';
     html=html.replace(/<html\b/i,`<html data-seo-family="${family}"`);
-    html=html.replace('</head>',`<link rel="stylesheet" href="/assets/${cssName}" data-seo-experience><script defer src="/assets/${jsName}" data-seo-experience></script></head>`);
+    const casesStyle = doc.querySelector('main section[data-public-web-cases]')
+      ? `<link rel="stylesheet" href="/assets/${casesCssName}" data-public-web-cases-style>` : '';
+    html=html.replace('</head>',`<link rel="stylesheet" href="/assets/${cssName}" data-seo-experience>${casesStyle}<script defer src="/assets/${jsName}" data-seo-experience></script></head>`);
     if(html.match(/<body\b[\s\S]*/)?.[0]!==body)throw new Error('Existing body altered: '+path);
     writeFileSync(file,html);pages.push(path);
   }
