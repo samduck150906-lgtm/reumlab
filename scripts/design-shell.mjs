@@ -9,6 +9,8 @@ import postcss from 'postcss';
 import valueParser from 'postcss-value-parser';
 import { parse } from 'node-html-parser';
 import { analyticsLoaderBodies } from '../lib/flight-script-bodies.mjs';
+import { TOSS_DIALOG_SCRIPT } from '../lib/toss-partner-dialog.mjs';
+import { readSitemapLocs } from './read-sitemap.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const digest = (s) => createHash('sha256').update(s).digest('hex');
@@ -186,6 +188,15 @@ export function applyShell(dir) {
   const globalJs = readFileSync(join(ROOT, 'public/assets/theme-shell.js'), 'utf8');
   const baseName = `shell-${digest(globalCss).slice(0, 12)}.css`, scriptName = `shell-${digest(globalJs).slice(0, 12)}.js`;
   writeFileSync(join(assetDir, baseName), globalCss); writeFileSync(join(assetDir, scriptName), globalJs);
+  const tossCss = readFileSync(join(ROOT, 'public/assets/toss-partner-dialog.css'), 'utf8');
+  const tossStyleName = `toss-partner-${digest(tossCss).slice(0, 12)}.css`;
+  const tossScriptName = `toss-partner-${digest(TOSS_DIALOG_SCRIPT).slice(0, 12)}.js`;
+  writeFileSync(join(assetDir, tossStyleName), tossCss);
+  writeFileSync(join(assetDir, tossScriptName), TOSS_DIALOG_SCRIPT);
+  const publicRoutes = new Set(readSitemapLocs(dir).map(url => decodeURIComponent(new URL(url).pathname)));
+  const remainingPublicRoutes = new Set(publicRoutes);
+  const tossAssets = `<link rel="stylesheet" href="/assets/design/${tossStyleName}"><script src="/assets/design/${tossScriptName}" defer data-reumlab-toss-dialog></script>`;
+  let tossPages = 0;
   const cache = new Map(); let pages = 0, companions = 0, declarations = 0;
   const walk = path => readdirSync(path, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(join(path, e.name)) : [join(path, e.name)]);
   for (const file of walk(dir).filter(p => p.endsWith('.html'))) {
@@ -226,12 +237,21 @@ export function applyShell(dir) {
     // script at the head start, before the first paint. No body/React tree mutation.
     html = html.replace(/<head([^>]*)>/i, `$&<script data-reumlab-preference>${preferenceScript}</script><script src="/assets/design/${scriptName}" defer data-reumlab-shell></script>`);
     html = html.replace(/<\/head>/i, `<link rel="stylesheet" href="/assets/design/${baseName}">${links.join('')}<script data-reumlab-theme-media>${mediaScript}</script></head>`);
+    const pagePath = '/' + relative(dir, file).replace(/\\/g, '/').replace(/(^|\/)index\.html$/, '$1');
+    if (pagePath === '/' || publicRoutes.has(pagePath) || html.includes('data-seo-experience')) {
+      html = html.replace(/<\/head>/i, tossAssets + '</head>');
+      remainingPublicRoutes.delete(pagePath);
+      tossPages++;
+    }
     const policy = scriptPolicy(html);
     html = html.replace(/<head([^>]*)>/i, `$&<meta http-equiv="Content-Security-Policy" content="${policy}" data-reumlab-policy>`);
     if (html.match(/<body\b[\s\S]*/i)?.[0] !== bodyBefore) throw new Error('Editorial/body preservation check failed');
     writeFileSync(file, html); pages++;
   }
-  return { pages, companions, color_declarations: declarations, original_assets_rewritten: 0, script_policy: 'per-document hashes; self, four reviewed analytics origins and one exact existing Naver module URL; no inline/eval blanket allowance', theme_limitations: ['SVG/media and React inline style attributes are preserved', 'CSS color functions outside supported hex/rgb/hsl/white/black are not migrated'] };
+  if (remainingPublicRoutes.size) {
+    throw new Error(`Toss partner dialog missing on sitemap routes: ${[...remainingPublicRoutes].slice(0, 10).join(', ')}`);
+  }
+  return { pages, companions, color_declarations: declarations, original_assets_rewritten: 0, tossPages, tossSitemapPages: publicRoutes.size, script_policy: 'per-document hashes; self, four reviewed analytics origins and one exact existing Naver module URL; no inline/eval blanket allowance', theme_limitations: ['SVG/media and React inline style attributes are preserved', 'CSS color functions outside supported hex/rgb/hsl/white/black are not migrated'] };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
