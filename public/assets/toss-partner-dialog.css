@@ -95,6 +95,19 @@ body:has(main form:focus-within) .rl-toss-notice { visibility: hidden; }
     bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   }
 }
+@media (max-width: 760px) and (max-height: 700px) {
+  .rl-toss-notice .rl-toss-head { min-height: 44px; padding-block: 0; }
+  .rl-toss-notice-body { padding-block: 5px; }
+  .rl-toss-notice-body strong { display: none; }
+  .rl-toss-notice-body span { margin: 0; }
+  .rl-toss-notice-actions { margin-top: 3px; }
+}
+@media (max-width: 760px) and (max-height: 639px) {
+  body[data-page-type="home"]:not(:has(.mcta.is-visible:not(.is-hidden))) .rl-toss-notice {
+    top: 68px;
+    bottom: auto;
+  }
+}
 @media print { .rl-toss-notice { display: none; } }
 
 html:has(.rl-toss-dialog[open]) { overflow: hidden; }
