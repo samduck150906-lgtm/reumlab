@@ -1,4 +1,4 @@
-import PublicWebCases from '@/components/PublicWebCases';
+import PublicWebCases, { IndustryPublicWebCase } from '@/components/PublicWebCases';
 import PublicPageReview from '@/components/PublicPageReview';
 import type { Metadata } from 'next';
 import Link from '@/components/SiteLink';
@@ -221,6 +221,7 @@ export default async function PortfolioDetail({ params: pendingParams }: { param
       </section>
 
       {p.id === 'pseo-engine' && <PublicWebCases view="programmatic" />}
+      <IndustryPublicWebCase path={`/portfolio/${p.id}/`} />
 
       {/* §15 사례 → 서비스 역링크 */}
       <section className="pfd-services">
