@@ -318,13 +318,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li class="hero__trust-partner"><a href="https://hyunlab.kr/?utm_source=reumlab&amp;utm_medium=referral&amp;utm_campaign=hero_chip" target="_blank" rel="noopener" data-cta="partner" data-cta-loc="hero-trust-chip"><img src="/assets/partners/hyunlab-mark.png" alt="" width="15" height="14" decoding="async" />마케팅 제휴 · 현랩<span aria-hidden="true">→</span><span class="sr-only">(새 창)</span></a></li>
       </ul>
     </div>
-    <div class="home-hero-image" aria-hidden="true">
-      <!-- Exterior photograph by Pierre Châtel-Innocenti on Unsplash (BK00-RIxFLc). -->
-      <img class="home-hero-image__photo" src="/assets/images/home-architecture-1200.webp"
-        srcset="/assets/images/home-architecture-640.webp 640w, /assets/images/home-architecture-1200.webp 1200w"
-        sizes="(max-width: 730px) calc(100vw - 40px), (max-width: 1360px) 44vw, 590px"
-        width="1200" height="1125" alt="" fetchpriority="high">
-      <img class="home-hero-image__mark" src="/assets/brand/symbol.svg" width="32" height="33" alt="">
+    <div class="home-hero-motion" data-nosnippet>
+      <svg class="hero-tech__scene" viewBox="0 0 640 640" fill="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="tech-metal" x1="10" y1="0" x2="95" y2="100" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#8a2cfd"/>
+            <stop offset=".5" stop-color="#5148f3"/>
+            <stop offset="1" stop-color="#05bdfd"/>
+          </linearGradient>
+        </defs>
+        <g class="hero-tech__orbits" stroke="#80a5d0" stroke-width="1">
+          <circle cx="320" cy="320" r="268" stroke-opacity=".28"/>
+          <circle cx="320" cy="320" r="244" stroke-dasharray="1 12" stroke-opacity=".65"/>
+          <ellipse cx="320" cy="320" rx="290" ry="106" transform="rotate(-32 320 320)" stroke-opacity=".45"/>
+          <ellipse cx="320" cy="320" rx="278" ry="145" transform="rotate(42 320 320)" stroke-opacity=".35"/>
+        </g>
+        <g stroke="#80a5d0" stroke-width="1.4" stroke-linecap="round">
+          <path d="M30 220h95l55 55M435 170l42-42h115M450 395l60 60h100M34 450h99l47-47" stroke-opacity=".45"/>
+          <path class="hero-tech__signal" d="M30 220h95l55 55M435 170l42-42h115M450 395l60 60h100M34 450h99l47-47" stroke-dasharray="12 220"/>
+        </g>
+        <g class="hero-tech__logo">
+          <g transform="translate(162.56 160) scale(3.2)">
+            <path class="hero-tech__upper" d="M0 0 H52.4 A25.4 26.2 0 0 1 52.4 52.4 H51.5 L0 0.5 Z" fill="url(#tech-metal)"/>
+            <path class="hero-tech__lower" d="M0 44.7 H43.1 L98.4 100 H50 A50 55.3 0 0 1 0 44.7 Z" fill="url(#tech-metal)"/>
+          </g>
+        </g>
+      </svg>
+      <input class="hero-motion-toggle" id="hero-motion-toggle" type="checkbox" aria-label="로고 모션 일시정지">
+      <label class="hero-motion-label" for="hero-motion-toggle" title="로고 모션 일시정지">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true" focusable="false">
+          <path class="hero-motion-pause" d="M5 4h2.5v10H5zm5.5 0H13v10h-2.5z"/>
+          <path class="hero-motion-play" d="m6 3 9 6-9 6z"/>
+        </svg>
+      </label>
     </div>
   </div>
 </section>
