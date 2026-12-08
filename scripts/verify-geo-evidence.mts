@@ -18,7 +18,14 @@ const nodes = (doc: ReturnType<typeof parse>) => doc.querySelectorAll('script[ty
 });
 const articles: { url: string; sourceUrls: string[]; parts: number }[] = [];
 for (const entry of [
-  ...GUIDES.map(g => ({ url: guideCanonical(g.slug), citations: g.sources ?? [], parts: g.sections.map((s, i) => ({ id: sectionAnchor(s, i), text: [s.body, ...(s.items ?? [])].join('\n') })) })),
+  ...GUIDES.map(g => ({
+    url: guideCanonical(g.slug),
+    citations: g.sources ?? [],
+    parts: [
+      ...(g.answer ? [{ id: 'answer', text: g.answer }] : []),
+      ...g.sections.map((s, i) => ({ id: sectionAnchor(s, i), text: [s.body, ...(s.items ?? [])].join('\n') })),
+    ],
+  })),
   ...COMPARES.map(c => ({ url: compareCanonical(c.slug), citations: c.sources ?? [], parts: (c.sections ?? []).map((s, i) => ({ id: `comparison-detail-${i + 1}`, text: [s.body, ...s.items].join('\n') })) })),
   ...ANSWER_TOPICS.map(t => ({ url: answerCanonical(t.slug), citations: t.links.map(l => ({ title: l.label, url: new URL(l.href, SITE.domain).href })), parts: [{ id: 'answer', text: t.answer }, { id: 'fit', text: t.fit.join('\n') }, { id: 'not-fit', text: t.notFit.join('\n') }] })),
 ]) {

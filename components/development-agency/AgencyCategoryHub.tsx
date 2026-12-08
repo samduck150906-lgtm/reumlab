@@ -59,7 +59,7 @@ export default function AgencyCategoryHub({ category }: { category: AgencyCatego
           <h1>{category.label} 개발 범위 — 업종별 안내 {pages.length}건</h1>
           <p className={styles.summary}>{category.intro}</p>
           <div className={styles.actions}>
-            <a href="/#contact" className={styles.primary}>필요한 개발 범위 상담하기</a>
+            <a href="/#contact" data-seo-open-form data-cta-type="form" data-analytics="agency_hero_inquiry" className={styles.primary}>필요한 개발 범위 상담하기</a>
             <a href={category.service.href} className={styles.secondary}>{category.service.label} 서비스 보기</a>
           </div>
           <p className={styles.caption}>업종 {industries}개 · 각 안내는 필요한 자료와 역할, 실패 상황, 검수·인수 항목을 담고 있습니다. 기능과 연동 범위는 현재 운영 자료를 확인한 뒤 정합니다.</p>
@@ -89,7 +89,7 @@ export default function AgencyCategoryHub({ category }: { category: AgencyCatego
           <section className={styles.contact} aria-labelledby="agency-contact-title">
             <h2 id="agency-contact-title">현재 업무 자료로 개발 범위를 정리해 보세요</h2>
             <p>지금 쓰는 양식과 자주 되돌아가는 예외를 알려 주시면 {category.label} 범위를 그 자료로 좁혀 드립니다. 확정된 범위는 VAT 포함 정액으로 진행하고, 계약 범위의 소스코드와 운영 권한을 이관합니다.</p>
-            <a href="/#contact" className={styles.primary}>프로젝트 상담하기</a>
+            <a href="/#contact" data-seo-open-form data-cta-type="form" data-analytics="agency_end_inquiry" className={styles.primary}>프로젝트 상담하기</a>
             <p className={styles.phone}><a href={SITE.phoneHref}>{SITE.phone}</a></p>
           </section>
         </div>

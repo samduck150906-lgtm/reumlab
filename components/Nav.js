@@ -14,6 +14,7 @@ import languagePairs from '../content/language-pairs.json';
 export default function Nav({ site }) {
   const pathname = usePathname();
   const englishHref = languagePairs[(pathname || '/').replace(/\/?$/, '/')] || '/en/';
+  const hasInquiry = pathname && !/^\/(?:privacy|terms|refund)?\/?$/.test(pathname);
   const isEnternal = pathname === '/enternal-ai' || pathname?.startsWith('/enternal-ai/');
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -63,6 +64,18 @@ export default function Nav({ site }) {
     { href: '/blog/', label: '블로그', a: 'nav_blog' },
     { href: '/#faq', label: 'FAQ', a: 'nav_faq' },
   ];
+
+  const inquiryLink = (mobile = false) => (
+    <a
+      href="/#quote-form"
+      className={mobile ? 'nav-cta nav-mobile-inquiry' : 'nav-cta'}
+      data-seo-open-form
+      data-cta-type="form"
+      data-analytics="nav_cta_inquiry"
+    >
+      프로젝트 문의
+    </a>
+  );
 
   return (
     <>
@@ -114,11 +127,14 @@ export default function Nav({ site }) {
               ))}
               <li><a href={englishHref} hrefLang="en" lang="en">English</a></li>
               <li>
-                <a href={`tel:${site.tel.replace(/-/g, '')}`} className="nav-cta" data-analytics="nav_cta_call">
-                  📞 전화 상담
-                </a>
+                {hasInquiry ? inquiryLink() : (
+                  <a href={`tel:${site.tel.replace(/-/g, '')}`} className="nav-cta" data-analytics="nav_cta_call">
+                    📞 전화 상담
+                  </a>
+                )}
               </li>
             </ul>
+            {hasInquiry && inquiryLink(true)}
             <button
               type="button"
               className="hamburger"

@@ -30,10 +30,9 @@ export function AnalyticsDataLayer() {
     /*
       페이지 공통 컨텍스트.
       이게 없으면 GA4 에서 "지역 랜딩에서 온 문의"와 "가이드에서 온 문의"를 구분하려고
-      URL 을 정규식으로 파싱해야 한다. 경로에서 한 번 계산해 모든 이벤트에 실어 보낸다.
+      URL 을 정규식으로 파싱해야 한다. 클릭은 현재 경로, 유입 정보는 첫 방문 경로에서 계산한다.
       개인정보는 들어가지 않는다 — 경로 기반 분류값뿐이다.
     */
-    const ctx = pageContext(window.location.pathname);
     let firstLanding = window.location.pathname;
     let firstReferrer = '';
     let utmSource = '';
@@ -61,7 +60,7 @@ export function AnalyticsDataLayer() {
     }
     const leadSource = leadSourceOf(firstReferrer, utmSource);
     const acquisition = { source_page: firstLanding, lead_source: leadSource };
-    push({ event: 'page_context', ...ctx, ...acquisition });
+    push({ event: 'page_context', ...pageContext(window.location.pathname), ...acquisition });
 
     /** 링크 href로 상담 채널 종류를 판별 */
     const channelOf = (el: Element | null): 'phone' | 'email' | 'kakao' | null => {
@@ -75,6 +74,7 @@ export function AnalyticsDataLayer() {
 
     const onClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
+      const ctx = pageContext(window.location.pathname);
 
       // 1) 기존 범용 클릭 이벤트 (data-analytics 속성)
       const tagged = target.closest('[data-analytics]');
