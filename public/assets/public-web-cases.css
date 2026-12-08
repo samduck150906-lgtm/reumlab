@@ -13,6 +13,8 @@
   color: var(--rl-case-text);
   font: 400 16px/1.65 "Pretendard", system-ui, sans-serif;
   text-align: left;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   scroll-margin-top: 88px;
 }
 .rl-web-cases *, .rl-web-cases *::before, .rl-web-cases *::after {
