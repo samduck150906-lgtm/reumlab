@@ -84,10 +84,16 @@ body:has(main form:focus-within) .rl-toss-notice { visibility: hidden; }
 .rl-toss-notice-actions button:hover { text-decoration: underline; }
 .rl-toss-notice button:focus-visible { outline: 2px solid #6eacff; outline-offset: -2px; }
 @media (min-width: 761px) {
-  body[data-page-type="home"] .rl-toss-notice { bottom: calc(134px + env(safe-area-inset-bottom, 0px)); }
+  body[data-page-type="home"] .rl-toss-notice { top: 144px; bottom: auto; }
+}
+@media (min-width: 761px) and (max-width: 860px) {
+  body[data-page-type="home"] .rl-toss-notice { top: 178px; }
 }
 @media (max-width: 760px) {
   .rl-toss-notice { inset-inline-end: 12px; width: min(345px, calc(100% - 24px)); }
+  body[data-page-type="home"]:not(:has(.mcta.is-visible:not(.is-hidden))) .rl-toss-notice {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
 }
 @media print { .rl-toss-notice { display: none; } }
 
