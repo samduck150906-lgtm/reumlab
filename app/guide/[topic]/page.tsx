@@ -1,3 +1,4 @@
+import { IndustryPublicWebCase } from '@/components/PublicWebCases';
 import { ProjectBrief } from '@/components/ProjectBrief';
 import PublicPageReview from '@/components/PublicPageReview';
 import GeoPracticalEvidence from '@/components/GeoPracticalEvidence';
@@ -287,6 +288,7 @@ export default async function GuidePage({ params: pendingParams }: Props) {
             </div>
           </div>
         <GeoPracticalEvidence path={`/guide/${params.topic}/`} />
+        <IndustryPublicWebCase path={`/guide/${params.topic}/`} />
         <PublicPageReview path={`/guide/${params.topic}/`} />
         </article>
       </main>

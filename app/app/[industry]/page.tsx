@@ -1,3 +1,4 @@
+import { IndustryPublicWebCase } from '@/components/PublicWebCases';
 import PublicPageReview from '@/components/PublicPageReview';
 import type { Metadata } from 'next';
 import Link from '@/components/SiteLink';
@@ -242,6 +243,7 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
             </div>
           </div>
         </article>
+        <IndustryPublicWebCase path={`/app/${params.industry}/`} />
         <PublicPageReview path={`/app/${params.industry}/`} />
       </main>
       <BusinessFooter topExtra={<Link href="/app-development">← 앱개발 서비스로</Link>} />

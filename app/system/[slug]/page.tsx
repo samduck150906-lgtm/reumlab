@@ -1,3 +1,4 @@
+import { IndustryPublicWebCase } from '@/components/PublicWebCases';
 import PublicPageReview from '@/components/PublicPageReview';
 import GeoPracticalEvidence from '@/components/GeoPracticalEvidence';
 import type { Metadata } from 'next';
@@ -280,6 +281,7 @@ export default async function SystemPage({ params: pendingParams }: Props) {
           </div>
         </article>
         <GeoPracticalEvidence path={`/system/${params.slug}/`} />
+        <IndustryPublicWebCase path={`/system/${params.slug}/`} />
         <PublicPageReview path={`/system/${params.slug}/`} />
       </main>
       <BusinessFooter topExtra={<Link href="/system/">← 시스템·기능별 개발로</Link>} />

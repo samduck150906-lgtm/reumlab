@@ -30,8 +30,14 @@ export function articleForFeed(page, canonical) {
       if (!['https:', 'http:', 'tel:', 'mailto:'].includes(absolute.protocol)) throw new Error(`Unsupported feed URL: ${value}`);
       node.setAttribute(attribute, escapeXml(absolute.href));
     }
-    // Fail if future articles gain responsive images until conversion is implemented.
-    if (node.getAttribute('srcset')) throw new Error(`RSS srcset needs explicit conversion: ${canonical}`);
+    if (node.getAttribute('srcset')) {
+      if (node.tagName !== 'IMG' || !node.closest('[data-public-web-cases]') || !node.getAttribute('src')) {
+        throw new Error(`RSS srcset needs explicit conversion: ${canonical}`);
+      }
+      // Keep the absolute thumbnail src and full-size link for readers without srcset support.
+      node.removeAttribute('srcset');
+      node.removeAttribute('sizes');
+    }
     Object.keys(node.attributes).filter(name => /^on/i.test(name)).forEach(name => node.removeAttribute(name));
   });
   if (!article.querySelector('h1') || article.textContent.trim().length < 100) throw new Error(`Incomplete article: ${canonical}`);
