@@ -1,3 +1,4 @@
+import PublicWebCases from '@/components/PublicWebCases';
 import { ScopeGuide } from '@/components/ProjectBrief';
 import PublicPageReview from '@/components/PublicPageReview';
 import DeliveryEvidence from '@/components/DeliveryEvidence';
@@ -323,6 +324,8 @@ export default function AiSearchOptimizationPage() {
             </div>
           </div>
         </section>
+
+        <PublicWebCases view="geo" />
 
         {/* ── 7-7 름랩의 구현 방식 + 관련 구현 경험 ─────────────── */}
         <section className={`${styles.section} ${styles.soft}`} aria-labelledby="aisa-how">

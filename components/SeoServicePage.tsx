@@ -1,3 +1,4 @@
+import PublicWebCases from '@/components/PublicWebCases';
 import { ScopeGuide } from '@/components/ProjectBrief';
 import PublicPageReview from '@/components/PublicPageReview';
 import DeliveryEvidence from '@/components/DeliveryEvidence';
@@ -171,6 +172,7 @@ export default function SeoServicePage({ seo, pageSlug }: { seo: PageSeo; pageSl
       </section>
       ) : null}
 
+      {(pageSlug === 'web-development' || pageSlug === 'website-agency') && <PublicWebCases view="web" />}
       <section className="sec sec-warm">
         <div className="container" style={{ maxWidth: 800 }}>
           <h2 className="sec-title" style={{ fontSize: 'clamp(22px, 3vw, 28px)', marginBottom: 20 }}>

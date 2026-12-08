@@ -1,3 +1,4 @@
+import PublicWebCases from '@/components/PublicWebCases';
 import PublicPageReview from '@/components/PublicPageReview';
 import { SITE } from '@/lib/seo';
 import BusinessFooter from '@/components/BusinessFooter';
@@ -93,6 +94,7 @@ export default function AgencyCategoryHub({ category }: { category: AgencyCatego
             <p className={styles.phone}><a href={SITE.phoneHref}>{SITE.phone}</a></p>
           </section>
         </div>
+        {category.key === 'website' && <PublicWebCases view="web" />}
         <PublicPageReview path={agencyCategoryHref(category)} />
       </main>
       <BusinessFooter topExtra={<a href={AGENCY_BASE}>← 개발 의뢰 범위 안내로</a>} />
