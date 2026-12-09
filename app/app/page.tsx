@@ -110,6 +110,16 @@ export default function IndustryHubPage() {
           </div>
 
           <div className="section-inner" style={{ paddingTop: 8 }}>
+            <h2 className="section-title" style={{ fontSize: '1.3rem' }}>예약·주문 운영에 맞춘 앱 제작</h2>
+            <ul className="hub-intro" style={{ paddingLeft: 18, lineHeight: 2 }}>
+              <li><Link href="/app/cooking-class/">원데이클래스 예약 앱</Link> · 회차별 정원과 예약금</li>
+              <li><Link href="/app/party-room/">파티룸·공간대여 예약 앱</Link> · 시간대와 보증금</li>
+              <li><Link href="/app/grocery/">동네마트 장보기 앱</Link> · 당일배송, 픽업과 품절 처리</li>
+              <li><Link href="/app/dental/">치과 예약·문진 앱</Link> · 예약 변경과 정기검진 알림</li>
+            </ul>
+          </div>
+
+          <div className="section-inner" style={{ paddingTop: 8 }}>
             <h2 className="section-title" style={{ fontSize: '1.3rem' }}>업종 전체 ({INDUSTRIES.length})</h2>
             <div style={{ display: 'grid', gap: 14, marginTop: 12 }}>
               {INDUSTRIES.map((ind) => (

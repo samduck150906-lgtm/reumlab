@@ -88,6 +88,12 @@ export default async function WebsiteIndustryPage({ params: pendingParams }: Pro
   const seoWebsiteProfile = getSeoWebsiteIndustryByExistingSlug(d.slug);
   const serviceSlug = WEBSITE_SERVICE_FAMILY[d.slug];
   const relatedService = serviceSlug ? getIndustry(serviceSlug) : undefined;
+  const quoteLabels: Partial<Record<string, string>> = {
+    cheongsoeobche: '청소업체 홈페이지 견적 문의',
+    kwigseobiseu: '퀵서비스 홈페이지 견적 문의',
+    banchangage: '반찬가게 홈페이지 견적 문의',
+  };
+  const quoteLabel = quoteLabels[d.slug];
 
   return (
     <>
@@ -128,6 +134,11 @@ export default async function WebsiteIndustryPage({ params: pendingParams }: Pro
             <p className="hub-intro">{c.why}</p>
 
             <div className="cta-buttons" style={{ marginTop: 24 }}>
+              {quoteLabel && (
+                <a href="/#quote-form" data-seo-open-form className="btn-primary" data-analytics="cta_website_quote">
+                  {quoteLabel}
+                </a>
+              )}
               <a href={SITE.phoneHref} className="btn-primary" data-analytics="cta_website_call">
                 📞 {SITE.phone} 제작 상담
               </a>

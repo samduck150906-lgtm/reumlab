@@ -469,6 +469,9 @@ export function websiteTitle(d: WebsiteIndustryDef): string {
     yutyubeujejagsa: '영상·유튜브 제작사 홈페이지 | 포트폴리오·견적 문의 설계 — 름랩',
     aebgaebaleobche: '앱개발 회사 홈페이지 제작 | 포트폴리오·견적 문의 — 름랩',
     interieosopumsyab: '인테리어 소품샵 홈페이지 제작 | 상품 소개·배송·문의 — 름랩',
+    cheongsoeobche: '청소업체 홈페이지 제작 | 입주·상가 청소 견적 문의 — 름랩',
+    kwigseobiseu: '퀵서비스 홈페이지 제작 | 배송 접수·운송 범위·비용 — 름랩',
+    banchangage: '반찬가게 홈페이지 제작 | 오늘 메뉴·픽업·정기 주문 — 름랩',
   };
   if (ctrTitle[d.slug]) return ctrTitle[d.slug]!;
   return buildWebsiteTitle(d.ko, WEBSITE_EDITORIAL[d.slug].compare.split('·'), d.slug);
@@ -496,6 +499,9 @@ export function websiteDescription(d: WebsiteIndustryDef): string {
     yutyubeujejagsa: '영상·유튜브 제작사의 포트폴리오, 제작 과정, 패키지, 고객 사례와 견적 문의를 하나의 전환 흐름으로 연결합니다.',
     aebgaebaleobche: searchDescription('/website/aebgaebaleobche/', ''),
     interieosopumsyab: '인테리어 소품의 사진·치수·소재와 배송 조건을 보여주고 상품 문의를 받는 홈페이지 제작 안내입니다. 주문·재고 기능은 별도 범위로 확인합니다.',
+    cheongsoeobche: '입주·상가·정기 청소의 작업 범위와 추가 조건을 보여주고, 면적·지역·희망일로 견적 문의를 받는 청소업체 홈페이지 제작입니다.',
+    kwigseobiseu: '퀵서비스 홈페이지에 운송 수단·취급 물품·접수 시간을 안내하고 출발지·도착지·물품 크기로 배송 문의를 받습니다. 기사 배정과 요금 계산은 별도 견적입니다.',
+    banchangage: '반찬가게의 오늘 메뉴, 재료·용량, 픽업 마감과 배송 조건을 모바일에서 안내합니다. 주문 접수형과 재고·정기배송 연동형의 제작 범위를 비교하세요.',
   };
   if (ctrDescription[d.slug]) return ctrDescription[d.slug]!;
   const c = buildWebsiteContent(d);

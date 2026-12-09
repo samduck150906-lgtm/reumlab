@@ -939,6 +939,7 @@ const AUTOMATION_DOMAINS = JSON.parse(
 const FEATURED_WEBSITE_SLUGS = [
   'kape', 'sigdang', 'pensyeon', 'syopingmol', 'jejoeob', 'geonseolhoesa', 'budongsan',
   'beobmubeobin', 'semusa', 'jadongcha-jeongbiso', 'wedinghol', 'cheongsoeobche', 'it-company', 'gieob',
+  'kwigseobiseu', 'banchangage',
 ];
 const featuredWebsiteSet = new Set(FEATURED_WEBSITE_SLUGS);
 const websiteLinks = WEBSITE_INDUSTRIES.map((industry) => ({

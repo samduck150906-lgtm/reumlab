@@ -25,7 +25,7 @@
  *  - 없는 숫자를 만들지 않는다. 금액은 lib/pricing.ts 또는 각 페이지 데이터에서만 온다.
  *  - Date.now()/Math.random() 미사용 — 빌드마다 제목이 흔들리면 색인이 요동친다.
  */
-import { appFrom, webFrom, manwonTight } from './pricing';
+import { appFrom, webFrom, manwonText, manwonTight } from './pricing';
 
 // ── 결정적 선택 (lib/voice.ts 와 같은 방식) ──
 function hashInt(seed: string): number {
@@ -137,6 +137,8 @@ const COST_TITLES: ((n: string, entry: string) => string)[] = [
 export function buildCostTitle(name: string, entryRange: string, seed: string): string {
   const ctrTitleOverrides: Partial<Record<string, string>> = {
     billiards: '당구장·볼링장 앱 개발비용 | 580만 원부터·기간·견적 — 름랩',
+    delivery: `배달 앱 개발 비용 | ${shortRange(entryRange)}부터·주문형과 배차형 견적 — 름랩`,
+    'party-room': `파티룸 예약 앱 개발 비용 | ${shortRange(entryRange)}부터·보증금과 무인 출입 — 름랩`,
   };
   if (ctrTitleOverrides[seed]) return ctrTitleOverrides[seed]!;
   const entry = shortRange(entryRange);
@@ -190,8 +192,11 @@ const APP_TITLES: ((ko: string, feat: string) => string)[] = [
 
 export function buildAppTitle(ko: string, coreFeatures: string, seed: string): string {
   const ctrTitleOverrides: Partial<Record<string, string>> = {
-    'cooking-class': '요리·원데이 클래스 앱 제작 | 예약·결제·580만 원부터 — 름랩',
+    'cooking-class': `원데이클래스 예약 앱 제작 | 회차별 정원·${manwonText(appFrom)}부터 — 름랩`,
     'party-room': '파티룸 예약 앱 제작 | 공간대여·예약금·결제 — 름랩',
+    grocery: '동네마트 장보기 앱 개발 | 재고·당일배송·픽업 — 름랩',
+    dental: '치과 앱 개발 | 진료 예약·사전 문진·검진 알림 — 름랩',
+    'music-academy': '음악학원 앱 개발 | 1:1 레슨 일정·연습실 예약·출결 — 름랩',
   };
   if (ctrTitleOverrides[seed]) return ctrTitleOverrides[seed]!;
   const feat = headList(coreFeatures.split(/[·,]/), 2, 10) || '핵심 기능';
@@ -210,7 +215,16 @@ export function buildAppDescription(input: {
     return `파티룸·대여공간 운영자를 위한 예약 앱 제작. 공간별 시간대 예약, 중복 방지와 예약금·보증금 결제를 검토합니다. ${estimate}`;
   }
   if (input.slug === 'cooking-class') {
-    return `공방·쿠킹클래스 운영자를 위한 원데이 클래스 예약 앱 제작. 회차별 정원, 잔여석, 예약금·수강료 결제를 한곳에서 관리합니다. ${estimate}`;
+    return `공방 운영자를 위한 원데이클래스 예약 앱 제작. 회차별 정원·마감, 예약금, 최소 인원 미달 시 취소·환불 흐름을 설계합니다. ${estimate}`;
+  }
+  if (input.slug === 'grocery') {
+    return `동네마트·식료품점 장보기 앱 개발. 점포 재고와 품절 대체, 배송 가능 지역과 픽업을 설계합니다. ${estimate}`;
+  }
+  if (input.slug === 'dental') {
+    return `치과의 진료 예약 변경, 사전 문진과 정기검진 재방문 알림을 관리하는 앱 개발 안내입니다. 전자차트 연동은 사용 중인 제품 규격부터 확인합니다. ${estimate}`;
+  }
+  if (input.slug === 'music-academy') {
+    return `음악학원의 강사별 1:1 레슨, 보강 일정과 연습실 예약을 관리하는 앱 개발입니다. 출결, 결제와 발표회 신청의 제작 범위를 확인하세요. ${estimate}`;
   }
   return composeDescription([
     `${input.ko} 앱에 실제로 들어가는 기능 — ${tidy(input.coreFeatures)}.`,
