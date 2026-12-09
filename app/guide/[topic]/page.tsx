@@ -10,6 +10,8 @@ import { GUIDES, getGuide, guideCanonical, guideDecision, sectionAnchor } from '
 import { robotsFor } from '@/lib/index-quality';
 import { GuideArticleJsonLd } from '@/components/JsonLd';
 import BusinessFooter from '@/components/BusinessFooter';
+import { EditorialAnswer, EditorialByline, EditorialSources } from '@/components/EditorialContent';
+import { articleMetadata } from '@/lib/article-metadata';
 import { GEO_PRACTICAL_EVIDENCE } from '@/lib/geo-practical-evidence';
 
 type Props = { params: Promise<{ topic: string }> };
@@ -26,27 +28,11 @@ export async function generateMetadata({ params: pendingParams }: Props): Promis
   if (!guide) notFound();
   const canonical = guideCanonical(guide.slug);
 
-  return {
-    metadataBase: new URL(SITE.domain),
-    title: { absolute: `${guide.title} | 름랩` },
-    description: guide.description,
-    keywords: guide.keywords,
-    alternates: { canonical },
-    openGraph: {
-      type: 'article',
-      locale: 'ko_KR',
-      url: canonical,
-      siteName: SITE.name,
-      title: guide.title,
-      description: guide.description,
-      publishedTime: guide.publishedAt,
-      modifiedTime: guide.updatedAt,
-      images: [{ url: SITE.defaultOgImage, width: 1200, height: 630, alt: guide.title }],
-    },
-    twitter: { card: 'summary_large_image', title: guide.title, description: guide.description.slice(0, 200), images: [SITE.defaultOgImage] },
-    // 색인 품질 게이트: 80점↑만 index (사이트맵과 동일 판정)
+  return articleMetadata({
+    ...guide,
+    canonical,
     robots: robotsFor(guideDecision(guide.slug)!),
-  };
+  });
 }
 
 export default async function GuidePage({ params: pendingParams }: Props) {
@@ -94,34 +80,8 @@ export default async function GuidePage({ params: pendingParams }: Props) {
           <div className="section-inner">
             <p className="section-tag">{guide.tag}</p>
             <h1 className="section-title" style={{ fontSize: 'clamp(1.5rem, 3.5vw, 2.1rem)' }}>{guide.h1}</h1>
-            {/*
-              작성 주체와 날짜를 화면에도 보여준다. 구조화 데이터에는 있었지만 화면에는 없어서
-              사람이 인용할 때 출처·시점을 확인할 방법이 없었다(§42·§43).
-              날짜는 lib/guides.ts 의 실제 값이며 빌드 시각이 아니다.
-            */}
-            <p className="guide-byline">
-              작성 {SITE.name}
-              <span aria-hidden="true"> · </span>
-              <time dateTime={guide.publishedAt}>{guide.publishedAt} 발행</time>
-              {guide.updatedAt && guide.updatedAt !== guide.publishedAt && (
-                <>
-                  <span aria-hidden="true"> · </span>
-                  <time dateTime={guide.updatedAt}>{guide.updatedAt} 수정</time>
-                </>
-              )}
-              {guide.reviewedAt && (
-                <>
-                  <span aria-hidden="true"> · </span>
-                  <time dateTime={guide.reviewedAt}>{guide.reviewedAt} 마지막 검수</time>
-                </>
-              )}
-            </p>
-            {guide.answer && (
-              <aside className="guide-answer" aria-label="한눈에 보는 답">
-                <h2 id="answer" style={{ scrollMarginTop: 80 }}>한눈에 보는 답</h2>
-                <p>{guide.answer}</p>
-              </aside>
-            )}
+            <EditorialByline publishedAt={guide.publishedAt} updatedAt={guide.updatedAt} reviewedAt={guide.reviewedAt} />
+            {guide.answer && <EditorialAnswer answer={guide.answer} />}
             <nav className="sx-guide-links" aria-label="가이드에서 바로 보기">
               <a href={`#${sectionAnchor(guide.sections[0], 0)}`}>설계·비용 기준</a>
               {guide.sources?.length ? <a href="#sources">근거와 참고 자료</a> : null}
@@ -221,28 +181,7 @@ export default async function GuidePage({ params: pendingParams }: Props) {
               </section>
             )}
 
-            {guide.sources && guide.sources.length > 0 && (
-              <section className="guide-sources" aria-labelledby="sources">
-                <h2 id="sources" style={{ scrollMarginTop: 80 }}>근거와 참고 자료</h2>
-                <ol>
-                  {guide.sources.map((source) => {
-                    const external = !source.url.startsWith(SITE.domain);
-                    return (
-                      <li key={source.url}>
-                        <a
-                          href={source.url}
-                          {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                        >
-                          {source.title}
-                        </a>
-                        {source.publisher && <> — {source.publisher}</>}
-                        {source.note && <> · {source.note}</>}
-                      </li>
-                    );
-                  })}
-                </ol>
-              </section>
-            )}
+            {guide.sources && <EditorialSources sources={guide.sources} />}
           </div>
 
           <div className="section-inner" style={{ paddingTop: 8 }}>
@@ -250,7 +189,7 @@ export default async function GuidePage({ params: pendingParams }: Props) {
             <div className="faq-grid">
               {guide.faqs.map((f) => (
                 <div className="faq-item" key={f.q}>
-                  <p className="faq-q">{f.q}</p>
+                  <h3 className="faq-q">{f.q}</h3>
                   <p className="faq-a">{f.a}</p>
                 </div>
               ))}

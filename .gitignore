@@ -10,6 +10,7 @@ out
 tsconfig.tsbuildinfo
 # 빌드 시 재생성 (랜딩 수만큼 커짐)
 public/feed.xml
+public/rss.xml
 
 # Local Netlify folder
 .netlify

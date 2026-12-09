@@ -5,8 +5,9 @@ import Link from '@/components/SiteLink';
 import BusinessFooter from '@/components/BusinessFooter';
 import LandingInquiryForm from '@/components/LandingInquiryForm';
 import { ServiceWebPageJsonLd } from '@/components/JsonLd';
+import { EditorialAnswer, EditorialByline, EditorialSources } from '@/components/EditorialContent';
 import { SITE } from '@/lib/seo';
-import { SEO_WEBSITE_INDUSTRIES, SEO_WEBSITE_PAGES } from '@/lib/seo-website';
+import { SEO_WEBSITE_EDITORIAL, SEO_WEBSITE_INDUSTRIES, SEO_WEBSITE_PAGES } from '@/lib/seo-website';
 import styles from './seo-website.module.css';
 
 const page = SEO_WEBSITE_PAGES[0];
@@ -36,7 +37,7 @@ export default function SeoWebsitePage() {
   const crumbs = [{ name: '홈', url: `${SITE.domain}/` }, { name: page.h1, url: page.canonical }];
   return (
     <>
-      <ServiceWebPageJsonLd url={page.canonical} name={page.h1} description={page.description} serviceType="검색 유입을 고려한 홈페이지 제작" crumbs={crumbs} />
+      <ServiceWebPageJsonLd url={page.canonical} name={page.h1} description={page.description} serviceType="검색 유입을 고려한 홈페이지 제작" crumbs={crumbs} faqs={page.faqs} editorial={SEO_WEBSITE_EDITORIAL} />
       <main className={styles.page}>
         <section className={styles.hero}>
           <div className={`${styles.wrap} ${styles.heroGrid}`}>
@@ -44,7 +45,8 @@ export default function SeoWebsitePage() {
               <p className={styles.eyebrow}>{page.eyebrow}</p>
               <h1>{page.h1}</h1>
               <p className={styles.lead}>네이버·구글에서 찾고, 홈페이지에서 이해하고, 문의로 이어지도록.</p>
-              <p className={styles.lead}>{page.lead}</p>
+              <EditorialByline {...SEO_WEBSITE_EDITORIAL} />
+              <EditorialAnswer answer={page.lead} />
               <div className={styles.actions}>
                 <a href="#inquiry" className={styles.primary} data-analytics="seo_website_hero_form" data-cta-type="form" data-cta-location="hero">우리 업체 제작 범위 상담하기</a>
                 <Link href="/seo-website/cost/" className={styles.secondary}>구성과 비용 확인하기</Link>
@@ -79,7 +81,7 @@ export default function SeoWebsitePage() {
 
         <section className={styles.section}>
           <div className={styles.wrap}>
-            <header className={styles.sectionHeader}><h2>회사 소개에서 한 걸음 더, 고객의 검색과 질문을 담습니다.</h2><p>일반적인 소개 구성에 실제 서비스 범위와 고객이 비교하는 정보를 추가합니다.</p></header>
+            <header className={styles.sectionHeader}><h2>검색형 홈페이지는 일반 회사 소개와 무엇이 다른가요?</h2><p>실제 제공 서비스의 범위, 활동 지역, 가격 조건과 고객 질문을 비교할 수 있게 구성합니다.</p></header>
             <div className={styles.comparison}>
               <table><caption>소개 중심 구성과 검색형 정보 설계 비교</caption><thead><tr><th scope="col">비교 항목</th><th scope="col">소개 중심 구성</th><th scope="col">이번 서비스에서 추가 설계</th></tr></thead><tbody>
                 {[
@@ -120,7 +122,7 @@ export default function SeoWebsitePage() {
 
         <section className={styles.section}>
           <div className={styles.wrap}>
-            <header className={styles.sectionHeader}><h2>제작 비용은 필요한 범위에 따라 정합니다.</h2></header>
+            <header className={styles.sectionHeader}><h2>검색형 홈페이지 제작비는 무엇으로 정해지나요?</h2></header>
             <div className={styles.priceBox}><strong>범위 확인 후 개별 견적</strong><p>페이지 수, 콘텐츠 준비 상태, 관리 기능과 외부 연동을 확인해 포함·제외 항목을 구분해 안내합니다.</p></div>
             <div className={styles.links} style={{ marginTop: 20 }}><Link href="/seo-website/cost/">비용 결정 요소와 견적 체크리스트</Link><Link href="/seo-website/guides/seo-checklist/">견적 전에 확인할 10가지</Link><Link href="/seo-website/guides/search-registration/">구글·네이버 검색 등록 절차</Link></div>
           </div>
@@ -143,6 +145,7 @@ export default function SeoWebsitePage() {
 
         <section className={styles.section}>
           <div className={styles.wrap}>
+            <EditorialSources sources={SEO_WEBSITE_EDITORIAL.sources} />
             <header className={styles.sectionHeader}><h2>자주 묻는 질문</h2></header>
             <div className={styles.faq}>{page.faqs.map((faq) => <details key={faq.q}><summary>{faq.q}</summary><p>{faq.a}</p></details>)}</div>
           </div>

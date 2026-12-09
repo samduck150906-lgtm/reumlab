@@ -119,6 +119,7 @@ export function ServiceWebPageJsonLd({
   crumbs,
   faqs,
   offers,
+  editorial,
 }: {
   url: string;
   name: string;
@@ -127,6 +128,7 @@ export function ServiceWebPageJsonLd({
   crumbs: Crumb[];
   /** 화면 가격표와 같은 값일 때만. 자세한 규칙은 lib/schema.ts 의 ServiceNodeInput.offers 주석. */
   offers?: Record<string, unknown>[];
+  editorial?: { publishedAt: string; updatedAt?: string; sources?: { url: string }[] };
   /**
    * 화면에 실제로 렌더되는 FAQ 와 "완전히 같은 배열"일 때만 넘긴다.
    * 스키마에만 있고 화면에 없는 FAQ 는 정책 위반이며 scripts/verify-faq.mjs 가 잡는다.
@@ -147,6 +149,12 @@ export function ServiceWebPageJsonLd({
       isPartOf: { '@id': SCHEMA_ID.website },
       about: { '@id': SCHEMA_ID.business },
       mainEntity: { '@id': serviceId },
+      ...(editorial && {
+        author: { '@id': SCHEMA_ID.organization },
+        datePublished: editorial.publishedAt,
+        dateModified: editorial.updatedAt || editorial.publishedAt,
+        ...(editorial.sources?.length ? { citation: editorial.sources.map((source) => source.url) } : {}),
+      }),
     },
     service,
     breadcrumbNode(crumbs, url),

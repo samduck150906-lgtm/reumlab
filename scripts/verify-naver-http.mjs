@@ -29,6 +29,7 @@ const assets = [
   { path: '/robots.txt', status: 200, type: /text\/plain/i },
   { path: '/sitemap.xml', status: 200, type: /(?:application|text)\/xml/i },
   { path: '/feed.xml', status: 200, type: /(?:application|text)\/(?:rss\+)?xml/i },
+  { path: '/rss.xml', status: 200, type: /application\/rss\+xml/i },
   { path: `/${key}.txt`, status: 200, type: /text\/plain/i },
 ];
 const redirects = [

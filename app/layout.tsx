@@ -8,12 +8,11 @@ import { getSite } from '../lib/data';
 import { PAGE_SEO_MAP, SITE } from '@/lib/seo';
 import { SiteEntityJsonLd } from '@/components/JsonLd';
 import { TOSS_BANNER_ID, TOSS_BANNER_SCRIPT } from '@/lib/toss-banner.mjs';
+import { naverVerification, RSS_URL } from '@/lib/naver-publishing';
 
 const home = PAGE_SEO_MAP[''];
 
 const googleVer = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
-/** 네이버 서치어드바이저 사이트 소유 확인 */
-const NAVER_SITE_VERIFICATION = '651783cd19f26e41ad3c77876597082cd6ec823e';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.domain),
@@ -59,7 +58,7 @@ export const metadata: Metadata = {
   verification: {
     ...(googleVer ? { google: googleVer } : {}),
     other: {
-      'naver-site-verification': NAVER_SITE_VERIFICATION,
+      'naver-site-verification': naverVerification(),
     },
   },
 };
@@ -78,7 +77,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           rel="alternate"
           type="application/rss+xml"
           title="름랩 REUMLAB RSS"
-          href={`${SITE.domain}/feed.xml`}
+          href={RSS_URL}
         />
         {/*
           이 레이아웃은 한국어 페이지 전용이다. /en/ 문서는 generate-english.mts가

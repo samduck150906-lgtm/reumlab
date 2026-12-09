@@ -1,5 +1,6 @@
 import { SITE } from './seo';
 import { searchDescription } from './search-descriptions';
+import type { GuideSource, GuideTable } from './guides';
 
 export type SeoWebsitePageId = 'MAIN' | 'REGIONAL' | 'COST' | 'STAFFING';
 export type SeoWebsiteIndustryPageId =
@@ -37,8 +38,12 @@ export type SeoWebsiteGuide = {
   h1: string;
   canonical: string;
   lead: string;
+  publishedAt: string;
+  updatedAt?: string;
   sections: ContentSection[];
-  sources?: { title: string; url: string }[];
+  sources?: GuideSource[];
+  table?: GuideTable;
+  faqs?: Faq[];
 };
 
 export type SeoWebsiteIndustry = {
@@ -56,6 +61,16 @@ export type SeoWebsiteIndustry = {
 };
 
 export const SEO_WEBSITE_CANONICAL = `${SITE.domain}/seo-website/`;
+
+export const SEO_WEBSITE_EDITORIAL = {
+  publishedAt: '2026-09-22',
+  updatedAt: '2026-12-09',
+  sources: [
+    { title: '자바스크립트 검색 최적화', publisher: '네이버 서치어드바이저', url: 'https://searchadvisor.naver.com/guide/seo-advanced-javascript', note: '초기 HTML과 렌더링 자원 접근 기준' },
+    { title: 'RSS 및 사이트맵 제출', publisher: '네이버 서치어드바이저', url: 'https://searchadvisor.naver.com/guide/request-feed', note: '검색 등록과 본문 RSS 기준' },
+    { title: '콘텐츠 작성시 권장 사항', publisher: '네이버 서치어드바이저', url: 'https://searchadvisor.naver.com/guide/content-basic', note: '원문 출처와 확인 가능한 운영 정보' },
+  ],
+};
 
 export function seoWebsiteCanonical(slug = ''): string {
   const clean = slug.replace(/^\/+|\/+$/g, '');
@@ -160,19 +175,38 @@ export const SEO_WEBSITE_GUIDES: SeoWebsiteGuide[] = [
       '홈페이지 공개, 검색엔진 등록, 수집, 색인, 노출과 순위의 차이를 Google과 네이버 공식 문서를 바탕으로 설명합니다.',
     h1: '홈페이지 검색 등록과 상위노출은 어떻게 다른가요?',
     canonical: seoWebsiteCanonical('guides/search-registration'),
+    publishedAt: '2026-09-22',
+    updatedAt: '2026-12-09',
     lead:
       '검색엔진에 사이트를 알리는 작업, 로봇이 페이지를 가져오는 수집, 검색 대상으로 처리하는 색인, 검색결과에 보여주는 노출과 순위는 서로 다른 단계입니다.',
     sections: [
-      { heading: '공개부터 검색 처리까지', body: '제작이 끝난 운영 URL이 정상 응답해야 소유확인과 사이트맵 제출을 진행할 수 있습니다. 그다음 수집과 색인 여부는 각 검색엔진이 판단합니다.', items: ['운영 URL 공개와 200 응답', '소유확인과 사이트맵 제출', '로봇 수집', '색인 처리', '검색어에 따른 노출과 순위'] },
+      { heading: '네이버에 새 홈페이지를 등록하려면 어디부터 확인하나요?', body: '대표 URL의 HTTP 200 응답과 초기 HTML을 확인한 뒤 서치어드바이저에서 사이트 소유 확인, 사이트맵과 본문 RSS 제출, URL 검사 순으로 점검합니다.', items: ['운영 URL 공개와 200 응답', '소유확인과 사이트맵·RSS 제출', '네이버 URL 검사로 Yeti 접근 확인', '문서 상태 확인에서 수집·색인 구분', '노출·클릭 리포트로 검색 성과 확인'] },
       { heading: '사이트맵 제출이 보장하지 않는 것', body: '사이트맵은 정규 URL과 의미 있는 수정 시점을 알려주는 발견 도구입니다. 제출 성공은 모든 URL의 색인이나 상위노출 완료를 뜻하지 않습니다.' },
       { heading: '업체 이름과 서비스명 검색은 다릅니다', body: '상호를 아는 사람이 찾는 브랜드 검색과, 서비스명·지역명으로 업체를 비교하는 비브랜드 검색은 필요한 정보와 경쟁 환경이 다릅니다.' },
       { heading: '기존 홈페이지가 검색되지 않을 때', body: 'robots, noindex, 상태코드, canonical, 중복 URL, 초기 HTML 본문, 내부 링크와 사이트맵을 함께 확인해야 합니다. 원인은 한 가지가 아닐 수 있습니다.' },
       { heading: '엔진마다 처리 시점이 다릅니다', body: 'Google과 네이버는 별도 시스템이며 같은 날 제출해도 수집·색인·노출 시점이 같지 않습니다. 고정된 반영 일수를 약속할 수 없습니다.' },
+      { heading: '네이버 AI 브리핑이 출처를 읽기 쉬우려면 무엇을 공개해야 하나요?', body: '질문에 대한 답을 본문 첫 문장에 두고, 독자가 판단할 조건과 작성 주체·수정일·원문 링크를 같은 페이지에 공개합니다. 네이버는 AI 브리핑에서 검색 의도에 맞는 요약과 원문 출처를 연결한다고 설명합니다. 작업 결과는 수집·색인 상태와 실제 답변에 표시된 출처 URL을 따로 확인합니다.' },
+    ],
+    table: {
+      caption: '네이버 검색 등록 직후 점검 항목',
+      head: ['확인 단계', '확인할 신호', '다음 조치'],
+      rows: [
+        ['소유 확인', '검색 도구에 대표 HTTPS 사이트가 확인됨', '대표 호스트와 인증 파일 또는 메타 확인'],
+        ['콘텐츠 발견', '사이트맵에 색인 대상 주소, RSS에 최신 글 본문', '실제 URL과 발행·수정 시점 대조'],
+        ['Yeti 수집', '대표 페이지 URL 검사에서 200과 로봇 접근 허용', 'robots, 서버 응답, 초기 HTML과 canonical 점검'],
+        ['색인·노출', '문서 상태와 노출·클릭 리포트', '기존 색인, 미색인 사유, 검색어별 유입 비교'],
+      ],
+    },
+    faqs: [
+      { q: '사이트맵과 RSS에 같은 주소가 있어도 되나요?', a: '예. 사이트맵은 사이트의 대표 페이지 목록을, RSS는 최근 글의 본문과 발행 정보를 전달합니다. 두 피드에서 같은 글을 가리킬 때는 주소를 동일한 대표 URL로 맞춥니다.' },
+      { q: '수집에 성공했는데 검색되지 않으면 어디서 확인하나요?', a: '서치어드바이저의 문서 상태 확인에서 색인 여부와 최신 수집 결과를 확인합니다. URL 검사로 현재 HTTP 응답과 색인 허용을 확인한 뒤 사이트맵 포함, 대표 URL, 내부 링크를 대조합니다.' },
+      { q: 'AI 브리핑 인용을 따로 신청할 수 있나요?', a: '사이트 등록·피드 제출은 웹문서 발견과 수집을 위한 절차입니다. AI 브리핑에서는 검색 질문과 연결된 답변의 실제 출처 링크를 열어 어떤 문서가 인용됐는지 확인할 수 있습니다.' },
+      { q: '제목을 수정하면 사이트맵과 RSS도 갱신해야 하나요?', a: '본문이나 제목에 의미 있는 변경이 있으면 사이트맵 수정일에 반영합니다. RSS에서는 최초 발행일을 보존하고 최신 본문을 제공해 독자가 같은 글의 수정 내용을 볼 수 있게 합니다.' },
     ],
     sources: [
-      { title: 'Google 사이트맵 만들기 및 제출', url: 'https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap' },
-      { title: '네이버 RSS 및 사이트맵 제출', url: 'https://searchadvisor.naver.com/guide/request-feed' },
-      { title: '네이버 검색엔진 최적화의 목적', url: 'https://searchadvisor.naver.com/guide/seo-basic-intro' },
+      { title: '사이트맵 만들기 및 제출', publisher: 'Google 검색 센터', url: 'https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap' },
+      ...SEO_WEBSITE_EDITORIAL.sources,
+      { title: '네이버 검색과 AI 브리핑', publisher: 'NAVER Corp.', url: 'https://www.navercorp.com/service/search', note: 'AI 브리핑의 요약과 출처 링크 설명' },
     ],
   },
   {
@@ -183,6 +217,7 @@ export const SEO_WEBSITE_GUIDES: SeoWebsiteGuide[] = [
       '검색 대상 고객, 초기 HTML, 고유 title과 canonical, 내부 링크, 문의 접수, 검색 등록과 인수인계까지 견적 전에 물어볼 10가지를 정리했습니다.',
     h1: 'SEO 포함 홈페이지 제작, 견적 전에 확인할 10가지',
     canonical: seoWebsiteCanonical('guides/seo-checklist'),
+    publishedAt: '2026-09-22',
     lead:
       '‘SEO 포함’이라는 한 문장보다 어떤 고객과 질문을 어느 페이지에서 다루고, 완료 후 무엇을 검수하고 전달받는지를 확인해야 견적을 비교할 수 있습니다.',
     sections: [

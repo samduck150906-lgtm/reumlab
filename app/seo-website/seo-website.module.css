@@ -10,6 +10,14 @@
 }
 
 .page *, .page *::before, .page *::after { box-sizing: border-box; }
+.page :global(.guide-byline),
+.page :global(.guide-answer) p,
+.page :global(.guide-sources) li { color: var(--seo-muted); }
+.page :global(.guide-answer) { background: var(--seo-mint); border-color: var(--seo-line); }
+.page :global(.guide-answer) h2,
+.page :global(.guide-sources) h2,
+.page :global(.guide-sources) a { color: var(--seo-blue-dark); }
+.page :global(.guide-sources) { border-color: var(--seo-line); margin-bottom: 28px; }
 
 .hero {
   position: relative;
