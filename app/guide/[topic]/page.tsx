@@ -80,7 +80,7 @@ export default async function GuidePage({ params: pendingParams }: Props) {
           <div className="section-inner">
             <p className="section-tag">{guide.tag}</p>
             <h1 className="section-title" style={{ fontSize: 'clamp(1.5rem, 3.5vw, 2.1rem)' }}>{guide.h1}</h1>
-            <EditorialByline publishedAt={guide.publishedAt} updatedAt={guide.updatedAt} reviewedAt={guide.reviewedAt} />
+            <EditorialByline publishedAt={guide.publishedAt} updatedAt={guide.updatedAt} reviewedAt={guide.reviewedAt} showProfile={guideDecision(guide.slug)?.inSitemap} />
             {guide.answer && <EditorialAnswer answer={guide.answer} />}
             <nav className="sx-guide-links" aria-label="가이드에서 바로 보기">
               <a href={`#${sectionAnchor(guide.sections[0], 0)}`}>설계·비용 기준</a>

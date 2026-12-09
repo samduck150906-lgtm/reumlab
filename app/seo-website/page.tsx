@@ -46,7 +46,7 @@ export default function SeoWebsitePage() {
               <p className={styles.eyebrow}>{page.eyebrow}</p>
               <h1>{page.h1}</h1>
               <p className={styles.lead}>네이버·구글에서 찾고, 홈페이지에서 이해하고, 문의로 이어지도록.</p>
-              <EditorialByline {...SEO_WEBSITE_EDITORIAL} />
+              <EditorialByline {...SEO_WEBSITE_EDITORIAL} showProfile />
               <EditorialAnswer answer={page.lead} />
               <div className={styles.actions}>
                 <a href="#inquiry" className={styles.primary} data-analytics="seo_website_hero_form" data-cta-type="form" data-cta-location="hero">우리 업체 제작 범위 상담하기</a>

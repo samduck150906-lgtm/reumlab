@@ -43,7 +43,7 @@ export default async function SeoWebsiteGuidePage({ params: pendingParams }: Pro
           <div className={styles.wrap}>
             <p className={styles.eyebrow}>름랩 검색형 홈페이지 가이드</p>
             <h1>{guide.h1}</h1>
-            <EditorialByline publishedAt={guide.publishedAt} updatedAt={guide.updatedAt} />
+            <EditorialByline publishedAt={guide.publishedAt} updatedAt={guide.updatedAt} showProfile />
             <EditorialAnswer answer={guide.lead} />
           </div>
         </header>

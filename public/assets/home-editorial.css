@@ -1,4 +1,12 @@
 /* Static homepage. Shared landing and Next routes retain their own styles. */
+@font-face {
+  font-family: "REUMLAB Headline";
+  src: url("/fonts/reumlab-headline-740.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 740;
+  font-display: swap;
+}
+
 body[data-page-type="home"] {
   --bg: #ffffff;
   --bg-soft: #f5f6f7;
@@ -71,6 +79,7 @@ body[data-page-type="home"] .hero__eyebrow .dot {
   box-shadow: none;
 }
 body[data-page-type="home"] .hero h1 {
+  font-family: "REUMLAB Headline", Pretendard, sans-serif;
   font-size: clamp(35px, 4.15vw, 62px);
   font-weight: 740;
   line-height: 1.17;

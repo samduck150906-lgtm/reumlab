@@ -11,22 +11,25 @@ export function EditorialTeam() {
   );
 }
 
-export function EditorialByline({ publishedAt, updatedAt, reviewedAt, minutes }: {
+export function EditorialByline({ publishedAt, updatedAt, reviewedAt, minutes, showProfile }: {
   publishedAt: string;
   updatedAt?: string;
   reviewedAt?: string;
   minutes?: number;
+  showProfile?: boolean;
 }) {
   const modified = updatedAt || publishedAt;
+  const dates = <>
+    <time dateTime={publishedAt}>발행 {publishedAt}</time>
+    {' · '}<time dateTime={modified}>최종 수정 {modified}</time>
+    {reviewedAt && <> · <time dateTime={reviewedAt}>검토 {reviewedAt}</time></>}
+    {minutes && <> · 읽는 시간 약 {minutes}분</>}
+  </>;
+  if (!showProfile) return <p className="guide-byline" data-editorial-byline>작성 {SITE.name} · {dates}</p>;
   return (
     <div className="guide-byline" data-editorial-byline>
       <EditorialTeam />
-      <p>
-        <time dateTime={publishedAt}>발행 {publishedAt}</time>
-        {' · '}<time dateTime={modified}>최종 수정 {modified}</time>
-        {reviewedAt && <> · <time dateTime={reviewedAt}>검토 {reviewedAt}</time></>}
-        {minutes && <> · 읽는 시간 약 {minutes}분</>}
-      </p>
+      <p>{dates}</p>
     </div>
   );
 }

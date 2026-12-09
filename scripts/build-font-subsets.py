@@ -38,12 +38,15 @@ import sys
 from pathlib import Path
 
 from fontTools.ttLib import TTFont
+from fontTools import subset as font_subset
+from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "public/fonts/PretendardVariable-1.3.9.woff2"
 DEST = ROOT / "public/fonts/Pretendard-1.3.9-subset.woff2"
 META = ROOT / "public/fonts/subset.json"
 OUT_DIR = ROOT / "out"
+HOME_HEADLINE = ROOT / "public/fonts/reumlab-headline-740.woff2"
 
 # 콘텐츠와 무관하게 항상 넣는 최소 집합 — 새 페이지가 곧바로 서브셋에 걸리게 한다.
 ALWAYS = (
@@ -121,6 +124,32 @@ def to_ranges(codes: set[int]) -> str:
     return ", ".join(out)
 
 
+def build_home_headline() -> None:
+    source = (ROOT / "index.html").read_text(encoding="utf-8")
+    headings = re.findall(r"<h1\b[^>]*>(.*?)</h1>", source, re.S)
+    assert len(headings) == 1, "Expected a single homepage H1"
+    characters = set(html.unescape(TAGS.sub(" ", headings[0])))
+    font = instantiateVariableFont(TTFont(SRC), {"wght": 740}, inplace=True)
+    assert {ord(char) for char in characters} <= set(font.getBestCmap()), "Headline has an unsupported character"
+    options = font_subset.Options()
+    options.name_IDs = ["*"]
+    cutter = font_subset.Subsetter(options=options)
+    cutter.populate(text="".join(sorted(characters)))
+    cutter.subset(font)
+    # A modified font uses a separate family because Pretendard is a reserved name.
+    labels = {1: "REUMLAB Headline", 2: "Regular", 3: "REUMLABHeadline-740",
+              4: "REUMLAB Headline 740", 6: "REUMLABHeadline-740",
+              16: "REUMLAB Headline", 17: "Regular", 21: "REUMLAB Headline",
+              22: "Regular", 25: "REUMLABHeadline"}
+    for record in font["name"].names:
+        if record.nameID in labels:
+            record.string = labels[record.nameID]
+    font.flavor = "woff2"
+    font.save(HOME_HEADLINE)
+    assert {ord(char) for char in characters} <= set(TTFont(HOME_HEADLINE).getBestCmap())
+    print(f"{HOME_HEADLINE.name}: {len(characters)} characters, {HOME_HEADLINE.stat().st_size:,} bytes")
+
+
 def main() -> None:
     full = set(TTFont(SRC).getBestCmap().keys())
     used = used_codepoints()
@@ -168,4 +197,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    if "--home-headline" in sys.argv:
+        build_home_headline()
+    else:
+        main()

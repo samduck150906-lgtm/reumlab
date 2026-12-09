@@ -90,7 +90,7 @@ export default async function BlogPostPage({ params: pendingParams }: Props) {
             <h1 className="section-title" style={{ fontSize: 'clamp(1.35rem, 3vw, 1.85rem)' }}>
               {post.h1 || post.title}
             </h1>
-            <EditorialByline publishedAt={post.publishedAt} updatedAt={post.updatedAt} minutes={post.readingMinutes} />
+            <EditorialByline publishedAt={post.publishedAt} updatedAt={post.updatedAt} minutes={post.readingMinutes} showProfile={blogShouldIndex(post.slug)} />
             {post.answer && <EditorialAnswer answer={post.answer} />}
 
             <div style={{ marginTop: 28 }}>

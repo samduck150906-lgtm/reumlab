@@ -61,7 +61,11 @@ export function verifyEnternalArtifacts(outDir = 'out') {
   if (title !== TITLE) errors.push('title 누락 또는 불일치');
   if (description !== DESCRIPTION) errors.push('meta description 누락 또는 불일치');
   if (canonical !== CANONICAL) errors.push('self-canonical 누락 또는 불일치');
-  if (robots !== 'index,follow') errors.push(`robots가 index,follow가 아닙니다: ${robots || '(없음)'}`);
+  const directives = new Set(robots.split(','));
+  if (!['index', 'follow', 'max-snippet:-1', 'max-image-preview:large', 'max-video-preview:-1'].every((rule) => directives.has(rule))
+      || ['noindex', 'nofollow', 'nosnippet', 'none'].some((rule) => directives.has(rule))) {
+    errors.push(`robots 색인·검색 미리보기 설정 불일치: ${robots || '(없음)'}`);
+  }
   if (h1s.length !== 1 || h1s[0].text.trim() !== H1) errors.push('승인된 H1이 정확히 1개가 아닙니다');
 
   for (const disclosure of ['현재 제공', 'PoC 검증', '개발 방향', '목표 구조']) {
