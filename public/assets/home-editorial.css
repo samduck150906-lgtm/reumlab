@@ -1,9 +1,9 @@
 /* Static homepage. Shared landing and Next routes retain their own styles. */
 @font-face {
-  font-family: "REUMLAB Headline";
-  src: url("/fonts/reumlab-headline-740.woff2") format("woff2");
+  font-family: "REUMLAB Hero";
+  src: url("/fonts/reumlab-hero-variable.woff2") format("woff2");
   font-style: normal;
-  font-weight: 740;
+  font-weight: 45 920;
   font-display: swap;
 }
 
@@ -60,7 +60,10 @@ body[data-page-type="home"] .hero__grid {
   gap: clamp(28px, 5vw, 78px);
   align-items: center;
 }
-body[data-page-type="home"] .hero__text { min-width: 0; }
+body[data-page-type="home"] .hero__text {
+  min-width: 0;
+  font-family: "REUMLAB Hero", Pretendard, sans-serif;
+}
 body[data-page-type="home"] .hero__eyebrow {
   background: none;
   border: 0;
@@ -79,7 +82,6 @@ body[data-page-type="home"] .hero__eyebrow .dot {
   box-shadow: none;
 }
 body[data-page-type="home"] .hero h1 {
-  font-family: "REUMLAB Headline", Pretendard, sans-serif;
   font-size: clamp(35px, 4.15vw, 62px);
   font-weight: 740;
   line-height: 1.17;
