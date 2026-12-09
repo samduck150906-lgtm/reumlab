@@ -46,7 +46,7 @@ const AI_CRAWLERS = [
   'PerplexityBot', // Perplexity 색인
   'Perplexity-User', // Perplexity 사용자 요청 시 실시간 조회
   'Claude-User', // Claude 사용자 요청 시 실시간 조회
-  'Google-Extended', // Gemini·AI 개요 학습·근거 사용 정책 제어
+  'Google-Extended', // Gemini 모델 및 일부 Gemini 제품의 근거 사용 제어. Google 검색은 Googlebot 그룹을 따른다.
   'Applebot-Extended', // Apple Intelligence 학습 정책 제어
 ];
 
@@ -59,9 +59,8 @@ export default function robots(): MetadataRoute.Robots {
 
   return {
     rules: [
-      // Googlebot·Googlebot-Image·Bingbot 등은 이 그룹으로 충분하다.
-      // 같은 정책을 이름별로 반복하면 한쪽만 고쳐지는 사고만 늘어난다.
       { userAgent: '*', ...policy },
+      { userAgent: 'Googlebot', ...policy },
       // 네이버 Yeti — 서치어드바이저가 명시 그룹을 권장한다.
       { userAgent: 'Yeti', ...policy },
       // Bing — ChatGPT 검색·Copilot 이 Bing 색인을 근거로 쓴다. Bing 웹마스터 도구 소유 확인(BingSiteAuth.xml)과

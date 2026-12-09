@@ -2198,7 +2198,7 @@ a {
      영상만 숨기면 어두운 빈 상자가 남으므로 같은 포스터를 컨테이너 배경으로 깐다.
      영상을 내려받지 않게 되는 부수 효과도 있다. */
   .cms-demo-frame {
-    background-image: url('/assets/images/cms-promo-poster.jpg');
+    background-image: url('/assets/images/cms-promo-poster.webp');
     background-size: cover;
     background-position: center;
   }

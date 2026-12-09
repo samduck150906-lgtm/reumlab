@@ -1,4 +1,5 @@
 import PublicPageReview from '@/components/PublicPageReview';
+import SeoWebsiteResourceLinks from '@/components/SeoWebsiteResourceLinks';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from '@/components/SiteLink';
@@ -60,7 +61,10 @@ export default async function SeoWebsiteGuidePage({ params: pendingParams }: Pro
             <header className={styles.sectionHeader}><h2 id="guide-faq">자주 묻는 질문</h2></header>
             <div className={styles.faq}>{guide.faqs.map((faq) => <div key={faq.q} className={styles.card}><h3>{faq.q}</h3><p>{faq.a}</p></div>)}</div>
           </section> : null}
-          <section className={styles.section}><header className={styles.sectionHeader}><h2>다음 단계</h2><p>새 홈페이지가 필요하면 서비스 범위를, 기존 홈페이지가 검색되지 않으면 현재 구조 개선 범위를 확인하세요.</p></header><div className={styles.links}><Link href="/seo-website/">검색 잘되는 홈페이지 제작</Link><Link href="/seo-website/cost/">제작 비용과 포함 범위</Link><Link href="/ai-search-optimization/">기존 홈페이지 검색 구조 개선</Link></div></section>
+          <section className={styles.section}>
+            <header className={styles.sectionHeader}><h2>관련 제작 범위와 사례</h2><p>제작비가 달라지는 조건과 기존 사이트의 개선 범위를 함께 확인할 수 있습니다.</p></header>
+            <SeoWebsiteResourceLinks className={styles.links} items={['service', 'cost', 'improvement', 'caseStudy']} />
+          </section>
           <PublicPageReview path={`/seo-website/guides/${params.slug}/`} />
         </div>
       </article>

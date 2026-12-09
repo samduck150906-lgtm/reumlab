@@ -726,7 +726,8 @@ export default function ReumSalesLanding(_props: { site: Site }) {
                   loop
                   playsInline
                   preload="none"
-                  poster="/assets/images/cms-promo-poster.jpg"
+                  width={1080} height={1350}
+                  poster="/assets/images/cms-promo-poster.webp"
                   aria-label="름랩이 세팅해 드리는 콘텐츠 관리 화면 데모 영상"
                 >
                   <source src="/assets/videos/cms-promo.mp4" type="video/mp4" />
