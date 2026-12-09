@@ -70,6 +70,11 @@ export default async function AutomationDomainPage({ params: pendingParams }: Pa
   const domain = getAutomationDomain(params.slug);
   if (!domain || domain.publishMode !== 'generated' || !domain.copy) notFound();
   const copy = domain.copy;
+  const priorityBrief = domain.slug === 'naver-smartstore'
+    ? { label: '스마트스토어 자동화 견적 문의', details: '판매 채널 수, 월 주문량, 사용하는 ERP·WMS, 자동화할 업무(주문·송장·재고)와 희망 일정을 알려주세요. 개인정보가 제거된 샘플만 보내 주시면 연동·승인 범위를 먼저 검토합니다.' }
+    : domain.slug === 'academy'
+      ? { label: '학원 ERP·운영 자동화 견적 문의', details: '학원 규모, 지점 수, 현재 출결·수납 프로그램, 필요한 원생 관리·학부모 안내 기능과 희망 일정을 알려주세요. 학생 이름이나 결제정보가 없는 샘플 양식으로도 상담할 수 있습니다.' }
+      : null;
 
   const canonical = automationCanonical(domain);
   const h1 = `${domain.name} 프로그램 개발`;
@@ -108,9 +113,10 @@ export default async function AutomationDomainPage({ params: pendingParams }: Pa
             <p className="hub-intro" style={{ maxWidth: 820, fontSize: '1.08rem' }}>{domain.description}</p>
             <div className="cta-buttons" style={{ marginTop: 24 }}>
               <a className="btn-primary" href="#inquiry" data-analytics="cta_automation_domain_inquiry" data-service="ai">
-                자동화 가능 여부 문의
+                {priorityBrief?.label ?? '자동화 가능 여부 문의'}
               </a>
               <a className="btn-outline" href="#workflow">업무 흐름 보기</a>
+              {priorityBrief && <a className="btn-outline" href="/guide/quote/#project-brief" data-analytics="scope_to_project_brief">견적요청서 양식</a>}
             </div>
           </header>
 
@@ -185,6 +191,13 @@ export default async function AutomationDomainPage({ params: pendingParams }: Pa
               데이터 상태, 처리 건수, 예외와 승인 단계에 따라 달라지며 범위를 확인하기 전 고정 가격이나 절감률을 약속하지 않습니다.
               단계별 설명은 <Link href="/ai-automation/#process">AI 업무자동화 진행 절차</Link>에 있습니다.
             </p>
+            {priorityBrief && (
+              <div style={{ ...NOTE, marginTop: 18 }}>
+                <h3 style={{ fontSize: '1.12rem' }}>견적 상담에 필요한 정보</h3>
+                <p className="hub-intro">{priorityBrief.details}</p>
+                <a className="btn-primary" href="#inquiry" data-analytics="cta_automation_domain_inquiry" data-service="ai">{priorityBrief.label}</a>
+              </div>
+            )}
           </section>
 
           <section className="section-inner" aria-labelledby="faq-title">
@@ -217,7 +230,7 @@ export default async function AutomationDomainPage({ params: pendingParams }: Pa
               <LandingInquiryForm
                 landingSlug={`ai-automation/${domain.slug}`}
                 defaultServiceType="AI 기능·업무 자동화"
-                submitLabel="자동화 가능 여부 확인하기"
+                submitLabel={priorityBrief?.label ?? "자동화 가능 여부 확인하기"}
               />
             </div>
           </section>

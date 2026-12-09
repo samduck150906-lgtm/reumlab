@@ -205,6 +205,7 @@ export default function AiVoiceDevelopmentPage() {
                 <p className={styles.heroLead}>{AI_VOICE_LEAD}</p>
                 <p className={styles.heroBody}>{AI_VOICE_BODY}</p>
                 <p className={styles.heroSub}>{AI_VOICE_SUB_NOTE}</p>
+                <p className={styles.heroSub}>현재 전화 회선, 월 통화량, 반복 문의 유형과 예약·CRM 연동 여부를 알려주시면 초기 구축 범위와 운영비 항목을 나누어 검토합니다.</p>
 
                 <div className={styles.actions}>
                   <a className={styles.primaryButton} href="#voice-inquiry">
@@ -213,6 +214,7 @@ export default function AiVoiceDevelopmentPage() {
                   <a className={styles.secondaryButton} href="#voice-demo">
                     {HERO_CTA_SECONDARY}
                   </a>
+                  <a className={styles.secondaryButton} href="/guide/quote/#project-brief" data-analytics="scope_to_project_brief">견적요청서 양식</a>
                 </div>
 
                 <ul className={styles.featureStrip}>

@@ -81,6 +81,13 @@ export default async function AnswerTopicPage({ params: pendingParams }: Props) 
   const t = getAnswerTopic(params.topic);
   if (!t) notFound();
   const canonical = answerCanonical(t.slug);
+  const quotePrompt = t.slug === 'website'
+    ? { label: '홈페이지 제작 견적 문의', details: '회사·매장 소개, 필요한 페이지 수, 문의·예약 기능, 보유 콘텐츠와 희망 오픈일을 알려주세요.' }
+    : t.slug === 'app-development'
+      ? { label: '앱 개발 견적 문의', details: '이용자 역할, 필수 기능, 결제·예약·관리자 화면 여부, iOS·Android 출시 목표를 알려주세요.' }
+      : t.slug === 'development-outsourcing'
+        ? { label: '개발 외주 견적 문의', details: '업무 목적, 필요한 기능, 기존 자료와 희망 일정만 적어도 상담할 수 있습니다.' }
+        : null;
   const faqs = topicFaqs(t);
   const groups = keywordsByFacet(t.slug);
   // FAQPage 스키마(topicFaqs)에는 있는데 배정된 검색어가 없어 화면에 안 나오던 질문 —
@@ -135,6 +142,16 @@ export default async function AnswerTopicPage({ params: pendingParams }: Props) 
               <h2 id="answer" style={{ scrollMarginTop: 80 }}>{t.question}</h2>
               <p>{t.answer}</p>
             </aside>
+            {quotePrompt && (
+              <aside className="guide-summary" aria-label="견적 상담 준비" style={{ marginTop: 20 }}>
+                <h2 style={{ fontSize: '1.15rem' }}>견적 상담을 준비하세요</h2>
+                <p>{quotePrompt.details}</p>
+                <div className="cta-buttons" style={{ marginTop: 14 }}>
+                  <a href="/#quote-form" className="btn-primary" data-analytics="cta_answers_quote">{quotePrompt.label}</a>
+                  <a href="/guide/quote/#project-brief" className="btn-outline" data-analytics="cta_answers_brief">견적요청서 양식</a>
+                </div>
+              </aside>
+            )}
 
             <section aria-labelledby="fit" style={{ marginTop: 28 }}>
               <h2 id="fit" className="section-title" style={{ fontSize: '1.2rem' }}>름랩이 맞는 경우</h2>
@@ -277,7 +294,8 @@ export default async function AnswerTopicPage({ params: pendingParams }: Props) 
             <h2 className="section-title" style={{ fontSize: '1.15rem' }}>견적·일정이 궁금하시면</h2>
             <p className="hub-intro">가격을 선공개합니다. 30분 무료 상담으로 범위와 견적을 안내해 드립니다.</p>
             <div className="cta-buttons">
-              <a href={SITE.phoneHref} className="btn-primary" data-analytics="cta_answers_call">📞 무료 상담</a>
+              {quotePrompt && <a href="/#quote-form" className="btn-primary" data-analytics="cta_answers_quote">{quotePrompt.label}</a>}
+              <a href={SITE.phoneHref} className={quotePrompt ? "btn-outline" : "btn-primary"} data-analytics="cta_answers_call">📞 무료 상담</a>
               <a href={SITE.kakaoChannel} target="_blank" rel="noopener noreferrer" className="btn-outline" data-analytics="cta_answers_kakao">
                 💬 카카오톡 상담
               </a>

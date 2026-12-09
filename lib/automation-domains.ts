@@ -185,10 +185,9 @@ function buildDomain(seed: DomainSeed): AutomationDomain {
   if (publishMode === 'generated' && !copy) throw new Error(`Missing automation copy: ${slug} (content/automation-copy.json)`);
   const directAnswer = copy?.directAnswer ?? `${name}은 모든 화면을 무리하게 자동 조작하는 일이 아닙니다. ${tools.slice(0, 3).join(', ')}에서 데이터로 제어할 수 있는 ${tasks.slice(0, 3).join(', ')}부터 연결하고, 권한이 필요하거나 결과가 불확실한 단계는 담당자가 확인하도록 만듭니다.`;
   const constraints = [domainConstraint, '외부 서비스 권한·라이선스·개인정보 범위를 확인하고, 실패 시 중단·재처리·사람 이관 경로를 함께 설계한다.'];
-  const metadata = {
-    title: `${name} 프로그램 개발 | 반복 업무 맞춤 자동화 | 름랩`,
-    description,
-  };
+  const metadata = slug === 'academy'
+    ? { title: '학원 관리 프로그램·ERP 개발 | 출결·수납·학부모 안내 자동화 | 름랩', description: '학원 관리 프로그램과 맞춤 ERP 개발. 원생 관리, 출결 집계, 수납·미납 안내, 학부모 알림과 상담 기록의 연결 범위 및 견적을 확인하세요.' }
+    : { title: `${name} 프로그램 개발 | 반복 업무 맞춤 자동화 | 름랩`, description };
   return {
     slug,
     name,
