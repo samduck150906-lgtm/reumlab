@@ -18,6 +18,7 @@ const ROOT = path.join(__dirname, '..');
 const OUT = process.argv[2] ? path.resolve(process.argv[2]) : path.join(ROOT, 'out');
 const DOMAIN = 'https://reumlab.com';
 const DESCRIPTION_REPAIRS = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/search-description-repairs.json'), 'utf8'));
+const contact = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/business-contact.json'), 'utf8'));
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -728,12 +729,12 @@ ${PURPOSES.map((p) => `          <a href="/${p.slug}/">${esc(p.label)}</a>`).joi
       </div>
       <div>
         <h4>사업자 정보</h4>
-        <ul class="footer__info"><li><span>상호</span>이터널식스</li><li><span>대표자</span>성아름</li><li><span>사업자등록번호</span>303-28-65658</li><li><span>주소</span>경기도 화성시 동탄첨단산업1로 58, 307호</li><li><span>영업시간</span>평일 10:00–18:00</li></ul>
+        <ul class="footer__info"><li><span>상호</span>${esc(contact.legalName)}</li><li><span>대표자</span>성아름</li><li><span>사업자등록번호</span>303-28-65658</li><li><span>주소</span>${esc(contact.address)}</li><li><span>상담시간</span>${esc(contact.hours)}</li></ul>
       </div>
       <div>
         <h4>상담 · 문의</h4>
-        <ul class="footer__info"><li><span>전화</span><a href="tel:0312160905" data-cta="call" data-cta-loc="footer">031-216-0905</a></li>
-          <li><span>휴대전화</span><a href="tel:01021329894">010-2132-9894</a></li><li><span>이메일</span><a href="mailto:ceo@eternalsix.com" data-cta="email" data-cta-loc="footer">ceo@eternalsix.com</a></li></ul>
+        <ul class="footer__info"><li><span>전화</span><a href="tel:${contact.phone.replace(/\D/g, '')}" data-cta="call" data-cta-loc="footer">${esc(contact.phone)}</a></li>
+          <li><span>휴대전화</span><a href="tel:${contact.mobile.replace(/\D/g, '')}">${esc(contact.mobile)}</a></li><li><span>이메일</span><a href="mailto:ceo@eternalsix.com" data-cta="email" data-cta-loc="footer">ceo@eternalsix.com</a></li></ul>
         <a class="btn btn--primary" href="#contact" data-cta="apply" data-cta-loc="footer" style="margin-top:18px;min-height:46px;">프로젝트 상담하기</a>
       </div>
     </div>

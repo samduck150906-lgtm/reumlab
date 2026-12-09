@@ -1,5 +1,7 @@
 import PublicWebCases, { IndustryPublicWebCase } from '@/components/PublicWebCases';
 import PublicPageReview from '@/components/PublicPageReview';
+import SeoWebsiteResourceLinks from '@/components/SeoWebsiteResourceLinks';
+import { EditorialTeam } from '@/components/EditorialContent';
 import type { Metadata } from 'next';
 import Link from '@/components/SiteLink';
 import '../portfolio.css';
@@ -97,6 +99,7 @@ export default async function PortfolioDetail({ params: pendingParams }: { param
         <p className="pfd-chip">{p.chip}</p>
         <h1>{p.title} 개발 사례</h1>
         <p className="pfd-lead">{p.detail.overview}</p>
+        <EditorialTeam />
       </header>
 
       {/*
@@ -221,6 +224,12 @@ export default async function PortfolioDetail({ params: pendingParams }: { param
       </section>
 
       {p.id === 'pseo-engine' && <PublicWebCases view="programmatic" />}
+      {p.id === 'pseo-engine' && (
+        <section className="pfd-sec pfd-services">
+          <h2>검색형 홈페이지 제작과 견적</h2>
+          <SeoWebsiteResourceLinks items={['service', 'cost', 'checklist']} />
+        </section>
+      )}
       <IndustryPublicWebCase path={`/portfolio/${p.id}/`} />
 
       {/* §15 사례 → 서비스 역링크 */}

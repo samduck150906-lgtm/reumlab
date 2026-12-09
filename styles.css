@@ -686,7 +686,7 @@ br.br-pc { display: inline; }
 .footer h4, .footer .footer__heading { color: #fff; font-size: 14px; letter-spacing: 0.04em; margin-bottom: 16px; font-weight: 700; }
 .footer__info { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; font-size: 14.5px; }
 .footer__info li { display: flex; gap: 10px; line-height: 1.5; }
-.footer__info li span { color: #7b8cab; flex: none; min-width: 78px; font-weight: 600; }
+.footer__info li > span:first-child { color: #7b8cab; flex: none; min-width: 78px; font-weight: 600; }
 .footer__info a { color: #cdd6e6; font-weight: 600; }
 .footer__info a:hover { color: var(--lime); }
 .footer__bottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #7486a5; }
@@ -1330,7 +1330,7 @@ body.pm-open { overflow: hidden; }
   .pf-card2, .pf-card2__more span, .pf-filter__btn { transition: none; }
   .pf-card2:hover { transform: none; }
   /* 영상만 숨기면 어두운 빈 상자가 남으므로 같은 포스터를 배경으로 깐다 */
-  .handover__frame { background-image: url('/assets/images/cms-promo-poster.jpg'); background-size: cover; background-position: center; }
+  .handover__frame { background-image: url('/assets/images/cms-promo-poster.webp'); background-size: cover; background-position: center; }
   .handover__video { display: none; }
 }
 

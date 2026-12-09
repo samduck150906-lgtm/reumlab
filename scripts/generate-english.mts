@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { EnglishSite } from '../components/EnglishSite';
-import { ENGLISH_PAGES, LANGUAGE_PAIRS, englishUrl, englishTextExport } from '../lib/english';
+import { ENGLISH_PAGES, LANGUAGE_PAIRS, languageAlternates, englishTextExport } from '../lib/english';
 import pairs from '../content/language-pairs.json';
 
 const out=process.argv[2]??'out';
@@ -17,7 +17,7 @@ for(const page of LANGUAGE_PAIRS){
   if(pairs[page.korean as keyof typeof pairs]!==page.path)throw new Error('Language map mismatch: '+page.path);
   const file=join(out,page.korean.slice(1),'index.html');let html=readFileSync(file,'utf8');
   html=html.replace(/<link\b(?=[^>]*\bhreflang=)[^>]*>/gi,'');
-  const tags=`<link rel="alternate" hreflang="ko" href="${englishUrl(page.korean)}"/><link rel="alternate" hreflang="en" href="${englishUrl(page.path)}"/>`;
+  const tags=Object.entries(languageAlternates(page)).map(([language, url]) => `<link rel="alternate" hreflang="${language}" href="${url}"/>`).join('');
   html=html.replace('</head>',tags+'</head>');writeFileSync(file,html);
 }
 console.log(`English publication: ${ENGLISH_PAGES.length} pages, ${LANGUAGE_PAIRS.length} reciprocal language pairs`);

@@ -1,6 +1,7 @@
 import { RELATED_KEYWORDS_BY_PILLAR, mergeRelatedKeywords } from './keyword-coverage';
 import { SERVICE_ACCEPTANCE } from './service-acceptance';
 import { searchDescription } from './search-descriptions';
+import contact from '../content/business-contact.json';
 
 const SOCIAL_PROFILES = [
   { label: '네이버 플레이스', url: 'https://naver.me/FORRCoFc' },
@@ -11,10 +12,10 @@ const SOCIAL_PROFILES = [
 ] as const;
 
 export const SITE = {
-  brandName: '름랩',
+  brandName: contact.brandName,
   alternateName: 'REUMLAB',
   /** 사업자등록상 법적 상호. 마케팅 설명인 company와 구분한다(푸터 '상호' 표기·JSON-LD legalName). */
-  legalName: '이터널식스',
+  legalName: contact.legalName,
   founderOrRepresentative: '성아름',
   businessRegistrationNumber: '303-28-65658',
   canonicalOrigin: 'https://reumlab.com',
@@ -23,7 +24,7 @@ export const SITE = {
    * — og:site_name, 구조화 데이터 WebSite.name·Organization.name, title 템플릿.
    * 한국어 검색(네이버)에서 사이트명 인식의 1차 신호라 표기를 갈라 쓰면 안 된다.
    */
-  name: '름랩',
+  name: contact.brandName,
   /**
    * 영문 표기. alternateName(구조화 데이터)과 사람이 읽는 본문 문구 전용이다.
    * og:site_name 에는 쓰지 말 것 — 한때 라우트 16곳이 여기를 참조해 페이지 1,053개가
@@ -40,14 +41,15 @@ export const SITE = {
    * 브랜드 심볼을 정사각 아이콘으로 내보낸 파일을 사용한다.
    */
   logo: 'https://reumlab.com/icon-512.png',
-  phone: '031-216-0905',
+  phone: contact.phone,
   /** tel: 링크용 (하이픈 제거) */
-  phoneHref: 'tel:0312160905',
-  mobile: '010-2132-9894',
-  mobileHref: 'tel:01021329894',
-  internationalPhoneHref: 'tel:+82312160905',
-  internationalMobileHref: 'tel:+821021329894',
-  address: '경기도 화성시 동탄첨단산업1로 58, 307호',
+  phoneHref: `tel:${contact.phone.replaceAll('-', '')}`,
+  mobile: contact.mobile,
+  mobileHref: `tel:${contact.mobile.replaceAll('-', '')}`,
+  internationalPhoneHref: `tel:+82${contact.phone.replaceAll('-', '').slice(1)}`,
+  internationalMobileHref: `tel:+82${contact.mobile.replaceAll('-', '').slice(1)}`,
+  address: contact.address,
+  hours: contact.hours,
   email: 'ceo@eternalsix.com',
   /**
    * 구조화 데이터(PostalAddress)용 주소 분해 — 위 `address` 문자열과 같은 사업장 하나다.
@@ -64,8 +66,8 @@ export const SITE = {
   },
   postalCode: '18469',
   addressCountry: 'KR',
-  telephoneDisplay: '031-216-0905',
-  telephoneMachine: '+82-31-216-0905',
+  telephoneDisplay: contact.phone,
+  telephoneMachine: `+82-${contact.phone.slice(1)}`,
   areaServed: ['대한민국'],
   availableLanguage: ['ko'],
   serviceMode: '화성 동탄 사업장 및 전국 비대면 진행',
@@ -95,7 +97,7 @@ export const SITE = {
   bizNo: '303-28-65658',
   contactPoint: {
     contactType: 'customer service',
-    telephone: '031-216-0905',
+    telephone: contact.phone,
     email: 'ceo@eternalsix.com',
     areaServed: 'KR',
     availableLanguage: ['Korean'],

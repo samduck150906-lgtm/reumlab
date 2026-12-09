@@ -15,6 +15,16 @@ import terser from 'next/dist/compiled/terser/bundle.min.js';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, 'out');
 const files = ['index.html', 'styles.css', 'script.js'];
+const contact = JSON.parse(readFileSync(join(root, 'content/business-contact.json'), 'utf8'));
+
+function renderBusinessContact(html) {
+  return html.replace(/(<(?:a|span) data-business-contact="(address|hours|legalName|mobile|phone)"[^>]*>)[^<]*(<\/(?:a|span)>)/g, (_, open, key, close) => {
+    const value = contact[key];
+    const tag = open.replace(/href="tel:[^"]*"/, `href="tel:${value.replace(/\D/g, '')}"`);
+    const text = value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    return tag + text + close;
+  });
+}
 
 if (!existsSync(outDir)) {
   console.error('copy-home-assets: out/이 없습니다. next build 이후 실행하세요.');
@@ -30,7 +40,7 @@ for (const file of files) {
     process.exit(1);
   }
   if (file === 'index.html') {
-    writeFileSync(join(outDir, file), renderQuoteEntry(readFileSync(source, 'utf8')));
+    writeFileSync(join(outDir, file), renderQuoteEntry(renderBusinessContact(readFileSync(source, 'utf8'))));
   } else {
     copyFileSync(source, join(outDir, file));
   }

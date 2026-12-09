@@ -114,7 +114,7 @@ describe('verify-ai-search-page 게이트', { skip: ready ? false : 'out/ 없음
   });
 
   test('noindex 가 섞이면 실패', () => {
-    const r = withDefect(({ page }) => ({ page: page.replace('content="index, follow"', 'content="noindex, nofollow"') }));
+    const r = withDefect(({ page }) => ({ page: page.replace(/(<meta name="robots" content=")[^"]+"/, '$1noindex, nofollow"') }));
     assert.notEqual(r.code, 0);
     assert.match(r.output, /noindex/);
   });

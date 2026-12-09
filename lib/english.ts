@@ -269,7 +269,7 @@ export const ENGLISH_INDEXABLE = ENGLISH_PAGES.filter(p => !p.noindex);
 export const LANGUAGE_PAIRS = ENGLISH_PAGES.filter((p): p is EnglishPage & {korean:string} => !!p.korean);
 export const ENGLISH_SERVICES = ENGLISH_PAGES.filter(p => p.kind === 'service');
 export function languageAlternates(page: EnglishPage) {
-  return page.korean ? { ko: englishUrl(page.korean), en: englishUrl(page.path) } : {};
+  return page.korean ? { ko: englishUrl(page.korean), 'ko-KR': englishUrl(page.korean), en: englishUrl(page.path) } : {};
 }
 
 /** A navigation aid, not a ranking requirement. Only exports content visible on English pages. */
