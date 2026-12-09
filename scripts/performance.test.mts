@@ -23,7 +23,10 @@ test('Next routes load one analytics owner after LCP', () => {
 });
 
 test('large CMS video is user initiated and limited to relevant services', () => {
-  for (const path of ['index.html', 'components/ReumSalesLanding.tsx', 'components/SeoServicePage.tsx']) {
+  const home = read('index.html');
+  assert.doesNotMatch(home, /cms-promo\.mp4|handover-demo|\bedu-card\b/);
+
+  for (const path of ['components/ReumSalesLanding.tsx', 'components/SeoServicePage.tsx']) {
     const source = read(path);
     assert.doesNotMatch(source, /autoPlay|\sautoplay(?:\s|>)/);
     assert.match(source, /preload=(?:"none"|\{'none'\})/);
