@@ -25,7 +25,7 @@ export function agencyMetaDescription(description: string): string {
   return `${(at > 80 ? cut.slice(0, at) : cut).replace(/[\s·,]+$/, '')}…`;
 }
 
-export function agencyMetadata(page: AgencyPage): Metadata {
+export function agencyMetadata(page: AgencyPage, indexable = true): Metadata {
   const url = `${AGENCY_DOMAIN}${agencyHref(page)}`;
   const description = agencyMetaDescription(page.description);
   return {
@@ -33,7 +33,7 @@ export function agencyMetadata(page: AgencyPage): Metadata {
     description,
     keywords: [...page.keywordVariants],
     alternates: { canonical: url },
-    robots: { index: true, follow: true },
+    robots: { index: indexable, follow: true },
     openGraph: {
       type: 'website', locale: 'ko_KR', siteName: SITE.name, url,
       title: page.title, description,

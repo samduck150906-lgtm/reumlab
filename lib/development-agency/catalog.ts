@@ -126,10 +126,13 @@ import { solarOperatorManagementPage } from '@/content/development-agency/expand
 import { solarOperatorFieldPage } from '@/content/development-agency/expanded/root-solar-operator/field';
 import { solarOperatorAiPage } from '@/content/development-agency/expanded/root-solar-operator/ai';
 import { assertAgencyPages, type AgencyPage } from './types';
+import { readFileSync, existsSync } from 'node:fs';
+import { decidePseoReleases } from '@/lib/seo-quality-gate';
+import { agencyReleaseCandidates } from '@/content/development-agency/publishing-releases';
 
 // This explicit registry contains completed manuscripts only. The build queue
 // is a planning report, never a source of placeholder or indexable pages.
-export const agencyPages: readonly AgencyPage[] = [
+export const legacyAgencyPages: readonly AgencyPage[] = [
   cmsPage, multilingualPage, headlessWordPressPage,
   serverMigrationPage, codeAuditPage,
   ...appIntegrationPages, ...businessSystemPages,
@@ -237,4 +240,12 @@ export const agencyPages: readonly AgencyPage[] = [
   ...expandedAgencyPages,
 ];
 export { agencyHub };
+const clockFile = '.output/pseo-build-at.txt';
+const buildClock = process.env.NODE_ENV !== 'development' && existsSync(clockFile)
+  ? new Date(readFileSync(clockFile, 'utf8').trim())
+  : new Date();
+export const agencyReleaseDecisions = decidePseoReleases([agencyHub, ...legacyAgencyPages], agencyReleaseCandidates, buildClock);
+export const publishedAgencyReleases = agencyReleaseDecisions.filter(item => item.status === 'published').map(item => item.page);
+export const agencyReviewPages = agencyReleaseDecisions.filter(item => item.status === 'noindex').map(item => item.page);
+export const agencyPages: readonly AgencyPage[] = [...legacyAgencyPages, ...publishedAgencyReleases];
 assertAgencyPages([agencyHub, ...agencyPages]);

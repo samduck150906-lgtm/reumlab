@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import AgencyArticle from '@/components/development-agency/AgencyArticle';
 import AgencyCategoryHub from '@/components/development-agency/AgencyCategoryHub';
-import { agencyPages } from '@/lib/development-agency/catalog';
+import { agencyPages, agencyReviewPages } from '@/lib/development-agency/catalog';
 import { AGENCY_CATEGORIES, agencyCategory, agencyCategoryHref } from '@/lib/development-agency/categories';
 import { agencyMetadata } from '@/lib/development-agency/metadata';
 import { AGENCY_DOMAIN, agencySlugFromSegments } from '@/lib/development-agency/types';
@@ -16,7 +16,7 @@ export function generateStaticParams() {
   return [
     // 범위별 하위 허브 — /development-agency/<key>/ (lib/development-agency/categories.ts)
     ...AGENCY_CATEGORIES.map((c) => ({ segments: [c.key] })),
-    ...agencyPages.map((page) => ({ segments: page.slug.split('/') })),
+    ...[...agencyPages, ...agencyReviewPages].map((page) => ({ segments: page.slug.split('/') })),
   ];
 }
 
@@ -24,9 +24,15 @@ function findCategory(segments: string[]) {
   return segments.length === 1 ? agencyCategory(segments[0]) : undefined;
 }
 
+const liveBySlug = new Map(agencyPages.map(page => [page.slug, page]));
+const reviewBySlug = new Map(agencyReviewPages.map(page => [page.slug, page]));
 function findPage(segments: string[]) {
   const slug = agencySlugFromSegments(segments);
-  return agencyPages.find((page) => page.slug === slug);
+  if (!slug) return undefined;
+  const page = liveBySlug.get(slug);
+  if (page) return { page, indexable: true };
+  const review = reviewBySlug.get(slug);
+  return review ? { page: review, indexable: false } : undefined;
 }
 
 export async function generateMetadata({ params: pendingParams }: Props): Promise<Metadata> {
@@ -47,16 +53,23 @@ export async function generateMetadata({ params: pendingParams }: Props): Promis
       twitter: { card: 'summary_large_image', title: category.title, description: category.description, images: [SITE.defaultOgImage] },
     };
   }
-  const page = findPage(params.segments);
-  if (!page) notFound();
-  return agencyMetadata(page);
+  const result = findPage(params.segments);
+  if (!result) notFound();
+  return agencyMetadata(result.page, result.indexable);
 }
 
 export default async function DevelopmentAgencyPage({ params: pendingParams }: Props) {
   const params = await pendingParams;
   const category = findCategory(params.segments);
   if (category) return <AgencyCategoryHub category={category} />;
-  const page = findPage(params.segments);
-  if (!page) notFound();
-  return <AgencyArticle page={page} />;
+  const result = findPage(params.segments);
+  if (!result) notFound();
+  if (!result.indexable) {
+    const parent = agencyCategory(result.page.release!.parentHubSlug);
+    return <main className="dynamic-page">
+      <h1>공개 내용을 검수하고 있습니다</h1>
+      <p><a href={parent ? agencyCategoryHref(parent) : '/development-agency/'}>개발 범위 안내에서 관련 자료 확인하기</a></p>
+    </main>;
+  }
+  return <AgencyArticle page={result.page} />;
 }
