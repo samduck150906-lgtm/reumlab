@@ -88,12 +88,22 @@ export default async function WebsiteIndustryPage({ params: pendingParams }: Pro
   const seoWebsiteProfile = getSeoWebsiteIndustryByExistingSlug(d.slug);
   const serviceSlug = WEBSITE_SERVICE_FAMILY[d.slug];
   const relatedService = serviceSlug ? getIndustry(serviceSlug) : undefined;
-  const quoteLabels: Partial<Record<string, string>> = {
-    cheongsoeobche: '청소업체 홈페이지 견적 문의',
-    kwigseobiseu: '퀵서비스 홈페이지 견적 문의',
-    banchangage: '반찬가게 홈페이지 견적 문의',
-  };
-  const quoteLabel = quoteLabels[d.slug];
+  const hasScopeTable = websiteDecision(d.slug)?.inSitemap === true;
+  const showQuote = hasScopeTable || ['cheongsoeobche', 'kwigseobiseu', 'banchangage'].includes(d.slug);
+  const scopeRows = [
+    {
+      label: '제작 전에 준비할 사진·자료',
+      detail: `${c.editorial.materials} 자료를 준비합니다. 공개 권한이 확인된 실제 자료만 쓰고, 부족한 사진은 촬영할 대상부터 정합니다.`,
+    },
+    {
+      label: '운영자가 갱신할 정보',
+      detail: `수정 대상은 ${c.editorial.maintain}입니다. 항목별 담당자와 갱신 시점을 정하고, 바뀐 조건이 소개·문의 안내에도 함께 반영되게 구성합니다.`,
+    },
+    {
+      label: '소개 홈페이지와 업무 시스템의 범위',
+      detail: `${c.editorial.system} 기능은 사용자 권한·데이터·업무 규칙이 필요한 별도 구축 범위입니다. 홈페이지 기본 패키지에 포함되지 않으며, 기존 서비스로 연결할지 별도 화면을 만들지 정한 뒤 비용을 구분합니다.`,
+    },
+  ];
 
   return (
     <>
@@ -134,9 +144,9 @@ export default async function WebsiteIndustryPage({ params: pendingParams }: Pro
             <p className="hub-intro">{c.why}</p>
 
             <div className="cta-buttons" style={{ marginTop: 24 }}>
-              {quoteLabel && (
+              {showQuote && (
                 <a href="/#quote-form" data-seo-open-form className="btn-primary" data-analytics="cta_website_quote">
-                  {quoteLabel}
+                  {d.ko} 홈페이지 견적 문의
                 </a>
               )}
               <a href={SITE.phoneHref} className="btn-primary" data-analytics="cta_website_call">
@@ -181,21 +191,30 @@ export default async function WebsiteIndustryPage({ params: pendingParams }: Pro
             <p className="hub-intro">{c.pitfalls}</p>
           </div>
 
-          <div className="section-inner" style={{ paddingTop: 8 }}>
-            <h2 className="section-title" style={{ fontSize: '1.3rem' }}>제작 전에 준비할 사진·자료</h2>
-            {/* 자료 공개 권한·첨부 문서 같은 공통 원칙은 /website/ 허브 "모든 업종에 공통인 제작 원칙"에 한 번만 적는다 */}
-            <p className="hub-intro">{c.editorial.materials} 자료를 준비합니다. 공개 권한이 확인된 실제 자료만 쓰고, 부족한 사진은 촬영할 대상부터 정합니다.</p>
-          </div>
-
-          <div className="section-inner" style={{ paddingTop: 8 }}>
-            <h2 className="section-title" style={{ fontSize: '1.3rem' }}>운영자가 갱신할 정보</h2>
-            <p className="hub-intro">수정 대상은 {c.editorial.maintain}입니다. 항목별 담당자와 갱신 시점을 정하고, 바뀐 조건이 소개·문의 안내에도 함께 반영되게 구성합니다.</p>
-          </div>
-
-          <div className="section-inner" style={{ paddingTop: 8 }}>
-            <h2 className="section-title" style={{ fontSize: '1.3rem' }}>소개 홈페이지와 업무 시스템의 범위</h2>
-            <p className="hub-intro">{c.editorial.system} 기능은 사용자 권한·데이터·업무 규칙이 필요한 별도 구축 범위입니다. 홈페이지 기본 패키지에 포함되지 않으며, 기존 서비스로 연결할지 별도 화면을 만들지 정한 뒤 비용을 구분합니다.</p>
-          </div>
+          {hasScopeTable ? (
+            <section className="section-inner" aria-labelledby="website-scope-heading" style={{ paddingTop: 8 }}>
+              <h2 id="website-scope-heading" className="section-title" style={{ fontSize: '1.3rem' }}>견적서에서 비교할 제작 범위</h2>
+              <div className="guide-table-wrap" role="region" aria-labelledby="website-scope-heading" tabIndex={0}>
+                <table className="guide-table" data-website-scope-table>
+                  <caption>{d.ko} 홈페이지의 자료 준비·운영·별도 개발 범위</caption>
+                  <thead><tr><th scope="col">확인 항목</th><th scope="col">견적에 적을 내용</th></tr></thead>
+                  <tbody>
+                    {scopeRows.map(({ label, detail }) => (
+                      <tr key={label}><th scope="row">{label}</th><td>{detail}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="hub-intro" style={{ marginTop: 12 }}>
+                <Link href="/guide/quote/#compare-two-estimates">같은 검수 조건으로 두 업체 견적 비교하기</Link>
+              </p>
+            </section>
+          ) : scopeRows.map(({ label, detail }) => (
+            <div key={label} className="section-inner" style={{ paddingTop: 8 }}>
+              <h2 className="section-title" style={{ fontSize: '1.3rem' }}>{label}</h2>
+              <p className="hub-intro">{detail}</p>
+            </div>
+          ))}
 
           {seoWebsiteProfile ? <SeoWebsiteIndustryEnhancement profile={seoWebsiteProfile} /> : null}
 
