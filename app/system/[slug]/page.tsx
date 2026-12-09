@@ -118,6 +118,9 @@ export default async function SystemPage({ params: pendingParams }: Props) {
               {s.slug === 'subscription-delivery' && (
                 <a href="/#quote-form" data-seo-open-form className="btn-primary" data-analytics="cta_system_subscription_quote">정기배송 시스템 견적 문의</a>
               )}
+              {s.slug === 'qr-order' && (
+                <a href="/#quote-form" data-seo-open-form className="btn-primary" data-analytics="cta_system_qr_order_quote">QR 주문 시스템 견적 문의</a>
+              )}
               <a href={SITE.phoneHref} className="btn-primary" data-analytics="cta_system_call">
                 📞 {SITE.phone} · 만들 수 있는지부터 확인
               </a>

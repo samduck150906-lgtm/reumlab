@@ -97,6 +97,11 @@ export default function HubPage({ hubSlug }) {
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
             {bodyText || `${hub.ko} 관련 키워드별 상담 페이지를 모았습니다. 원하는 항목에서 바로 견적·상담을 받아 보세요.`}
           </p>
+          {hubSlug === 'suwon-app-dev' && (
+            <Link href="/app-development/suwon/" className="mt-5 inline-block font-semibold text-white underline underline-offset-4">
+              수원 앱개발 서비스·제작 비용 안내
+            </Link>
+          )}
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <a href={tel} className="inline-flex items-center gap-2 rounded-xl bg-accent-deep px-7 py-4 text-base font-bold text-white shadow-lg transition-all hover:bg-accent-darker">
               📞 {site.tel} 전화 상담

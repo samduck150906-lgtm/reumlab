@@ -74,13 +74,20 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
   const quoteLabels: Readonly<Record<string, string>> = {
     'party-room': '파티룸 예약·결제 앱 견적 문의',
     'cooking-class': '쿠킹클래스 예약 앱 견적 문의',
+    grocery: '동네마트 장보기 앱 견적 문의',
+    dental: '치과 예약·문진 앱 견적 문의',
+    'music-academy': '음악학원 예약·출결 앱 견적 문의',
   };
   const quoteLabel = quoteLabels[ind.slug];
-  const quoteLink = quoteLabel && (
+  const quoteLink = ['party-room', 'cooking-class'].includes(ind.slug) ? (
     <a className="btn-primary" href={`/?quote=${ind.slug}#quote-form`} data-analytics="cta_industry_quote">
       {quoteLabel}
     </a>
-  );
+  ) : quoteLabel ? (
+    <a className="btn-primary" href="/#quote-form" data-seo-open-form data-analytics="cta_industry_quote">
+      {quoteLabel}
+    </a>
+  ) : null;
 
   return (
     <>
@@ -112,6 +119,18 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
               핵심 기능: {ind.coreFeatures}
             </p>
             <p className="hub-intro">{ind.intro}</p>
+            {ind.slug === 'party-room' && (
+              <p className="hub-intro">
+                네이버 예약·전화 문의를 이미 받고 있다면 한 공간의 예약 시간을 어디에서 확정할지 먼저 정하세요.
+                청소 시간과 보증금 반환 규칙까지 포함해 <Link href="/cost/party-room/">파티룸 예약 앱 견적 기준</Link>을 비교할 수 있습니다.
+              </p>
+            )}
+            {ind.slug === 'cooking-class' && (
+              <p className="hub-intro">
+                견적을 받기 전 회차당 정원과 최소 진행 인원, 신청 마감일, 재료 준비 뒤 취소 기준을 정하세요.
+                최소 인원 미달 시 대체 회차로 옮길지와 예약금을 어떤 방식으로 환불할지도 관리자 화면 범위를 결정합니다.
+              </p>
+            )}
             <p className="hub-intro" style={{ marginTop: 12, fontSize: '0.95rem', color: 'var(--muted, #667085)', borderLeft: '3px solid var(--green)', paddingLeft: 12 }}>
               {operatorNote(ind.slug)}
             </p>
