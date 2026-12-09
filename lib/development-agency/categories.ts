@@ -1,4 +1,4 @@
-import { agencyPages } from './catalog';
+import { agencyPages, agencyReleaseDecisions } from './catalog';
 import type { AgencyPage } from './types';
 import { AGENCY_BASE } from './types';
 
@@ -113,6 +113,9 @@ export const AGENCY_CATEGORIES: readonly AgencyCategory[] = [
 ];
 
 const BY_KEY = new Map(AGENCY_CATEGORIES.map((c) => [c.key, c]));
+for (const { page } of agencyReleaseDecisions) {
+  if (!BY_KEY.has(page.release.parentHubSlug)) throw new Error(`Unknown pSEO hub: ${page.release.parentHubSlug}`);
+}
 
 export function agencyCategory(key: string): AgencyCategory | undefined {
   return BY_KEY.get(key);

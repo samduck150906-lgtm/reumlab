@@ -1,5 +1,7 @@
 import { IndustryPublicWebCase } from '@/components/PublicWebCases';
+import { EditorialByline } from '@/components/EditorialContent';
 import PublicPageReview from '@/components/PublicPageReview';
+import ReleaseChecklist from './ReleaseChecklist';
 import type { AgencyPage } from '@/lib/development-agency/types';
 import { AGENCY_BASE, AGENCY_DOMAIN, agencyHref } from '@/lib/development-agency/types';
 import { SITE } from '@/lib/seo';
@@ -21,13 +23,15 @@ export default function AgencyArticle({ page, directory }: { page: AgencyPage; d
   const uncategorized = directory ? [...AGENCY_UNCATEGORIZED].sort((a, b) => a.primaryKeyword.localeCompare(b.primaryKeyword, 'ko')) : [];
   const category = isHub ? undefined : agencyCategoryOf(page);
   const canonical = `${AGENCY_DOMAIN}${agencyHref(page)}`;
+  const publishedAt = page.release?.publishedAt.slice(0, 10);
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical,
-        name: page.h1, description: page.description, inLanguage: 'ko-KR',
+        name: page.h1, description: publishedAt ? page.summary : page.description, inLanguage: 'ko-KR',
         dateModified: page.updatedAt,
+        ...(publishedAt && { datePublished: publishedAt, author: { '@id': `${AGENCY_DOMAIN}/#organization` } }),
         isPartOf: { '@id': `${AGENCY_DOMAIN}/#website` },
         about: { '@id': `${canonical}#service` },
         breadcrumb: { '@id': `${canonical}#breadcrumb` },
@@ -61,7 +65,7 @@ export default function AgencyArticle({ page, directory }: { page: AgencyPage; d
       <AgencyContactVisibility pageKey={page.slug} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, '\\u003c') }} />
       <a href="#agency-main" className={styles.skip}>본문으로 이동</a>
-      <main id="agency-main" tabIndex={-1} className={styles.page}>
+      <main id="agency-main" tabIndex={-1} className={styles.page} data-pseo-article={publishedAt ? '' : undefined}>
         <header id="agency-hero" className={styles.hero}>
           <nav aria-label="현재 위치" className={styles.breadcrumb}>
             <a href="/">름랩</a><span aria-hidden="true">/</span>
@@ -69,6 +73,7 @@ export default function AgencyArticle({ page, directory }: { page: AgencyPage; d
           </nav>
           <p className={styles.eyebrow}>개발사 름랩 · {page.serviceAxis} 개발 범위</p>
           <h1>{page.h1}</h1>
+          {publishedAt && <EditorialByline publishedAt={publishedAt} updatedAt={page.updatedAt} reviewedAt={page.release?.reviewedAt} showProfile />}
           <p id="scope-summary" className={styles.summary}>{page.summary}</p>
           <div className={styles.actions}>
             <a href="/#contact" data-seo-open-form data-cta-type="form" data-analytics="agency_hero_inquiry" className={styles.primary}>필요한 개발 범위 상담하기</a>
@@ -85,7 +90,8 @@ export default function AgencyArticle({ page, directory }: { page: AgencyPage; d
                 {!isHub && <li><a href="#agency-scope">름랩이 맡는 개발 범위</a></li>}
                 {page.sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.heading}</a></li>)}
                 {page.acceptanceExamples && <li><a href="#agency-acceptance">검수 시나리오 예시</a></li>}
-                <li><a href="#public-page-review">공개 근거와 적용 조건</a></li>
+                {page.release ? <li><a href="#agency-release-checklist">배포 검수 체크리스트</a></li>
+                  : <li><a href="#public-page-review">공개 근거와 적용 조건</a></li>}
                 {page.evidenceSources.length > 0 && <li><a href="#agency-sources">설계 전 확인할 공식 자료</a></li>}
                 <li><a href="#agency-faq">자주 묻는 질문</a></li>
                 <li><a href="#agency-related">함께 검토할 개발 범위</a></li>
@@ -93,6 +99,10 @@ export default function AgencyArticle({ page, directory }: { page: AgencyPage; d
             </nav>
           </aside>
           <article className={styles.article} aria-label={page.h1}>
+            {page.release && <section id="agency-release-checklist" className={styles.section}>
+              <h2>배포 검수 체크리스트</h2>
+              <ReleaseChecklist items={page.release.checklist} />
+            </section>}
             {directory && <section id="agency-directory" className={styles.section}>
               <h2>업무별 개발 범위 찾기</h2>
               <p>개발 범위를 먼저 고르고, 그 안에서 업종을 찾으세요. 각 범위 안내에 업종별 상세 {directory.length - uncategorized.length}건이 나뉘어 있고, 상세마다 필요한 자료와 역할, 실패 상황, 검수·인수 항목을 확인할 수 있습니다.</p>

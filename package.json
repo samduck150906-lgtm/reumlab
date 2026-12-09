@@ -61,6 +61,8 @@
     "neo:verify:canonical": "node scripts/verify-sitemap.mjs",
     "neo:verify:sitemap": "node scripts/verify-sitemap.mjs",
     "neo:verify:rss": "node scripts/verify-naver.mjs",
+    "pseo:plan": "tsx scripts/development-agency/plan-pseo-release.mts",
+    "pseo:build": "npm run pseo:plan && npm run build",
     "neo:verify:indexnow": "node scripts/verify-indexnow-config.mjs",
     "neo:verify:entities": "tsx scripts/verify-entities.mts",
     "neo:verify:schema": "node scripts/qa-final.mjs",

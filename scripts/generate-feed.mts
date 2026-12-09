@@ -8,6 +8,8 @@ import { BLOG_POSTS, blogCanonical, blogShouldIndex } from '../lib/blog-posts';
 import { GUIDES, guideCanonical, guideDecision } from '../lib/guides';
 import { COMPARES, compareCanonical, compareDecision } from '../lib/compare';
 import { SEO_WEBSITE_GUIDES } from '../lib/seo-website';
+import { publishedAgencyReleases } from '../lib/development-agency/catalog';
+import { agencyHref } from '../lib/development-agency/types';
 import { RSS_URL } from '../lib/naver-publishing';
 import { articleForFeed, escapeXml, cdata, validContentDate, compareFeedRecency } from './lib/feed-content.mjs';
 
@@ -16,6 +18,10 @@ const items = [
   ...GUIDES.filter(g => guideDecision(g.slug)?.inSitemap).map(g => ({ ...g, link: guideCanonical(g.slug) })),
   ...COMPARES.filter(c => compareDecision(c.slug)?.inSitemap).map(c => ({ ...c, link: compareCanonical(c.slug) })),
   ...SEO_WEBSITE_GUIDES.map(guide => ({ ...guide, link: guide.canonical })),
+  ...publishedAgencyReleases.map(page => ({
+    title: page.title, link: SITE.domain + agencyHref(page), publishedAt: page.release.publishedAt.slice(0, 10),
+    updatedAt: page.updatedAt, scheduledAt: page.release.publishedAt,
+  })),
 ].sort(compareFeedRecency);
 const seen = new Set<string>();
 const reports: object[] = [];
@@ -25,17 +31,19 @@ const itemXml = items.filter(it => {
   seen.add(it.link);
   return true;
 }).slice(0, 100).map(it => {
-  const published = validContentDate(it.publishedAt);
+  const isPseo = 'scheduledAt' in it;
+  const published = isPseo ? new Date(it.scheduledAt) : validContentDate(it.publishedAt);
   const modified = validContentDate('updatedAt' in it && it.updatedAt ? it.updatedAt : it.publishedAt);
-  if (modified < published) throw new Error(`Modification predates publication: ${it.link}`);
+  if (!isPseo && modified < published) throw new Error(`Modification predates publication: ${it.link}`);
   const path = join('out', decodeURIComponent(new URL(it.link).pathname), 'index.html');
   const page = parse(readFileSync(path, 'utf8'));
   const reviewDate = page.querySelector('main article .public-page-review')?.getAttribute('data-reviewed-at');
-  const articleModified = reviewDate ? new Date(Math.max(modified.getTime(), validContentDate(reviewDate).getTime())) : modified;
+  const articleModified = new Date(Math.max(modified.getTime(), published.getTime(),
+    ...(reviewDate ? [validContentDate(reviewDate).getTime()] : [])));
   dates.push(articleModified);
   if (page.querySelector('link[rel="canonical"]')?.getAttribute('href') !== it.link) throw new Error(`Feed canonical mismatch: ${it.link}`);
   if (page.querySelectorAll('meta[name="robots"]').some(m => /noindex/i.test(m.getAttribute('content') || ''))) throw new Error(`Feed contains noindex URL: ${it.link}`);
-  const html = articleForFeed(page, it.link);
+  const html = articleForFeed(page, it.link, isPseo ? 'main[data-pseo-article]' : undefined);
   if (page.querySelector('main .public-page-review') && !html.includes('class="public-page-review"')) {
     throw new Error(`RSS omitted the page review section: ${it.link}`);
   }

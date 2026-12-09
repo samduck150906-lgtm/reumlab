@@ -11,6 +11,8 @@ import { readSitemapLocs } from './read-sitemap.mjs';
 const out = 'out';
 nextEnv.loadEnvConfig(process.cwd());
 const verification = `<meta name="naver-site-verification" content="${naverVerification()}"/>`;
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+if (googleVerification && !/^[A-Za-z0-9_-]+$/.test(googleVerification)) throw new Error('Invalid Google verification tag');
 const feed = `<link rel="alternate" type="application/rss+xml" title="${SITE.name} ${SITE.nameEn} RSS" href="${RSS_URL}"/>`;
 const files = (await readdir(out, { withFileTypes: true, recursive: true }))
   .filter((entry) => entry.isFile() && /\.html$/i.test(entry.name))
@@ -61,7 +63,9 @@ for (let index = 0; index < files.length; index += 24) {
     const html = await readFile(file, 'utf8');
     const next = html.replace(/(<head\b[^>]*>)([\s\S]*?)(<\/head>)/i, (_match, open, head, close) => {
       const owned = setTag(head, /<meta\b(?=[^>]*\bname=["']naver-site-verification["'])[^>]*>/gi, verification);
-      const linked = setTag(owned, /<link\b(?=[^>]*\btype=["']application\/rss\+xml["'])[^>]*>/gi, feed);
+      const verified = googleVerification ? setTag(owned, /<meta\b(?=[^>]*\bname=["']google-site-verification["'])[^>]*>/gi,
+        `<meta name="google-site-verification" content="${googleVerification}"/>`) : owned;
+      const linked = setTag(verified, /<link\b(?=[^>]*\btype=["']application\/rss\+xml["'])[^>]*>/gi, feed);
       if (!canonical) return `${open}${linked}${close}`;
       const updated = publishSearchPreview(linked, canonical);
       published++;

@@ -17,11 +17,12 @@ export function compareFeedRecency(a, b) {
   };
   return revised(b) - revised(a) || b.publishedAt.localeCompare(a.publishedAt) || a.link.localeCompare(b.link);
 }
-export function articleForFeed(page, canonical) {
-  const source = page.querySelector('main article');
+export function articleForFeed(page, canonical, selector = 'main article') {
+  const source = page.querySelector(selector);
   if (!source) throw new Error(`Missing rendered article: ${canonical}`);
   const article = parse(source.outerHTML);
   article.querySelectorAll('script,style').forEach(node => node.remove());
+  if (selector === 'main[data-pseo-article]') article.querySelectorAll('input').forEach(node => node.remove());
   article.querySelectorAll('*').forEach(node => {
     for (const attribute of ['href', 'src', 'poster']) {
       const value = node.getAttribute(attribute);

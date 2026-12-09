@@ -9,6 +9,9 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(__dirname, '..', 'public');
+const buildOutput = path.join(__dirname, '..', '.output');
+fs.mkdirSync(buildOutput, { recursive: true });
+fs.writeFileSync(path.join(buildOutput, 'pseo-build-at.txt'), new Date().toISOString() + '\n');
 
 const removeIfExists = (p) => {
   if (fs.existsSync(p)) {

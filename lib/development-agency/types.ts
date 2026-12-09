@@ -1,3 +1,5 @@
+import type { PseoRelease } from '@/types/pseo';
+
 export type TextList = readonly [string, ...string[]];
 export type ContentField =
   | 'audience' | 'actualProblems' | 'userRoles' | 'workflows'
@@ -30,6 +32,7 @@ export interface AgencyPage extends Record<ContentField, TextList> {
   h1: string;
   summary: string;
   updatedAt: string;
+  release?: PseoRelease;
   acceptanceExamples?: {
     intro: string;
     rows: readonly { scenario: string; input: string; expected: string }[];

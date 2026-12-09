@@ -51,14 +51,17 @@ test('every canonical sitemap URL, including the separate agency sitemap, is rea
     for (const url of baseline.urls) assert.ok(urls.has(url), `protected URL missing: ${url}`);
   }
   assert.ok(indexable.has('/'), 'home must be self-canonical, indexable and followable');
-  const reached = new Set(['/']);
+  const reached = new Map([['/', 0]]);
   const queue = ['/'];
   for (let i = 0; i < queue.length; i++) {
     for (const route of graph.get(queue[i]) ?? []) {
       if (reached.has(route) || !indexable.has(route)) continue;
-      reached.add(route); queue.push(route);
+      reached.set(route, reached.get(queue[i])! + 1); queue.push(route);
     }
   }
   const missing = [...urls].filter(url => !reached.has(normalize(url)));
   assert.equal(missing.length, 0, `${missing.length} sitemap URLs lack an indexable path from home: ${missing.slice(0, 3).join(', ')}`);
+  const agency = [...urls].map(normalize).filter(route => route.startsWith('/development-agency/'));
+  const deep = agency.filter(route => (reached.get(route) ?? Infinity) > 3);
+  assert.equal(deep.length, 0, `Agency sitemap routes deeper than 3 clicks: ${deep.slice(0, 10).join(', ')}`);
 });
