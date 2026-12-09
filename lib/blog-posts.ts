@@ -15,6 +15,7 @@ export interface BlogPost {
    * 필요하면 나눌 수 있게 열어 둔다. lib/guides.ts 의 title/h1 분리와 같은 방식이다.
    */
   h1?: string;
+  answer?: string;
   description: string;
   /** Existing compact card copy remains stable when the search summary is edited. */
   listingDescription?: string;
@@ -240,11 +241,12 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'gym-membership-app',
     title: '헬스장·필라테스 회원관리 앱: 회원권·PT·자동결제·출석 한 번에',
+    answer: '헬스장과 필라테스의 회원관리 앱은 회원권 유효기간, 출석, PT나 수업의 잔여 회차를 한눈에 확인할 수 있게 만드는 것부터 시작합니다. 환불·휴회·회차 정정 규칙과 열람 권한을 정한 뒤 예약과 결제 범위를 추가하면 견적을 나눠 비교할 수 있습니다.',
     description:
       '헬스장·필라테스·PT샵을 위한 회원관리 앱 제작 가이드. 회원권·PT 횟수 관리, 출석 체크, 자동 정기결제, 만료·재등록 알림까지 핵심 기능과 비용을 정리했습니다.',
     keywords: ['헬스장 앱 제작', '필라테스 앱', '회원관리 앱', 'PT 관리 앱', '헬스장 회원권 앱', '동탄 헬스장 앱'],
     publishedAt: '2026-06-25',
-    updatedAt: '2026-10-20',
+    updatedAt: '2026-12-09',
     readingMinutes: 7,
     paragraphs: [],
     htmlBody: `<p>헬스장·필라테스·PT샵 앱을 계획할 때는 회원권·PT 횟수·출석·결제·만료 정보를 어떤 규칙으로 연결할지 정해야 합니다. 수기 장부나 엑셀로 하면 만료 회원을 놓치고 재등록 타이밍을 잃기 쉽습니다. 이 글에서는 회원관리를 앱으로 옮길 때 매출로 이어지는 핵심 기능과 제작 비용·기간을 정리합니다.</p>

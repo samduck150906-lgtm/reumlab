@@ -104,7 +104,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const page of [...SEO_WEBSITE_PAGES, ...SEO_WEBSITE_GUIDES]) {
     out.push({
       url: page.canonical,
-      lastModified: seoWebsiteMod,
+      lastModified: 'publishedAt' in page ? new Date(page.updatedAt || page.publishedAt) : seoWebsiteMod,
       changeFrequency: page.slug === '' ? 'monthly' : 'yearly',
       priority: page.slug === '' ? 0.86 : page.pageId.startsWith('GUIDE_') ? 0.68 : 0.76,
     });
@@ -193,7 +193,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (!blogShouldIndex(b.slug)) continue; // 얇은·중복 글은 사이트맵 제외
     out.push({
       url: blogCanonical(b.slug),
-      lastModified: new Date(b.publishedAt),
+      lastModified: new Date(b.updatedAt || b.publishedAt),
       changeFrequency: 'monthly',
       priority: 0.68,
     });

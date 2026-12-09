@@ -7,12 +7,15 @@ import { SITE } from '../lib/seo';
 import { BLOG_POSTS, blogCanonical, blogShouldIndex } from '../lib/blog-posts';
 import { GUIDES, guideCanonical, guideDecision } from '../lib/guides';
 import { COMPARES, compareCanonical, compareDecision } from '../lib/compare';
+import { SEO_WEBSITE_GUIDES } from '../lib/seo-website';
+import { RSS_URL } from '../lib/naver-publishing';
 import { articleForFeed, escapeXml, cdata, validContentDate, compareFeedRecency } from './lib/feed-content.mjs';
 
 const items = [
   ...BLOG_POSTS.filter(b => blogShouldIndex(b.slug)).map(b => ({ ...b, link: blogCanonical(b.slug) })),
   ...GUIDES.filter(g => guideDecision(g.slug)?.inSitemap).map(g => ({ ...g, link: guideCanonical(g.slug) })),
   ...COMPARES.filter(c => compareDecision(c.slug)?.inSitemap).map(c => ({ ...c, link: compareCanonical(c.slug) })),
+  ...SEO_WEBSITE_GUIDES.map(guide => ({ ...guide, link: guide.canonical })),
 ].sort(compareFeedRecency);
 const seen = new Set<string>();
 const reports: object[] = [];
@@ -43,6 +46,7 @@ const itemXml = items.filter(it => {
       <description>${cdata(html)}</description>
       <content:encoded>${cdata(html)}</content:encoded>
       <pubDate>${published.toUTCString()}</pubDate>
+      <atom:updated>${articleModified.toISOString()}</atom:updated>
       <guid isPermaLink="true">${escapeXml(it.link)}</guid>
     </item>`;
 }).join('\n');
@@ -56,14 +60,16 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
     <description>${escapeXml('앱개발 비용·MVP·Flutter·홈페이지 제작 등 비전공 대표를 위한 실무 칼럼과 가이드.')}</description>
     <language>ko-KR</language>
     <lastBuildDate>${latest.toUTCString()}</lastBuildDate>
-    <atom:link href="${SITE.domain}/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="${RSS_URL}" rel="self" type="application/rss+xml"/>
 ${itemXml}
   </channel>
 </rss>
 `;
 const bytes = Buffer.byteLength(xml);
 if (bytes >= 10_000_000) throw new Error(`RSS exceeds Naver under-10MB limit: ${bytes}`);
-for (const directory of ['public', 'out']) writeFileSync(join(directory, 'feed.xml'), xml, 'utf8');
+for (const directory of ['public', 'out']) {
+  for (const filename of ['feed.xml', 'rss.xml']) writeFileSync(join(directory, filename), xml, 'utf8');
+}
 mkdirSync('docs/execution-20261020', { recursive: true });
 writeFileSync('docs/execution-20261020/feed-verification.json', JSON.stringify({
   checkedAt: new Date().toISOString(), sourceGuidance: 'https://searchadvisor.naver.com/guide/request-feed',
@@ -71,4 +77,4 @@ writeFileSync('docs/execution-20261020/feed-verification.json', JSON.stringify({
   generation: 'Complete rendered article; scripts/styles removed; URLs absolute; dates from content, never build time.',
   xmlParserValidation: 'Run scripts/verify-feed.ps1 after generation.', articles: reports,
 }, null, 2) + '\n');
-console.log(`✓ RSS: ${reports.length} complete articles · ${bytes} bytes · public/feed.xml + out/feed.xml`);
+console.log(`✓ RSS: ${reports.length} complete articles · ${bytes} bytes · rss.xml and compatible feed.xml`);

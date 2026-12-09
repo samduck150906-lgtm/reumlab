@@ -22,6 +22,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { NAVER_HOME_LINK_PATHS } from './naver-priority.mjs';
+import { readSitemapLocs } from './read-sitemap.mjs';
 
 const OUT = process.argv[2] || 'out';
 const DOMAIN = 'https://reumlab.com';
@@ -73,6 +74,7 @@ for (const p of pages) {
   if (found.length > 1) {
     add(fail, 'verify', `naver-site-verification ${found.length}개 중복: ${p.pathname}`);
   }
+  if (found.length === 0) add(fail, 'verify', `소유 확인 태그 없음: ${p.pathname}`);
   if (p.pathname === '/' && found.length === 1) rootVerified = true;
 }
 // 네이버 meta 방식은 루트 문서 하나만 검사한다. 하위 페이지에 없는 것은 문제가 아니다.
@@ -154,6 +156,9 @@ const OG_REQUIRED = ['og:type', 'og:locale', 'og:site_name', 'og:url', 'og:title
 /** 본문 최소 글자수 — 이보다 짧으면 껍데기만 나간 것으로 본다 */
 const MIN_BODY = 600;
 let thin = 0, noH1 = 0, multiH1 = 0, noLinks = 0, ogMissing = 0, badLang = 0;
+const sitemap = new Set(readSitemapLocs(OUT));
+const titles = new Map();
+const indexableCanonical = new Set();
 for (const p of indexed) {
   const body = (p.html.match(/<body[\s\S]*<\/body>/) || [''])[0]
     .replace(/<script[\s\S]*?<\/script>/g, '')
@@ -162,7 +167,17 @@ for (const p of indexed) {
   const h1 = (p.html.match(/<h1\b/g) || []).length;
   const links = new Set([...body.matchAll(/<a\b[^>]*\shref="(\/[^"#][^"]*)"/g)].map((m) => m[1]));
 
-  if (!/<title>[^<]/.test(p.html)) add(fail, 'ssr', `초기 HTML 에 title 없음: ${p.pathname}`);
+  const head = p.html.match(/<head\b[^>]*>[\s\S]*?<\/head>/i)?.[0] ?? '';
+  const title = head.match(/<title>([^<]+)<\/title>/i)?.[1]?.trim();
+  if (!title) add(fail, 'ssr', `초기 HTML 에 title 없음: ${p.pathname}`);
+  const canonical = head.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
+  if (canonical && sitemap.has(canonical)) {
+    indexableCanonical.add(canonical);
+    if (title && titles.has(title) && titles.get(title) !== canonical) add(fail, 'title', `색인 대상 title 중복: ${p.pathname} / ${titles.get(title)}`);
+    if (title) titles.set(title, canonical);
+    if (!/<meta\s+charset="utf-8"/i.test(head)) add(fail, 'ssr', `charset 없음: ${p.pathname}`);
+    if (/<meta name="robots" content="[^"]*nofollow/i.test(head)) add(fail, 'robots', `사이트맵 URL에 nofollow: ${p.pathname}`);
+  }
   if (!/<meta name="description" content="[^"]/.test(p.html)) add(fail, 'ssr', `초기 HTML 에 description 없음: ${p.pathname}`);
   if (!/<link rel="canonical"/.test(p.html)) add(fail, 'ssr', `초기 HTML 에 canonical 없음: ${p.pathname}`);
   if (h1 === 0) { noH1++; add(fail, 'heading', `H1 없음: ${p.pathname}`); }
@@ -178,18 +193,22 @@ for (const p of indexed) {
   if (locale && locale[1] !== expectedLocale) add(fail, 'og', `og:locale 이 ${expectedLocale} 이 아님(${locale[1]}): ${p.pathname}`);
   if (!p.html.includes(`<html lang="${language}"`)) { badLang++; add(fail, 'lang', `lang="${language}" 아님: ${p.pathname}`); }
 }
+for (const url of sitemap) {
+  if (!indexableCanonical.has(url)) add(fail, 'sitemap', `색인 가능한 초기 HTML이 없는 사이트맵 URL: ${url}`);
+}
 
 // ─── 7. RSS
-const feedPath = join(OUT, 'feed.xml');
-const MAX_FEED_BYTES = 10 * 1024 * 1024;
+const feedPath = join(OUT, 'rss.xml');
+const MAX_FEED_BYTES = 10_000_000;
 let feedItems = 0;
 let feedBytes = 0;
 let feedDeclarations = 0;
 if (existsSync(feedPath)) {
   const feed = read(feedPath);
+  if (!existsSync(join(OUT, 'feed.xml')) || read(join(OUT, 'feed.xml')) !== feed) add(fail, 'rss', '기존 /feed.xml과 /rss.xml의 본문이 일치하지 않음');
   feedBytes = statSync(feedPath).size;
-  if (feedBytes > MAX_FEED_BYTES) {
-    add(fail, 'rss', `feed.xml ${feedBytes} bytes — 네이버 제한 10MB 초과`);
+  if (feedBytes >= MAX_FEED_BYTES) {
+    add(fail, 'rss', `rss.xml ${feedBytes} bytes — 네이버 제한 10MB 미만 기준 미충족`);
   }
   feedItems = (feed.match(/<item>/g) || []).length;
   if (feedItems === 0) add(fail, 'rss', 'feed.xml item 0개 — 실제 콘텐츠가 최소 1개 필요하다');
@@ -212,7 +231,7 @@ if (existsSync(feedPath)) {
   }
   const itemBlocks = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
   for (const [index, item] of itemBlocks.entries()) {
-    for (const tag of ['title', 'link', 'description', 'pubDate', 'guid']) {
+    for (const tag of ['title', 'link', 'description', 'content:encoded', 'pubDate', 'atom:updated', 'guid']) {
       const value = item.match(new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tag}>`, 'i'))?.[1]?.trim();
       if (!value) add(fail, 'rss', `item ${index + 1} <${tag}> 비어 있음`);
     }
@@ -236,10 +255,10 @@ if (existsSync(feedPath)) {
       add(fail, 'rss', `미래 날짜: ${m[1]}`);
     }
   }
-  feedDeclarations = pages.filter((p) => p.html.includes('application/rss+xml')).length;
-  if (!feedDeclarations) add(warn, 'rss', 'feed.xml 이 있지만 어떤 HTML 에서도 <link rel="alternate"> 로 선언되지 않는다');
+  feedDeclarations = pages.filter((p) => p.html.includes(`type="application/rss+xml" title="름랩 REUMLAB RSS" href="${DOMAIN}/rss.xml"`)).length;
+  if (feedDeclarations !== pages.length) add(fail, 'rss', `정적 HTML 피드 자동 발견 ${feedDeclarations}/${pages.length}`);
 } else {
-  add(warn, 'rss', 'feed.xml 없음 — 블로그·가이드가 있다면 네이버 수집 채널로 유용하다');
+  add(fail, 'rss', '/rss.xml 없음');
 }
 
 // ─── 결과

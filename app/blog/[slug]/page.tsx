@@ -13,6 +13,8 @@ import { SITE } from '@/lib/seo';
 import { serviceLinksFor, regionLinkFor } from '@/lib/blog-links';
 import { ArticleJsonLd, BreadcrumbJsonLdTrail, FAQPageJsonLd } from '@/components/JsonLd';
 import BusinessFooter from '@/components/BusinessFooter';
+import { EditorialAnswer, EditorialByline } from '@/components/EditorialContent';
+import { articleMetadata } from '@/lib/article-metadata';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -39,34 +41,13 @@ export async function generateMetadata({ params: pendingParams }: Props): Promis
   if (!post) notFound();
   const canonical = blogCanonical(post.slug);
 
-  return {
-    metadataBase: new URL(SITE.domain),
-    title: { absolute: `${post.title} | ${SITE.name}` },
-    description: post.description,
-    keywords: post.keywords,
-    alternates: { canonical },
-    openGraph: {
-      type: 'article',
-      locale: 'ko_KR',
-      url: canonical,
-      siteName: SITE.name,
-      title: post.title,
-      description: post.description,
-      publishedTime: post.publishedAt,
-      modifiedTime: post.updatedAt,
-      images: [{ url: SITE.defaultOgImage, width: 1200, height: 630, alt: post.title }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: post.title,
-      description: post.description.slice(0, 200),
-      images: [SITE.defaultOgImage],
-    },
-    // 얇은·중복 글은 색인 제외(noindex,follow) — 사이트 전체 품질 보호
+  return articleMetadata({
+    ...post,
+    canonical,
     robots: blogShouldIndex(post.slug)
       ? { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } }
       : { index: false, follow: true, googleBot: { index: false, follow: true } },
-  };
+  });
 }
 
 export default async function BlogPostPage({ params: pendingParams }: Props) {
@@ -109,12 +90,8 @@ export default async function BlogPostPage({ params: pendingParams }: Props) {
             <h1 className="section-title" style={{ fontSize: 'clamp(1.35rem, 3vw, 1.85rem)' }}>
               {post.h1 || post.title}
             </h1>
-            <p className="hub-intro">
-              <time dateTime={post.publishedAt}>{post.publishedAt}</time>
-              {post.updatedAt && <> · <time dateTime={post.updatedAt}>{post.updatedAt} 수정</time></>}
-              {' · '}
-              읽는 시간 약 {post.readingMinutes}분
-            </p>
+            <EditorialByline publishedAt={post.publishedAt} updatedAt={post.updatedAt} minutes={post.readingMinutes} />
+            {post.answer && <EditorialAnswer answer={post.answer} />}
 
             <div style={{ marginTop: 28 }}>
               {post.htmlBody ? (
@@ -145,7 +122,7 @@ export default async function BlogPostPage({ params: pendingParams }: Props) {
                 <div className="faq-grid">
                   {post.faqs.map((f) => (
                     <div className="faq-item" key={f.q}>
-                      <p className="faq-q">{f.q}</p>
+                      <h3 className="faq-q">{f.q}</h3>
                       <p className="faq-a">{f.a}</p>
                     </div>
                   ))}

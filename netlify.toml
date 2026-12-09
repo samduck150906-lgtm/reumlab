@@ -24,6 +24,11 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
 [[headers]]
+  for = "/rss.xml"
+  [headers.values]
+    Content-Type = "application/rss+xml; charset=UTF-8"
+
+[[headers]]
   for = "/ai-search-optimization/"
   [headers.values]
     Link = "<https://reumlab.com/ai-search-optimization/>; rel=canonical"

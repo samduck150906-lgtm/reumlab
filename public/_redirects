@@ -1,5 +1,8 @@
 # Netlify 등 정적 호스팅용 301 (있으면 우선 적용)
 
+# Redirect only the production Netlify hostname. Preview and branch hosts remain testable.
+https://reumlab.netlify.app/*  https://reumlab.com/:splat  301!
+
 # /404 는 "이 주소는 없습니다" 라고 알리는 문서다. 200 으로 응답하면 soft 404 가 된다.
 #
 # 배포 후 실측: /404/ → 301 → /404 → 200.
