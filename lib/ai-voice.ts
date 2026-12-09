@@ -91,7 +91,7 @@ export {
 
 // ── 메타 ──────────────────────────────────────────────────────
 
-export const AI_VOICE_TITLE = 'AI 전화상담 직원 구축 | 예약·문의·견적 접수 자동화 | 름랩';
+export const AI_VOICE_TITLE = 'AI 전화상담·음성 AI 개발 | 콜봇 구축 비용·예약 연동 | 름랩';
 
 export const AI_VOICE_DESCRIPTION =
   '반복 전화응대부터 상담·예약·견적 접수까지. 름랩이 기업별 업무 규칙과 CRM·예약 시스템 연동 범위에 맞춰 AI 전화상담 직원을 구축합니다. 기능·비용 구조·도입 절차를 확인하세요.';
@@ -145,7 +145,7 @@ export const HERO_FEATURES = [
   '담당자 연결·콜백 설계',
 ] as const;
 
-export const HERO_CTA_PRIMARY = '우리 회사 도입 상담하기';
+export const HERO_CTA_PRIMARY = 'AI 전화상담 구축 견적 문의';
 export const HERO_CTA_SECONDARY = '통화 흐름 예시 보기';
 
 /** 히어로 오른쪽 흐름 도식 — 실시간·LIVE·현재 통화 중 배지를 쓰지 않는다 */
