@@ -49,6 +49,8 @@ export default function BusinessFooter({ topExtra }: Props) {
             <br />
             주소: {SITE.address}
             <br />
+            상담시간: {SITE.hours}
+            <br />
             전화:{' '}
             <a href={SITE.phoneHref} style={{ color: 'var(--text-dim)' }}>
               {SITE.phone}
