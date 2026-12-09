@@ -76,7 +76,7 @@ export const ENGLISH_PAGES: EnglishPage[] = [
     ], faqs: [
       { q: 'Can a website include an administrator dashboard?', a: 'Yes, when it is included in the agreed scope. The Web Premium package is a published starting point for a web app with administration and integrations; custom requirements need a separate scope review.' },
       { q: 'Can you improve an existing website?', a: 'Existing-service renewal and search-structure improvement are published services. Share the current URL, platform and the access you hold so the first review can establish what can be changed.' },
-    ], sources: [source('/web-development/', 'Web development scope'), source('/service-renewal/', 'Existing-service renewal'), source('/#pricing', 'Published web package prices')],
+    ], sources: [source('/web-development/', 'Web development scope'), { href: '/en/portfolio/', label: 'Selected web, app and ERP project examples', language: 'en' }, source('/service-renewal/', 'Existing-service renewal'), source('/#pricing', 'Published web package prices')],
   },
   {
     path: '/en/ai-development/', label: 'AI development', kind: 'service', korean: '/ai-development/',
@@ -103,10 +103,11 @@ export const ENGLISH_PAGES: EnglishPage[] = [
       section('workflow-map', 'Map a workflow before listing features', ['Start with one recurring task: who starts it, which records are required, who approves it and what marks it as complete. Then identify exceptions and the reports the business actually uses.', 'A task called “customer management” may need contact history, role restrictions, duplicate handling and export permissions. Writing these rules down makes estimates and acceptance criteria more reliable.']),
       section('business-controls', 'Treat permissions and audit records as requirements', ['Confirm what each role can view, create, change, approve and export. UI restrictions alone are not enough; the same authorization rules must apply to the underlying requests.', 'For migration, agree a sample input, field mapping, duplicate policy and reconciliation report before importing production data. Keep access credentials and customer records out of the first inquiry.']),
       section('business-acceptance', 'Check the result with operating scenarios', ['Use a representative scenario that moves from entry to approval and reporting. Include a rejected request, a correction and a user who must be denied access.'], ['Required records and validation rules', 'Role and approval matrix', 'Migration and reconciliation method', 'Backup, recovery and post-handover responsibilities']),
+      section('academy-erp-example', 'Public ERP example: Hakwooner', ['Hakwooner provides a web ERP for academy directors. Its public documentation covers student and class records, schedules and attendance, tuition billing, payment records and consultation management.', 'Hakwooner describes its parent-facing academy search and comparison app as preparing for store release. If you are planning a similar project, estimate the staff workflows and the later parent app release separately.']),
     ], faqs: [
       { q: 'Can a custom system connect to existing tools?', a: 'An integration depends on the existing tool’s API, authentication, data model and usage terms. Share the names and intended workflows first; access can be arranged safely after the scope is agreed.' },
       { q: 'Is every ERP project a fixed-price package?', a: 'No. Custom business systems are scoped around workflows, roles, migration and integrations. Published packages are reference points; requirements beyond those packages receive a separate quote.' },
-    ], sources: [source('/erp/', 'Business-system service scope'), source('/admin-page-development/', 'Administrator development'), source('/source-handover/', 'Operating handover')],
+    ], sources: [source('/erp/#hakwooner-erp-case', 'Hakwooner public ERP case'), source('/erp/', 'Business-system service scope'), source('/admin-page-development/', 'Administrator development'), source('/source-handover/', 'Operating handover')],
   },
   {
     path: '/en/mvp-development/', label: 'MVP development', kind: 'service', korean: '/mvp/',
