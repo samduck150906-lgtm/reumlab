@@ -25,12 +25,16 @@ test('대표 페이지는 self-canonical과 핵심 답변·업종 링크·실제
   const html = renderToStaticMarkup(React.createElement(mainModule.default));
   assert.match(html, /<h1[^>]*>검색 잘되는 홈페이지 제작<\/h1>/);
   assert.match(html, /검색 순위나 노출을 보장하지 않습니다/);
-  assert.match(html, /회사 소개에서 한 걸음 더/);
+  assert.match(html, /검색형 홈페이지는 일반 회사 소개와 무엇이 다른가요/);
+  assert.match(html, /data-editorial-byline/);
+  assert.match(html, /한눈에 보는 답/);
+  assert.match(html, /<table><caption>소개 중심 구성과 검색형 정보 설계 비교/);
   assert.match(html, /범위 확인 후 개별 견적/);
   assert.match(html, /name="main-apply"/);
   assert.match(html, /"@type":"WebPage"/);
   assert.match(html, /"@type":"Service"/);
-  assert.doesNotMatch(html, /"@type":"FAQPage"/);
+  assert.match(html, /"@type":"FAQPage"/);
+  for (const faq of SEO_WEBSITE_PAGES[0].faqs) assert.ok(html.includes(`<summary>${faq.q}</summary>`), faq.q);
   for (const industry of SEO_WEBSITE_INDUSTRIES) {
     assert.ok(html.includes(`href="${industry.href.replace(/\/$/, '')}"`), industry.pageId);
   }
@@ -55,7 +59,18 @@ test('가이드 2개는 반복 랜딩이 아닌 Article 본문·출처·서비�
     assert.ok(html.includes(guide.h1), guide.pageId);
     for (const section of guide.sections) assert.ok(html.includes(section.heading), section.heading);
     assert.match(html, /"@type":"Article"/);
-    assert.doesNotMatch(html, /"@type":"FAQPage"/);
+    const modified = guide.updatedAt || guide.publishedAt;
+    assert.ok(html.includes(`dateTime="${modified}"`));
+    assert.ok(html.includes(`"dateModified":"${modified}"`));
+    assert.match(html, /한눈에 보는 답/);
+    if (guide.faqs?.length) {
+      assert.match(html, /"@type":"FAQPage"/);
+      for (const faq of guide.faqs) assert.ok(html.includes(`<h3>${faq.q}</h3>`), faq.q);
+    } else {
+      assert.doesNotMatch(html, /"@type":"FAQPage"/);
+    }
+    if (guide.table) assert.ok(html.includes(`<caption>${guide.table.caption}</caption>`));
+    for (const source of guide.sources || []) assert.ok(html.includes(`href="${source.url}"`), source.url);
     assert.match(html, /href="\/seo-website\/?"/);
     const metadata = await guideModule.generateMetadata({ params: Promise.resolve({ slug: guide.slug }) });
     assert.deepEqual(metadata.alternates, { canonical: guide.canonical });
