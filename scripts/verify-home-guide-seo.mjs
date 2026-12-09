@@ -65,7 +65,7 @@ const BASELINE = {
     business: `${DOMAIN}/#business`,
   },
   naverVerification: '651783cd19f26e41ad3c77876597082cd6ec823e',
-  rss: `${DOMAIN}/feed.xml`,
+  rss: `${DOMAIN}/rss.xml`,
 };
 
 if (!existsSync(OUT)) {
