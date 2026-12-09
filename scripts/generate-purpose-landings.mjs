@@ -1115,6 +1115,30 @@ function renderLanding(land) {
   const bespoke = (land.bespoke || []).map(bespokeSection).join('\n');
   const cases = casesSection(land.caseIds, land.caseAngles, land.publicCase);
   const publicCasesView = { website: 'web', 'data-seo': 'programmatic' }[land.slug];
+  const academyErpCase = land.slug === 'erp' ? `
+<section class="section section--soft" id="hakwooner-erp-case" aria-labelledby="hakwooner-erp-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2 class="sec-title" id="hakwooner-erp-title">학원 ERP 공개 사례 | 학우너</h2>
+      <p class="sec-sub">학우너의 원장용 웹 ERP는 원생·반·시간표와 출결, 수강료 청구·수납·미납, 상담 기록을 관리합니다.</p>
+    </header>
+    <div class="lx-case">
+      <div class="lx-case__body">
+        <dl>
+          <dt class="lx-case__lbl">원생과 수업</dt>
+          <dd class="lx-case__t">원생을 반에 배정하고 시간표와 출결을 관리합니다.</dd>
+          <dt class="lx-case__lbl">청구와 수납</dt>
+          <dd class="lx-case__t">수강료 청구와 입금 기록, 미납 현황을 확인합니다.</dd>
+          <dt class="lx-case__lbl">학원 정보와 상담</dt>
+          <dd class="lx-case__t">원장님이 학원 정보를 등록하고 상담 문의를 관리합니다. 학부모용 검색·비교 앱은 스토어 출시 준비 중으로 안내하고 있습니다.</dd>
+        </dl>
+        <p class="lx-case__more"><a href="https://hakwooner.kr/">학우너 서비스 안내 →</a></p>
+        <p class="lx-case__more"><a href="https://owner.hakwooner.kr/">학우너 원장 ERP 공개 화면 →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+` : '';
   const pricing = pricingSection(land.pricingIds, land.pricingNote);
 
   return `<!DOCTYPE html>
@@ -1152,7 +1176,7 @@ ${TOSS_BANNER_HTML}
       <ul class="hero__trust reveal d2">${(land.subline || '').split(' · ').map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
       <div class="hero__cta reveal d3">
         <a class="btn btn--primary btn--lg" href="#contact" data-cta="apply" data-cta-loc="hero" data-hero-cta="primary">${esc(land.ctaLabel)}</a>
-        <a class="btn btn--ghost btn--lg" href="${publicCasesView ? '#public-web-cases' : '#cases'}" data-hero-cta="portfolio">관련 사례 보기</a>
+        <a class="btn btn--ghost btn--lg" href="${publicCasesView ? '#public-web-cases' : academyErpCase ? '#hakwooner-erp-case' : '#cases'}" data-hero-cta="portfolio">관련 사례 보기</a>
       </div>
       ${crossNav(land.slug)}
     </div>
@@ -1185,7 +1209,7 @@ ${feats}
 ${bespoke ? `<section class="section"><div class="wrap"><div class="lx-bespokes">${bespoke}</div></div></section>` : ''}
 ${automationDirectory(land)}
 
-${publicCasesView ? publicWebCasesMarkup(publicCasesView) + '\n' : ''}${cases}
+${publicCasesView ? publicWebCasesMarkup(publicCasesView) + '\n' : ''}${academyErpCase}${cases}
 ${guideLinks(land)}
 ${PROCESS}
 ${pricing}
