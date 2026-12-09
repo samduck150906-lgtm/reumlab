@@ -10,6 +10,7 @@ const out = process.argv[2] ?? 'out';
 const sitemap = new Set(readSitemapLocs(out));
 assert.equal(Object.keys(SEARCH_DESCRIPTION_REPAIRS).length, 50);
 assert.equal(new Set(Object.values(SEARCH_DESCRIPTION_REPAIRS)).size, 50);
+const shortSearchDescriptions = new Set(['/', '/seo-website/', '/blog/gym-membership-app/']);
 const rows = [];
 for (const [path, expected] of Object.entries(SEARCH_DESCRIPTION_REPAIRS)) {
   const url = `https://reumlab.com${path}`;
@@ -22,8 +23,7 @@ for (const [path, expected] of Object.entries(SEARCH_DESCRIPTION_REPAIRS)) {
   }
   assert.equal(doc.querySelectorAll('h1').length, 1);
   assert.equal(doc.querySelector('link[rel="canonical"]')?.getAttribute('href'), url);
-  // The homepage also appears as the Naver brand result. Keep its summary within 80 characters.
-  const [min, max] = path === '/' ? [40, 80] : [150, 229];
+  const [min, max] = shortSearchDescriptions.has(path) ? [40, 80] : [150, 229];
   assert.ok(expected.length >= min && expected.length <= max, `Review scope summary: ${path}`);
   rows.push({ path, description_chars: expected.length });
 }
