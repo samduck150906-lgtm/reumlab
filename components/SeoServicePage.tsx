@@ -75,8 +75,10 @@ export default function SeoServicePage({ seo, pageSlug }: { seo: PageSeo; pageSl
             {seo.serviceDesc ?? seo.description}
           </p>
           <div className="hero-btns" style={{ flexWrap: 'wrap' }}>
-            {pageSlug === 'app-development' && (
-              <a href="/#quote-form" data-seo-open-form className="btn-primary" data-analytics="cta_service_quote">앱 개발 견적 문의</a>
+            {pageSlug && ['app-development', 'web-development', 'app-agency', 'website-agency'].includes(pageSlug) && (
+              <a href="/#quote-form" data-seo-open-form className="btn-primary" data-analytics="cta_service_quote">
+                {['app-development', 'app-agency'].includes(pageSlug) ? '앱 개발 견적 문의' : '웹 개발 견적 문의'}
+              </a>
             )}
             {/* CTA 문구는 무엇을 문의하는지 드러낸다. 기존 문의 동선(전화·카톡·메일)은 그대로. */}
             <a href={SITE.phoneHref} className="btn-primary" data-analytics="cta_service_call">
@@ -90,6 +92,27 @@ export default function SeoServicePage({ seo, pageSlug }: { seo: PageSeo; pageSl
             </a>
           </div>
           {pageSlug && <ScopeGuide service={pageSlug} />}
+          {pageSlug && ['app-development', 'web-development', 'app-agency', 'website-agency'].includes(pageSlug) && (
+            <nav aria-label="개발 방식과 비용 안내" className="link-grid" style={{ marginTop: 24 }}>
+              {(['app-development', 'app-agency'].includes(pageSlug)
+                ? [
+                    { href: '/app-development/', label: '앱 개발 외주 범위' },
+                    { href: '/app-agency/', label: '앱 개발 업체 선택 기준' },
+                    { href: '/guide/mvp-cost/', label: '앱 MVP 개발 비용' },
+                    { href: '/app/', label: '업종별 앱 제작' },
+                  ]
+                : [
+                    { href: '/web-development/', label: '웹 개발 외주 범위' },
+                    { href: '/website-agency/', label: '홈페이지 제작 업체 선택 기준' },
+                    { href: '/guide/web-cost/', label: '홈페이지 제작 비용' },
+                    { href: '/website/', label: '업종별 웹사이트 제작' },
+                  ]).filter((item) => item.href !== `/${pageSlug}/`).map((item) => (
+                    <Link key={item.href} href={item.href}>{item.label}</Link>
+                  ))}
+              <Link href="/guide/quote/#project-brief">견적 요청 전 준비사항</Link>
+            </nav>
+          )}
+
         </div>
       </section>
 
