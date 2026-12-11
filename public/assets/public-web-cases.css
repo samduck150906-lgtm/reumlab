@@ -111,6 +111,15 @@
   font-weight: 550;
   overflow-wrap: anywhere;
 }
+.rl-web-cases .rl-case-domain a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.rl-web-cases .rl-case-domain a:focus-visible {
+  outline: 2px solid #96caff;
+  outline-offset: 3px;
+}
 .rl-web-cases .rl-cases-date { margin: 16px 0 0; color: var(--rl-case-muted); font-size: 12px; }
 .en-wrap > div:has(> .rl-web-cases) .rl-web-cases { width: 100%; }
 @media (min-width: 761px) {
