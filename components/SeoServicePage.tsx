@@ -423,7 +423,7 @@ export default function SeoServicePage({ seo, pageSlug }: { seo: PageSeo; pageSl
       <footer className="footer">
         <div className="container">
           <p className="footer-info">
-            상호: {SITE.legalName} <span>|</span> 대표자: {SITE.representative} <span>|</span> 사업자등록번호: {SITE.bizNo}
+            상호: {SITE.brandName} <span>|</span> 대표자: {SITE.representative} <span>|</span> 사업자등록번호: {SITE.bizNo}
             <br />
             주소: {SITE.address}
             <br />

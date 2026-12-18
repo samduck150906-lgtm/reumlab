@@ -38,7 +38,7 @@ const policyReviews = {
   terms: {
     intent: '서비스 범위·계약·권리·책임·분쟁 및 사업자 확인',
     preserved: '개발·교육·컨설팅 범위, 개별 서면계약, 권리·의무·저작권·책임·사업자 정보',
-    checks: '운영사 이터널식스·303-28-65658·성아름·연락처 정본 보존. 계약별 범위/가격/일정 우선 설명이 있으며 정책에 불필요한 FAQ·스키마를 추가하지 않음.',
+    checks: '운영사 름랩·793-12-03247·성아름·연락처 정본 보존. 계약별 범위/가격/일정 우선 설명이 있으며 정책에 불필요한 FAQ·스키마를 추가하지 않음.',
     pending: ['현 계약서·서비스 제공 범위와 약관의 운영 일치', '교육·컨설팅 서비스 제공 조건의 사업자 확인', '법률적 유효성은 이 콘텐츠 검수로 확정하지 않음'],
   },
   refund: {
@@ -53,12 +53,12 @@ for (const [slug, review] of Object.entries(policyReviews)) {
   const html = readFileSync(source, 'utf8');
   const dom = parse(html);
   const text = dom.querySelector('main')?.structuredText;
-  if (!text || !text.includes('303-28-65658')) throw new Error(`Missing policy content/company identity: ${slug}`);
+  if (!text || !text.includes('793-12-03247')) throw new Error(`Missing policy content/company identity: ${slug}`);
   rows.push({
     url: `https://reumlab.com/${slug}/`, type: 'policy', source: [source],
     intent: review.intent, findings: { preserved: review.preserved, inspection: review.checks, pending: review.pending },
     changes: '현재 목적별 본문 보존. 근거 없는 사업조건·법률 결론·시행일·환불률 추가/수정 없음.',
-    evidence: { sourceBody: text, h1: dom.querySelector('h1')?.text, headings: dom.querySelectorAll('h2').map((x) => x.text), company: '이터널식스 / 303-28-65658', policyEffectiveDate: '2026-04-11 기존값 보존', legalComplianceOpinion: 'not_assessed' },
+    evidence: { sourceBody: text, h1: dom.querySelector('h1')?.text, headings: dom.querySelectorAll('h2').map((x) => x.text), company: '름랩 / 793-12-03247', policyEffectiveDate: '2026-04-11 기존값 보존', legalComplianceOpinion: 'not_assessed' },
     status: 'source_reviewed_preserved_business_evidence_pending',
   });
 }

@@ -999,7 +999,7 @@ export default function ReumSalesLanding(_props: { site: Site }) {
           <p className="mt-3"><a href="/development-agency/" className="text-accent-deep underline-offset-2 hover:underline">업종별 개발 의뢰 가이드</a></p>
           <div className="mt-4 space-y-1.5 text-[13px] leading-relaxed sm:text-sm">
             <p>
-              상호: {SITE.legalName} | 대표자: {SITE.representative} | 사업자등록번호: {SITE.bizNo}
+              상호: {SITE.brandName} | 대표자: {SITE.representative} | 사업자등록번호: {SITE.bizNo}
             </p>
             <p>주소: {SITE.address}</p>
             <p>

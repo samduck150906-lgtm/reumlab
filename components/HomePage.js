@@ -357,13 +357,13 @@ export default function HomePage({ site }) {
       <footer className="footer">
         <div className="container">
           <p className="footer-info">
-            상호: 이터널식스 <span>|</span> 대표자: 성아름 <span>|</span> 사업자등록번호: 303-28-65658
+            상호: 름랩 <span>|</span> 대표자: 성아름 <span>|</span> 사업자등록번호: 793-12-03247
             <br />
-            주소: 경기도 화성시 동탄첨단산업1로 58, 307호
+            주소: 경기 화성시 동탄구 동탄첨단산업1로 58 307호
             <br />
             전화: <a href="tel:0312160905">031-216-0905</a> <span>|</span> 휴대전화: <a href="tel:01021329894">010-2132-9894</a> <span>|</span> 이메일:{' '}
             <a href="mailto:ceo@eternalsix.com" style={{ color: 'var(--text-dim)' }}>ceo@eternalsix.com</a>
-            <br />© 2026 이터널식스. All rights reserved.
+            <br />© 2026 름랩. All rights reserved.
           </p>
         </div>
       </footer>

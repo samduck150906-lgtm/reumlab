@@ -17,7 +17,7 @@ export const SITE = {
   /** 사업자등록상 법적 상호. 마케팅 설명인 company와 구분한다(푸터 '상호' 표기·JSON-LD legalName). */
   legalName: contact.legalName,
   founderOrRepresentative: '성아름',
-  businessRegistrationNumber: '303-28-65658',
+  businessRegistrationNumber: '793-12-03247',
   canonicalOrigin: 'https://reumlab.com',
   /**
    * 사이트 대표 상호. 검색엔진이 "이 사이트의 이름"으로 읽는 모든 출력이 이 값을 쓴다
@@ -94,7 +94,7 @@ export const SITE = {
   description:
     '름랩(REUMLAB)은 경기 화성 동탄에 있는 소프트웨어 개발 스튜디오입니다. Flutter 앱, Next.js 웹사이트·랜딩페이지, MVP, 관리자 페이지·ERP 같은 업무 시스템, AI 챗봇·업무 자동화를 기획부터 개발·배포까지 구축하고, 완성 후 소스코드와 운영 권한을 고객에게 이관합니다. VAT 포함 정액으로 가격과 기간을 먼저 공개하며, 화성 동탄에 소재하며 수원을 포함한 전국 프로젝트를 비대면으로 진행합니다. 토스페이먼츠 협력사로서 결제(PG) 가입부터 연동·테스트까지 함께 진행하고, 출시 후 마케팅은 같은 사업자의 현랩(HYUNLAB)과 이어져 개발부터 결제·마케팅까지 한 곳에서 맡길 수 있습니다.',
   representative: '성아름',
-  bizNo: '303-28-65658',
+  bizNo: '793-12-03247',
   contactPoint: {
     contactType: 'customer service',
     telephone: contact.phone,
