@@ -45,7 +45,7 @@ export default function BusinessFooter({ topExtra }: Props) {
             <Link href="/system/">기능·시스템별 개발</Link>
           </nav>
           <p className="footer-info" style={{ lineHeight: 1.85 }}>
-            상호: {SITE.legalName} | 대표자: {SITE.representative} | 사업자등록번호: {SITE.bizNo}
+            상호: {SITE.brandName} | 대표자: {SITE.representative} | 사업자등록번호: {SITE.bizNo}
             <br />
             주소: {SITE.address}
             <br />
