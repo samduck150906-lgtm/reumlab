@@ -1,3 +1,4 @@
+import { reviewQuestions } from '@/lib/development-agency/scope-review';
 import { IndustryPublicWebCase } from '@/components/PublicWebCases';
 import { EditorialByline } from '@/components/EditorialContent';
 import PublicPageReview from '@/components/PublicPageReview';
@@ -22,6 +23,12 @@ export default function AgencyArticle({ page, directory }: { page: AgencyPage; d
   */
   const uncategorized = directory ? [...AGENCY_UNCATEGORIZED].sort((a, b) => a.primaryKeyword.localeCompare(b.primaryKeyword, 'ko')) : [];
   const category = isHub ? undefined : agencyCategoryOf(page);
+  const review = category && reviewQuestions[category.key];
+  const scopeSteps = [
+    ['mvpScope', '첫 출시 범위'],
+    ['edgeCases', '예외 처리'],
+    ['costDrivers', '견적 변수'],
+  ] as const;
   const canonical = `${AGENCY_DOMAIN}${agencyHref(page)}`;
   const publishedAt = page.release?.publishedAt.slice(0, 10);
   const graph = {
@@ -121,14 +128,15 @@ export default function AgencyArticle({ page, directory }: { page: AgencyPage; d
             </section>}
             {!isHub && <section id="agency-scope" className={styles.section}>
               <h2>{page.primaryKeyword}, 름랩이 맡는 개발 범위</h2>
-              <p>름랩은 {page.industry} {page.serviceAxis} 개발을 맡아 화면과 권한·예외·연동 범위를 글로 먼저 확정한 뒤 만듭니다. 이 글에 적은 {page.sections.length}개 항목이 그대로 {page.industry} {page.serviceAxis} 견적 근거이자 검수 기준이 되고, 합의하지 않은 기능은 넣지 않습니다.</p>
+              <p>현재 쓰는 양식에서 정상 처리된 건과 담당자가 직접 수정한 건을 하나씩 골라 보세요. 두 건의 처리 순서를 비교하면 첫 버전에 필요한 기능과 수동으로 남겨도 되는 일을 나눌 수 있습니다.</p>
               <ul className={styles.cards}>
-                <li><strong>진행 순서</strong> — {page.industry}에서 지금 쓰는 양식과 담당자 확인 순서를 받고, 공식 자료를 확인하고, {page.serviceAxis} 범위를 글로 확정한 뒤 개발하고, 검수 기준으로 함께 확인하고 인수합니다.</li>
-                <li><strong>드리는 산출물</strong> — {page.primaryKeyword} 범위에서 동작하는 화면과 권한표, 예외 처리 목록, 연동 항목과 실패 처리, 검수 기준표, 인수 문서를 함께 드립니다.</li>
-                <li><strong>설계 전에 확인한 자료</strong> — {page.industry} {page.serviceAxis} 설계에 앞서 공식 자료 {page.evidenceSources.length}건을 읽고, 쓴 범위와 쓰지 않은 범위를 이 글 아래에 그대로 적었습니다.</li>
-                <li><strong>범위에 넣지 않는 것</strong> — {page.industry} 운영 대행과 콘텐츠 작성·광고 집행은 {page.serviceAxis} 개발 범위에 넣지 않고, 법령 해당 여부를 화면이 판정하게 만들지 않습니다.</li>
+                {scopeSteps.map(([field, label]) => {
+                  const target = page.sections.find(section => section.fields.includes(field));
+                  return target && <li key={field}><strong>{label}</strong> — <a href={`#${target.id}`}>{target.heading}</a></li>;
+                })}
               </ul>
-              <p>지금 {page.primaryKeyword} 범위를 정하는 중이라면 쓰고 있는 양식과 자주 되돌아가는 예외를 알려 주시면 름랩이 그 자료로 범위를 좁혀 드립니다.</p>
+              {review && <p><strong>검수할 때 던질 질문</strong> — {review}</p>}
+              <p>름랩은 합의한 화면과 연동 기능을 구현하고 권한표, 예외 처리 목록, 검수 기준표와 인수 문서를 전달합니다. 운영 대행, 콘텐츠 작성과 광고 집행은 개발 범위에서 제외합니다.</p>
             </section>}
             {page.sections.map((section, index) => {
               const paragraphs = section.fields.flatMap(field => [...page[field]]);
@@ -171,15 +179,15 @@ export default function AgencyArticle({ page, directory }: { page: AgencyPage; d
               </ul>
             </section>
             {siblings && siblings.sameIndustry.length > 0 && <section className={styles.section} aria-labelledby="agency-same-industry">
-              <h2 id="agency-same-industry">{page.industry} — 다른 개발 범위</h2>
+              <h2 id="agency-same-industry">{page.industry} 개발 범위 비교</h2>
               <ul className={styles.related}>
-                {siblings.sameIndustry.map(item => <li key={item.slug}><a href={agencyHref(item)}>{item.primaryKeyword}</a><p>{item.serviceAxis}</p></li>)}
+                {siblings.sameIndustry.map(item => <li key={item.slug}><a href={agencyHref(item)}>{item.primaryKeyword}</a><p>{agencyCardSummary(item.description)}</p></li>)}
               </ul>
             </section>}
             {siblings && siblings.sameAxis.length > 0 && <section className={styles.section} aria-labelledby="agency-same-axis">
               <h2 id="agency-same-axis">{page.serviceAxis} — 다른 업종</h2>
               <ul className={styles.related}>
-                {siblings.sameAxis.map(item => <li key={item.slug}><a href={agencyHref(item)}>{item.primaryKeyword}</a><p>{item.industry}</p></li>)}
+                {siblings.sameAxis.map(item => <li key={item.slug}><a href={agencyHref(item)}>{item.primaryKeyword}</a></li>)}
               </ul>
             </section>}
             {page.evidenceSources.length > 0 && <section id="agency-sources" className={styles.sources} aria-labelledby="agency-sources-title">

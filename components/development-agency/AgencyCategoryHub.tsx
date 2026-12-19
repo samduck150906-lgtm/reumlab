@@ -1,3 +1,4 @@
+import { furtherReading } from '@/lib/development-agency/scope-review';
 import PublicWebCases from '@/components/PublicWebCases';
 import PublicPageReview from '@/components/PublicPageReview';
 import { SITE } from '@/lib/seo';
@@ -42,6 +43,7 @@ export default function AgencyCategoryHub({ category }: { category: AgencyCatego
       },
     ],
   };
+  const resources = furtherReading[category.key];
   const others = AGENCY_CATEGORIES.filter((c) => c.key !== category.key);
 
   return (
@@ -78,6 +80,12 @@ export default function AgencyCategoryHub({ category }: { category: AgencyCatego
               ))}
             </ul>
           </section>
+          {resources && <section className={styles.section} aria-labelledby="agency-resources">
+            <h2 id="agency-resources">{category.label} 기획 참고 자료</h2>
+            <ul className={styles.related}>
+              {resources.map(([href, label]) => <li key={href}><a href={href}>{label}</a></li>)}
+            </ul>
+          </section>}
           <section className={styles.section} aria-labelledby="agency-other-categories">
             <h2 id="agency-other-categories">다른 개발 범위</h2>
             <ul className={styles.related}>
