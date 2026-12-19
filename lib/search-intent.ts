@@ -195,7 +195,7 @@ export function buildAppTitle(ko: string, coreFeatures: string, seed: string): s
     'cooking-class': `원데이클래스 예약 앱 제작 | 회차별 정원·${manwonText(appFrom)}부터 — 름랩`,
     'party-room': '파티룸 예약 앱 제작 | 공간대여·예약금·결제 — 름랩',
     grocery: '동네마트 장보기 앱 개발 | 재고·당일배송·픽업 — 름랩',
-    dental: '치과 앱 개발 | 진료 예약·사전 문진·검진 알림 — 름랩',
+    dental: '치과 예약 시스템·앱 개발 | 전자차트 연동과 비용 · 름랩',
     'music-academy': '음악학원 앱 개발 | 1:1 레슨 일정·연습실 예약·출결 — 름랩',
   };
   if (ctrTitleOverrides[seed]) return ctrTitleOverrides[seed]!;
@@ -221,7 +221,7 @@ export function buildAppDescription(input: {
     return `동네마트·식료품점 장보기 앱 개발. 점포 재고와 품절 대체, 배송 가능 지역과 픽업을 설계합니다. ${estimate}`;
   }
   if (input.slug === 'dental') {
-    return `치과의 진료 예약 변경, 사전 문진과 정기검진 재방문 알림을 관리하는 앱 개발 안내입니다. 전자차트 연동은 사용 중인 제품 규격부터 확인합니다. ${estimate}`;
+    return `치과 예약 시스템 개발 업체를 비교할 때 예약 확정과 변경, 사전 문진, 검진 알림을 확인하세요. 기존 전자차트 연동은 제품별로 검토합니다. ${estimate}`;
   }
   if (input.slug === 'music-academy') {
     return `음악학원의 강사별 1:1 레슨, 보강 일정과 연습실 예약을 관리하는 앱 개발입니다. 출결, 결제와 발표회 신청의 제작 범위를 확인하세요. ${estimate}`;
