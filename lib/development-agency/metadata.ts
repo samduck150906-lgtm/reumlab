@@ -25,22 +25,33 @@ export function agencyMetaDescription(description: string): string {
   return `${(at > 80 ? cut.slice(0, at) : cut).replace(/[\s·,]+$/, '')}…`;
 }
 
+// 수동으로 쓴 제목은 보존하고 공통 문구만 본문의 실제 업무 주제로 대체한다.
+export function agencySearchTitle(page: AgencyPage): string {
+  const suffix = ' | 업무 범위·검수 기준 | 름랩';
+  if (!page.title.endsWith(suffix)) return page.title;
+  const heading = page.sections.find(section => section.fields.includes('edgeCases'))?.heading.trim();
+  if (!heading || heading.length < 6 || heading.length > 34) return page.title;
+  const topic = heading.endsWith('요') ? heading + '?' : heading;
+  return page.title.slice(0, -suffix.length) + ' | ' + topic + ' | 름랩';
+}
+
 export function agencyMetadata(page: AgencyPage, indexable = true): Metadata {
+  const title = agencySearchTitle(page);
   const url = `${AGENCY_DOMAIN}${agencyHref(page)}`;
   const description = agencyMetaDescription(page.description);
   return {
-    title: { absolute: page.title },
+    title: { absolute: title },
     description,
     keywords: [...page.keywordVariants],
     alternates: { canonical: url },
     robots: { index: indexable, follow: true },
     openGraph: {
       type: 'website', locale: 'ko_KR', siteName: SITE.name, url,
-      title: page.title, description,
+      title, description,
       images: [{ url: SITE.defaultOgImage, width: 1200, height: 630, alt: '름랩 REUMLAB' }],
     },
     twitter: {
-      card: 'summary_large_image', title: page.title,
+      card: 'summary_large_image', title,
       description, images: [SITE.defaultOgImage],
     },
   };
