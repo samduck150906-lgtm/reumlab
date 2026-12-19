@@ -11,6 +11,7 @@ import BusinessFooter from '@/components/BusinessFooter';
 import { hasCost } from '@/lib/cost';
 import { hasSolution, getSolution } from '@/lib/solution';
 import IndustryOperationalContent from '@/components/IndustryOperationalContent';
+import { getGuide, guideDecision } from '@/lib/guides';
 import { systemsForIndustry } from '@/lib/systems';
 import { ctaPrimary, ctaSecondary, operatorNote } from '@/lib/voice';
 import { getDeepDive } from '@/lib/deep-dive';
@@ -68,6 +69,7 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
   ];
   const others = pickSiblings(INDUSTRIES, ind.slug, 8);
   // 기능/시스템 축으로 넘어가는 문맥 앵커 — /system 페이지가 고아로 뜨지 않게 한다.
+  const guide = getGuide(`${ind.slug}-app-guide`);
   const relatedSystems = systemsForIndustry(ind.slug);
   const deep = getDeepDive(ind.slug);
   const solution = getSolution(ind.slug);
@@ -224,6 +226,9 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
           <div className="section-inner" style={{ paddingTop: 8 }}>
             <h2 className="section-title" style={{ fontSize: '1.15rem' }}>함께 보면 좋은 서비스</h2>
             <div className="link-grid">
+              {guide && guideDecision(guide.slug)?.shouldIndex && (
+                <Link href={`/guide/${guide.slug}/`}>{guide.h1}</Link>
+              )}
               <Link href="/app-agency/">앱개발 업체 — 견적·업체 선택 기준</Link>
               <Link href="/admin-page-development/">관리자 페이지 개발</Link>
               <Link href="/mvp/">MVP 개발</Link>
